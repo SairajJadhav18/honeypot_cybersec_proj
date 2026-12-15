@@ -90,6 +90,38 @@ section.panel .cmd code{background:var(--bg)}
 .papers small{font-size:13px;font-weight:600;color:var(--red)}
 .papers h3{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:6px 0 8px}
 .papers p{font-size:14px}.papers .cite{color:var(--muted);font-size:13px}.papers .link{border-left:3px solid var(--slate);padding-left:10px}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.find b{display:block;font:600 clamp(34px,4.5vw,48px)/1 "Source Serif 4",Georgia,serif;color:var(--red)}
+.find h3{font:600 19px/1.25 "Source Serif 4",Georgia,serif;margin:10px 0 6px}
+.find p{font-size:14px}.find .do{border-left:3px solid var(--slate);padding-left:10px;font-weight:500}
+.live{margin-top:24px;border-top:1px solid var(--rule);padding-top:14px}
+.livehead{display:flex;justify-content:space-between;align-items:center}
+.small{font-size:13px;color:var(--muted);margin:4px 0 8px}
+#feed{list-style:none;margin:0;padding:0;font-size:13px;height:182px;overflow:hidden}
+#feed li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px;padding:5px 0;border-bottom:1px solid var(--rule);animation:in .35s ease}
+#feed li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#feed li i{font-style:normal;color:var(--muted)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.replay{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;margin-top:6px}
+@media(max-width:800px){.replay{grid-template-columns:minmax(0,1fr)}}
+.term{background:#0d1117;color:#d6e2ea;border-radius:8px;overflow:hidden;min-height:340px}
+.bar3{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#1b232c}
+.bar3 span{width:11px;height:11px;border-radius:50%;background:#3a4652}
+.bar3 b{font:500 12px Inter,system-ui,sans-serif;color:#9fb0b9;margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rlog{padding:12px 14px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;max-height:420px;overflow:auto}
+#rlog div{margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+#rlog .p{color:#ff6b5b}
+#rlog em{display:inline-block;font:600 11px Inter,system-ui,sans-serif;font-style:normal;background:#2e6f8e;color:#fff;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:1px}
+#rlog .cur{outline:1px solid #6aaecb;outline-offset:3px;border-radius:2px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ctl span{font-size:13px;color:var(--muted)}
+.rnow{margin-top:16px;border-top:4px solid var(--red);padding-top:12px}
+.rnow h3{font:600 20px/1.2 "Source Serif 4",Georgia,serif}
+.rnow .tid{font-size:13px;font-weight:600;color:var(--slate)}
+.arch{display:block;width:100%;max-width:1100px;height:auto;margin:18px 0 8px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+body.demo nav,body.demo .by{display:none}
 .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
 .feed{font-size:14px}
 .feed td{padding:6px 10px 6px 0}
@@ -115,12 +147,18 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <p class="by">Built by <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Python, Docker, D3 · <span id="status">Loading data…</span></p>
  </div>
  <nav><div class="wrap scroll">
-  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#commands">Commands</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a>
+  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a>
  </div></nav>
 </header>
 
 <main>
  <div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+ <section id="insights"><div class="wrap">
+  <h2>Four findings from the data</h2>
+  <p class="lede">What an analyst would tell a security team, and what they should do about it. Every number is computed from the dataset by the pipeline. <a href="report.html">Read the full one-page threat report</a>.</p>
+  <div class="finds" id="finds"></div>
+ </div></section>
 
  <section id="where"><div class="wrap">
   <h2>Attacks came from <span id="nCountries">many</span> countries</h2>
@@ -129,7 +167,10 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
    <div><div class="views" role="group" aria-label="Map view"><button id="vGlobe" aria-pressed="true">3D globe</button><button id="vFlat" aria-pressed="false">Flat map</button><span class="hint" id="hint">Drag to spin · hover a country</span></div>
     <svg id="map" class="globe" role="img" aria-label="Rotating 3D globe of attack sessions by country. Drag to spin."></svg>
     <div class="scale"><span>Fewer sessions</span><i></i><span>More</span><span id="dotKey">· red circles sized by sessions</span></div></div>
-   <div><h3>Top countries</h3><div class="rows" id="countries"></div></div>
+   <div><h3>Top countries</h3><div class="rows" id="countries"></div>
+    <div class="live"><div class="livehead"><h3>Attack replay</h3><button id="play" aria-pressed="false">Play</button></div>
+     <p class="small">Replays all <span id="feedN"></span> captured sessions in time order, sped up. Each one pings its country on the map.</p>
+     <ol id="feed" aria-live="off"></ol></div></div>
   </div>
   <details><summary>Show all countries as a table</summary><div class="scroll"><table class="stack"><thead><tr><th>Country</th><th>Code</th><th>Sessions</th></tr></thead><tbody id="ctable"></tbody></table></div></details>
  </div></section>
@@ -159,6 +200,17 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <h2>The commands they typed, explained</h2>
   <p class="lede">The most common commands, counted once per session. Secrets and keys were redacted by the dataset publisher.</p>
   <div class="scroll"><table class="stack cmd"><thead><tr><th>Command</th><th>What it does</th><th>Sessions</th></tr></thead><tbody id="cmds"></tbody></table></div>
+ </div></section>
+
+ <section id="replay" class="panel"><div class="wrap">
+  <h2>Watch one attack, step by step</h2>
+  <p class="lede">Three real sessions from the dataset. Press Play to watch each command arrive with the MITRE ATT&amp;CK technique I mapped it to. Secrets were redacted by the dataset publisher.</p>
+  <div class="views" role="tablist" id="rtabs"></div>
+  <div class="replay">
+   <div class="term"><div class="bar3"><span></span><span></span><span></span><b id="rmeta"></b></div><div id="rlog" aria-live="polite"></div></div>
+   <div><div class="ctl"><button id="rplay">Play</button><button id="rstep">Next step</button><button id="rreset">Reset</button><span id="rcount"></span></div>
+    <div id="rnow" class="rnow"></div></div>
+  </div>
  </div></section>
 
  <section id="mitre"><div class="wrap">
@@ -200,6 +252,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
  <section id="how"><div class="wrap">
   <h2>How it works</h2>
   <p class="lede">From a decoy server to this page in four steps. All of the code is <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj">on GitHub</a>.</p>
+  <img class="arch" src="architecture.svg" alt="Architecture: Docker container with fake SSH and web honeypots and optional Cowrie writes JSON logs; a Python pipeline merges them with the public Hugging Face dataset, anonymises and summarises into summary.json; the D3 dashboard on GitHub Pages reads it.">
   <div class="steps">
    <div class="step"><small>Step 1</small><b>Decoy services</b><p>A fake SSH server (Python and paramiko) and a fake router login page. Both look real, reject every login and run nothing an attacker sends.</p></div>
    <div class="step"><small>Step 2</small><b>Structured logs</b><p>Every connection and password attempt is written as one JSON line, ready for tools like jq, pandas or a SIEM.</p></div>
@@ -295,8 +348,61 @@ function render() {
 
   const src = S.source;
   $('#credit').innerHTML = `Attack data: <a href="${esc(src.url)}">${esc(src.name)}</a> by ${esc(src.author)}, licensed <a href="${esc(src.license_url)}">${esc(src.license)}</a>. Summarised and visualised by me; the publisher removed IP addresses, credentials and malware before release.`;
+  $('#finds').innerHTML = S.insights.map(f => `<div class="find"><b>${esc(f.big)}</b><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><p class="do">${esc(f.so_what)}</p></div>`).join('');
+  $('#feedN').textContent = S.feed.length;
+  setupReplay();
   drawMap();
 }
+
+// ---- attack replay feed: sessions in time order, sped up, pinging the map ----
+let ping = () => {}, feedTimer = null, feedAt = 0;
+function feedTick() {
+  const [t, num, name, proto, label] = S.feed[feedAt % S.feed.length]; feedAt++;
+  const li = document.createElement('li');
+  li.innerHTML = `<i>${esc(t.slice(5))}</i><span><b>${esc(name)}</b> · ${esc(proto.toUpperCase())} · ${esc(label)}</span>`;
+  const ol = $('#feed'); ol.prepend(li); while (ol.children.length > 7) ol.lastChild.remove();
+  ping(num);
+}
+function setPlaying(on) {
+  clearInterval(feedTimer); feedTimer = null;
+  $('#play').setAttribute('aria-pressed', on); $('#play').textContent = on ? 'Pause' : 'Play';
+  if (on) { feedTick(); feedTimer = setInterval(feedTick, still.matches ? 2500 : 900); }
+}
+
+// ---- session replay: one command at a time with its ATT&CK technique ----
+let rIdx = 0, rStep = 0, rTimer = null;
+function setupReplay() {
+  $('#rtabs').innerHTML = S.replays.map((r, i) => `<button role="tab" aria-pressed="${i === 0}" data-i="${i}">${esc(r.title)}</button>`).join('');
+  $('#rtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickReplay(+b.dataset.i); });
+  $('#rplay').addEventListener('click', () => rTimer ? stopReplay() : startReplay());
+  $('#rstep').addEventListener('click', () => { stopReplay(); nextStep(); });
+  $('#rreset').addEventListener('click', () => pickReplay(rIdx));
+  pickReplay(0);
+}
+function pickReplay(i) {
+  stopReplay(); rIdx = i; rStep = 0;
+  [...$('#rtabs').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+  const r = S.replays[i];
+  $('#rmeta').textContent = `${r.protocol.toUpperCase()} session from ${r.country} · ${r.client} · ${r.duration}s · ${r.start.slice(0, 10)}`;
+  $('#rlog').innerHTML = `<div style="color:#9fb0b9"># attacker logged in. ${r.steps.length} commands follow. Press Play.</div>`;
+  $('#rnow').innerHTML = `<h3>${esc(r.title)}</h3><p>The dataset classed this session as <b>${esc(r.label)}</b> and tagged ${r.session_techniques.length} ATT&amp;CK techniques for it as a whole.</p>`;
+  $('#rcount').textContent = `0 / ${r.steps.length}`;
+}
+function nextStep() {
+  const r = S.replays[rIdx]; if (rStep >= r.steps.length) { stopReplay(); return false; }
+  const st = r.steps[rStep++];
+  $('#rlog').querySelector('.cur')?.classList.remove('cur');
+  const d = document.createElement('div'); d.className = 'cur';
+  d.innerHTML = `<span class="p">$</span> ${esc(st.cmd)}${st.id ? `<em>${esc(st.id)}</em>` : ''}`;
+  $('#rlog').append(d); $('#rlog').scrollTop = 1e6;
+  $('#rnow').innerHTML = `<p class="tid">Step ${rStep} of ${r.steps.length}${st.id ? ` · ${esc(st.id)} ${esc(st.tech)}` : ''}</p><h3>${esc(st.help || 'No technique mapped.')}</h3>` +
+    (st.id ? `<p><a href="https://attack.mitre.org/techniques/${esc(st.id.replace('.', '/'))}/">Read ${esc(st.id)} on attack.mitre.org</a></p>` : '');
+  $('#rcount').textContent = `${rStep} / ${r.steps.length}`;
+  if (rStep >= r.steps.length) stopReplay();
+  return true;
+}
+function startReplay() { if (rStep >= S.replays[rIdx].steps.length) pickReplay(rIdx); $('#rplay').textContent = 'Pause'; nextStep(); rTimer = setInterval(nextStep, still.matches ? 4000 : 2200); }
+function stopReplay() { clearInterval(rTimer); rTimer = null; $('#rplay').textContent = 'Play'; }
 
 let mode = 'globe', rot = [-20, -18], spin = null, dragging = false, hovering = false;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -351,6 +457,15 @@ function drawMap() {
     }
   };
   paint();
+  const pings = svg.append('g').attr('pointer-events', 'none');
+  const centres = new Map(feats.map(f => [f.id, d3.geoCentroid(f)]));
+  ping = num => {
+    const at = centres.get(String(num).padStart(3, '0')); if (!at) return;
+    if (globe && d3.geoDistance(at, [-rot[0], -rot[1]]) > Math.PI / 2 - 0.05) return;
+    const [x, y] = proj(at);
+    pings.append('circle').attr('cx', x).attr('cy', y).attr('r', 3).attr('fill', 'none').attr('stroke', red).attr('stroke-width', 2.5)
+      .transition().duration(still.matches ? 0 : 1400).attr('r', 26).attr('stroke-opacity', 0).remove();
+  };
 
   if (spin) { spin.stop(); spin = null; }
   if (!globe) return;
@@ -377,6 +492,8 @@ Promise.all([load('data/summary.json', 'summary'), load('data/countries-110m.jso
     const setMode = m => { mode = m; $('#vGlobe').setAttribute('aria-pressed', m === 'globe'); $('#vFlat').setAttribute('aria-pressed', m !== 'globe');
       $('#map').classList.toggle('globe', m === 'globe'); $('#hint').hidden = $('#dotKey').hidden = m !== 'globe'; drawMap(); };
     $('#vGlobe').addEventListener('click', () => setMode('globe')); $('#vFlat').addEventListener('click', () => setMode('flat'));
+    $('#play').addEventListener('click', () => setPlaying(!feedTimer));
+    if (location.hash === '#demo') { document.body.classList.add('demo'); setPlaying(true); $('#where').scrollIntoView(); }
     let lastW = 0; const ro = new ResizeObserver(() => { const cw = $('#map').clientWidth; if (cw !== lastW) { lastW = cw; drawMap(); } }); ro.observe($('#map'));
     const mo = new MutationObserver(() => drawMap()); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMap); })

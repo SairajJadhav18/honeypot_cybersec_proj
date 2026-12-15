@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Threat report: SSH and Telnet honeypot activity</title>
+<meta name="description" content="One-page SOC-style threat report on 611 attacker sessions captured by a Cowrie SSH/Telnet honeypot, Aug to Dec 2026.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--muted:light-dark(#545b60,#9fb0b9);--rule:light-dark(#cfd9de,#2a3a42);--red:light-dark(#e3120b,#ff5a4a);--slate:light-dark(#2e6f8e,#6aaecb);--panel:light-dark(#e3ecf0,#18252c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:900px;margin:0 auto;padding:0 20px 40px;border-top:6px solid var(--red)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(28px,4vw,38px);margin:14px 0 6px}
+h2{font-size:19px;margin:22px 0 8px;padding-top:12px;border-top:1px solid var(--rule)}
+p{margin:0 0 8px}ul,ol{margin:0 0 8px;padding-left:20px}li{margin-bottom:4px}
+a{color:var(--slate)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.tlp{display:inline-block;background:#121212;color:#fff;font-weight:600;font-size:12px;padding:3px 8px;border-radius:3px;margin-top:16px}
+.bluf{background:var(--panel);padding:14px 16px;border-left:4px solid var(--red);margin-top:14px}
+.bluf b{color:var(--red)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:12px;color:var(--muted);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+code{font:12.5px ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 28px}
+.scroll{overflow-x:auto}
+.small{font-size:12.5px;color:var(--muted)}
+.back{display:inline-block;margin-top:14px;font-size:14px}
+@media print{body{font-size:11px}main{padding:0;border-top-width:4px;max-width:none}h1{font-size:24px}h2{font-size:14px;margin:10px 0 4px;padding-top:6px}.back{display:none}a{color:inherit;text-decoration:none}.bluf{padding:8px 10px}@page{size:A4;margin:12mm}}
+</style>
+</head>
+<body>
+<main>
+ <a class="back" href="index.html">← Back to the dashboard</a>
+ <span class="tlp">TLP:CLEAR</span>
+ <h1>Threat report: automated SSH and Telnet intrusions against an internet-facing honeypot</h1>
+ <div class="meta"><span>Report HP-2026-001</span><span>15 December 2026</span><span>Analyst: SairajJadhav18</span><span>Period: 30 Aug to 1 Dec 2026</span><span>Confidence: moderate</span></div>
+
+ <div class="bluf"><b>Bottom line.</b> Exposed SSH and Telnet services are compromised by fully automated botnets that guess simple passwords, check whether the machine is worth using, then install a persistent SSH-key backdoor or IoT botnet malware within minutes. One toolkit accounts for 91% of backdoor installs. <b>Disable password authentication and Telnet on anything internet-facing.</b></div>
+
+ <h2>Scope and sources</h2>
+ <p>611 attacker sessions (325 Telnet, 280 SSH) from 50 source countries, captured by an internet-facing Cowrie medium-interaction honeypot and published as the <a href="https://huggingface.co/datasets/elsiddik/cowrie-honeypot-ai-sample">Cowrie AI-ready sessions sample</a> (Elsiddik, CC BY 4.0). Supplemented by a self-built low-interaction honeypot tested in a lab. The publisher removed IPs, credentials and URLs before release.</p>
+
+ <h2>Key findings</h2>
+ <ol>
+  <li><b>One toolkit, many IPs.</b> 135 of 148 SSH-key backdoor sessions (91%) share HASSH <code>f555226df1963d1d3c09daf865abdc9a</code> (libssh 0.9.6), from 126 addresses in 36 countries: a single botnet operation rotating source IPs.</li>
+  <li><b>Protocol splits the threat.</b> 147 of 150 botnet-infection sessions used Telnet (IoT/router malware, Mirai-style BusyBox checks); all 150 persistence sessions used SSH (server backdoors).</li>
+  <li><b>Weak credentials are the entry point.</b> 605 of 611 sessions logged in successfully (T1078). 282 of 564 passwords with a known type (50%) were lowercase-only or digits-only.</li>
+  <li><b>Infrastructure is separated.</b> In 126 of 134 sessions that contacted a download server (94%), it was a different host from the attacker: blocking scanner IPs does not stop payload delivery.</li>
+ </ol>
+
+ <div class="two">
+  <div>
+   <h2>Observed techniques (MITRE ATT&amp;CK)</h2>
+   <table><thead><tr><th>ID</th><th>Technique</th><th>Sessions</th></tr></thead><tbody>
+    <tr><td>T1078</td><td>Valid Accounts</td><td class="n">605</td></tr>
+    <tr><td>T1082</td><td>System Information Discovery</td><td class="n">324</td></tr>
+    <tr><td>T1105</td><td>Ingress Tool Transfer</td><td class="n">277</td></tr>
+    <tr><td>T1059.004</td><td>Unix Shell</td><td class="n">232</td></tr>
+    <tr><td>T1222.002</td><td>Linux File Permissions Modification</td><td class="n">231</td></tr>
+    <tr><td>T1070.004</td><td>File Deletion</td><td class="n">228</td></tr>
+    <tr><td>T1098.004</td><td>SSH Authorized Keys</td><td class="n">148</td></tr>
+    <tr><td>T1090</td><td>Proxy</td><td class="n">43</td></tr>
+   </tbody></table>
+  </div>
+  <div>
+   <h2>Indicators</h2>
+   <div class="scroll"><table><thead><tr><th>Type</th><th>Value</th><th>Sessions</th></tr></thead><tbody>
+    <tr><td>HASSH</td><td><code>f555226df1963d1d3c09daf865abdc9a</code> (libssh 0.9.6)</td><td class="n">141</td></tr>
+    <tr><td>HASSH</td><td><code>16443846184eafde36765c9bab2f4397</code> (Go)</td><td class="n">19</td></tr>
+    <tr><td>SHA-256</td><td><code>a8460f446be540410004b1a8db4083773fa46f7fe76fa84219c93daa1669f8f2</code></td><td class="n">149</td></tr>
+    <tr><td>SHA-256</td><td><code>01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b</code></td><td class="n">69</td></tr>
+    <tr><td>Behaviour</td><td><code>chattr -ia .ssh; lockr -ia .ssh</code> then overwrite <code>authorized_keys</code></td><td class="n">151</td></tr>
+   </tbody></table></div>
+   <p class="small">File hashes are the most frequent payloads; their file types were not verified here. Check them in a sandbox or threat-intel service before acting.</p>
+  </div>
+ </div>
+
+ <h2>Recommendations</h2>
+ <div class="two">
+  <ul>
+   <li><b>Prevent:</b> SSH keys only (<code>PasswordAuthentication no</code>), no root login, Telnet disabled, default device credentials changed.</li>
+   <li><b>Detect:</b> alert on writes to <code>~/.ssh/authorized_keys</code>, any use of <code>chattr</code>, and servers making outbound <code>wget</code>/<code>curl</code> requests.</li>
+  </ul>
+  <ul>
+   <li><b>Hunt:</b> search SSH logs for the HASSH values above; they identify the tool even as IPs change.</li>
+   <li><b>Respond:</b> treat any unexplained key in <code>authorized_keys</code> as a full compromise: rebuild, don't clean.</li>
+  </ul>
+ </div>
+
+ <h2>Confidence and limitations</h2>
+ <p class="small">Moderate confidence. The sample was balanced by the publisher across attack types (about 150 sessions per common type), so proportions between types do not reflect real-world frequency; the findings above compare within types. Labels come from the publisher's automated rules and were not hand-reviewed. Source country reflects the connecting host, not the operator. Single-sensor data: results may differ by region.</p>
+</main>
+</body>
+</html>

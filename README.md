@@ -1,6 +1,6 @@
 # Honeypot: what attackers do after breaking into a server
 
-**Live dashboard:** https://sairajjadhav18.github.io/honeypot_cybersec_proj/
+**Live dashboard:** https://sairajjadhav18.github.io/honeypot_cybersec_proj/ · **Threat report:** [report.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/report.html)
 
 A beginner-built cybersecurity project, made to learn from and to show:
 
@@ -8,24 +8,19 @@ A beginner-built cybersecurity project, made to learn from and to show:
 - **Cowrie** (optional, one command): the industry-standard SSH/Telnet honeypot, run alongside mine, with its logs merged into the same pipeline.
 - **A hardened Docker setup**: non-root, read-only, all Linux capabilities dropped, bound to localhost only.
 - **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0).
-- **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: a draggable 3D globe of attack origins, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
+- **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: a draggable 3D globe with a live attack replay, four data-backed findings, a step-by-step attacker session replay, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
 
 ![Pipeline](https://img.shields.io/badge/Python-3.12-blue) ![Docker](https://img.shields.io/badge/Docker-hardened-2496ED) ![D3](https://img.shields.io/badge/D3.js-v7-F9A03C)
 
 ## Architecture
-```
- ┌─────────── Docker container (localhost only) ───────────┐
- │  ssh_honeypot.py  :2222   ─┐                            │
- │  web_honeypot.py  :8080   ─┴─> logs/events.jsonl        │
- └─────────────────────────────────────────────────────────┘
-          + public Cowrie dataset (Hugging Face)
-                        │
-          pipeline/build_dashboard_data.py   (anonymise + summarise)
-                        │
-               docs/data/summary.json
-                        │
-            docs/index.html  (D3 dashboard on GitHub Pages)
-```
+![Architecture: honeypots in Docker, JSON logs, Python pipeline with public dataset, D3 dashboard](docs/architecture.svg)
+
+## Key findings
+From 611 real attacker sessions (details in the [threat report](https://sairajjadhav18.github.io/honeypot_cybersec_proj/report.html)):
+- **91%** of SSH-key backdoors came from **one toolkit** (same HASSH fingerprint) rotating through 126 IPs in 36 countries.
+- **147 of 150** IoT-botnet infections came over **Telnet**; all 150 server backdoors used **SSH**.
+- **50%** of passwords that worked were lowercase-only or digits-only.
+- In **94%** of sessions that contacted a download server, that server was a different machine from the attacker.
 
 ## Run it yourself
 Needs Python 3.10+ and Docker Desktop.
@@ -69,6 +64,11 @@ The `lessons/` folder explains every part for beginners:
 8. [Publishing on GitHub Pages](lessons/08-publish-on-github-pages.md)
 9. [Cowrie, and the checklist for going live](lessons/09-cowrie-and-going-live.md)
 10. [Reading the research: four IEEE papers](lessons/10-research-papers.md)
+11. [Drawing an architecture diagram](lessons/11-architecture-diagrams.md)
+12. [Replaying a session and mapping it to MITRE ATT&CK](lessons/12-session-replay-and-attack-mapping.md)
+13. [Turning data into findings](lessons/13-finding-insights.md)
+14. [Writing a SOC threat report](lessons/14-writing-a-threat-report.md)
+15. [Recording a demo video for LinkedIn](lessons/15-recording-a-demo-video.md)
 
 ## Research
 The design draws on four IEEE papers, summarised on the dashboard and in [lesson 10](lessons/10-research-papers.md): Spitzner (ACSAC 2003), Thom et al. (CCWC 2021), Shamsi et al. (EuroS&PW 2022) and Otal & Canbaz (CNS 2024).
