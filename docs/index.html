@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honeypot attack dashboard</title>
+<meta name="claude:search" content="A cybersecurity portfolio dashboard for a honeypot project. It shows real SSH and Telnet attacks captured by a public Cowrie honeypot dataset on a world map, with charts of attack types, MITRE ATT&amp;CK techniques, attacker commands and tools, plus results from a self-built Python honeypot tested in a local lab. Styled like a newspaper data page.">
+<meta name="description" content="Honeypot project: what real attackers do after breaking into an exposed server, visualised.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--muted:light-dark(#545b60,#9fb0b9);
+ --panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#cfd9de,#2a3a42);--red:light-dark(#e3120b,#ff5a4a);
+ --slate:light-dark(#2e6f8e,#6aaecb);--land:light-dark(#eef1f3,#22313a);--lo:light-dark(#cce3fd,#1b3f6b);--hi:light-dark(#0e3d7e,#b6d5f8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:13.5px/1.4 ui-monospace,Menlo,Consolas,monospace}
+html{scroll-padding-top:72px}
+a{color:var(--slate)}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,5vw,52px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 12px;max-width:70ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{border-top:6px solid var(--red)}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:14px;padding:6px 12px;margin-bottom:20px}
+.top{padding-bottom:24px}
+.dek{font-size:18px;color:var(--muted);margin-top:14px}
+.by{font-size:14px;color:var(--muted)}
+nav{border-block:1px solid var(--rule);background:var(--bg)}
+nav .wrap{display:flex;gap:20px;white-space:nowrap}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:12px 0}
+nav a:hover{color:var(--red)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-bottom:1px solid var(--rule)}
+.kpi{padding:18px 16px 18px 0;border-right:1px solid var(--rule)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font:600 clamp(30px,4vw,40px)/1 "Source Serif 4",Georgia,serif}
+.kpi b.hot{color:var(--red)}
+.kpi span{font-size:14px;color:var(--muted)}
+section{padding:40px 0;border-bottom:1px solid var(--rule)}
+section.panel{background:var(--panel);border:0}
+.lede{color:var(--muted);margin-bottom:20px}
+.mapgrid{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:800px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+#map{width:100%;height:auto;display:block}
+#map path{stroke:var(--bg);stroke-width:.5}
+#map path.has{cursor:pointer}
+#map path.has:hover,#map path.on{stroke:var(--ink);stroke-width:1.2}
+.scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:8px}
+.scale i{display:block;width:160px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--lo),var(--hi))}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,10em) minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.row .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .n{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:14px;background:var(--slate);border-radius:0 4px 4px 0;min-width:2px}
+.bar.red{background:var(--red)}
+.row:hover .bar{filter:brightness(1.15)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:36px}
+.types{display:grid;gap:16px}
+.type .head{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.type .head span{font-variant-numeric:tabular-nums;font-weight:500}
+.type .bar{margin:5px 0}
+.type p{font-size:14px;color:var(--muted);margin:0}
+.note{font-size:13px;color:var(--muted);border-left:3px solid var(--red);padding-left:10px;margin-top:18px}
+#weeks{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--ink);margin-top:10px}
+#weeks div{flex:1;background:var(--slate);border-radius:3px 3px 0 0;position:relative;min-height:2px}
+#weeks div:hover{background:var(--red)}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--muted)}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmd code{background:var(--panel);padding:2px 5px;border-radius:3px}
+section.panel .cmd code{background:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:20px}
+.step{padding:16px 18px 16px 0;border-top:4px solid var(--slate);position:relative}
+.step:first-child{border-top-color:var(--red)}
+.step b{display:block;font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:8px 0 4px}
+.step p{font-size:14px;color:var(--muted)}
+.step small{font-size:13px;font-weight:600;color:var(--slate)}
+.lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
+.feed{font-size:14px}
+.feed td{padding:6px 10px 6px 0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--slate);color:var(--bg)}
+.pill.http{background:var(--red)}
+ul.safe{padding-left:20px;margin:0}ul.safe li{margin-bottom:8px;max-width:70ch}
+footer{padding:28px 0 48px;font-size:14px;color:var(--muted)}
+details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
+#status{color:var(--muted);font-size:14px}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <span class="tab">Honeypot project</span>
+  <h1>What attackers do in the first seconds after breaking into a server</h1>
+  <p class="dek">I built a honeypot, a decoy server that exists only to be attacked, and analysed 611 real break-ins captured by an internet-facing honeypot. Almost all of them were bots: they logged in, checked whether the machine was worth using, then tried to plant a backdoor or download malware.</p>
+  <p class="by">Built by <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Python, Docker, D3 · <span id="status">Loading data…</span></p>
+ </div>
+ <nav><div class="wrap scroll">
+  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#commands">Commands</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a>
+ </div></nav>
+</header>
+
+<main>
+ <div class="wrap"><div class="kpis" id="kpis"></div></div>
+
+ <section id="where"><div class="wrap">
+  <h2>Attacks came from <span id="nCountries">many</span> countries</h2>
+  <p class="lede">Country of the connecting address. Attackers often route through hacked machines or rented cloud servers, so this shows where the bots run, not where the people behind them live.</p>
+  <div class="mapgrid">
+   <div><svg id="map" role="img" aria-label="World map of attack sessions by country"></svg>
+    <div class="scale"><span>Fewer sessions</span><i></i><span>More</span></div></div>
+   <div><h3>Top countries</h3><div class="rows" id="countries"></div></div>
+  </div>
+  <details><summary>Show all countries as a table</summary><div class="scroll"><table class="stack"><thead><tr><th>Country</th><th>Code</th><th>Sessions</th></tr></thead><tbody id="ctable"></tbody></table></div></details>
+ </div></section>
+
+ <section id="when"><div class="wrap">
+  <h2>The attacks never stop</h2>
+  <p class="lede" id="whenLede">Sessions per week across the capture period.</p>
+  <div id="weeks" role="img" aria-label="Weekly sessions bar chart"></div>
+  <div class="axis"><span id="wFirst"></span><span id="wLast"></span></div>
+ </div></section>
+
+ <section id="what" class="panel"><div class="wrap">
+  <h2>Once inside, bots set up shop</h2>
+  <p class="lede">Each session was classified by what the attacker did after logging in.</p>
+  <div class="two">
+   <div class="types" id="types"></div>
+   <div>
+    <h3>Software the attackers connected with</h3>
+    <p class="lede" style="font-size:14px">The SSH client version string each bot announced. Scripting libraries like libssh and Go, not a person at a terminal.</p>
+    <div class="rows" id="clients"></div>
+    <div class="note" id="sampleNote"></div>
+   </div>
+  </div>
+ </div></section>
+
+ <section id="commands"><div class="wrap">
+  <h2>The commands they typed, explained</h2>
+  <p class="lede">The most common commands, counted once per session. Secrets and keys were redacted by the dataset publisher.</p>
+  <div class="scroll"><table class="stack cmd"><thead><tr><th>Command</th><th>What it does</th><th>Sessions</th></tr></thead><tbody id="cmds"></tbody></table></div>
+ </div></section>
+
+ <section id="mitre"><div class="wrap">
+  <h2>Mapped to MITRE ATT&amp;CK</h2>
+  <p class="lede">MITRE ATT&amp;CK is the industry's shared catalogue of attacker techniques. Mapping behaviour to it lets defenders compare attacks and pick detections. Number of sessions showing each technique:</p>
+  <div class="rows" id="mitreRows"></div>
+ </div></section>
+
+ <section id="lab" class="panel"><div class="wrap">
+  <h2>My honeypot, tested in a lab</h2>
+  <p class="lede" id="labLede">I wrote a fake SSH server and a fake web admin login in Python. They accept no one and log every attempt. I tested them by running a brute-force bot simulator against them on my own computer.</p>
+  <div class="lab" id="labGrid"></div>
+  <p class="note">Lab data: these attempts come from my own simulator, run against my own machine, not from real attackers.</p>
+ </div></section>
+
+ <section id="how"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="lede">From a decoy server to this page in four steps. All of the code is <a href="https://github.com/SairajJadhav18/honeypot">on GitHub</a>.</p>
+  <div class="steps">
+   <div class="step"><small>Step 1</small><b>Decoy services</b><p>A fake SSH server (Python and paramiko) and a fake router login page. Both look real, reject every login and run nothing an attacker sends.</p></div>
+   <div class="step"><small>Step 2</small><b>Structured logs</b><p>Every connection and password attempt is written as one JSON line, ready for tools like jq, pandas or a SIEM.</p></div>
+   <div class="step"><small>Step 3</small><b>Data pipeline</b><p>A Python script merges my logs with a public Cowrie dataset, masks IP addresses, maps countries and counts techniques.</p></div>
+   <div class="step"><small>Step 4</small><b>This dashboard</b><p>A static site with D3. It reads one small summary file and is hosted free on GitHub Pages.</p></div>
+  </div>
+ </div></section>
+
+ <section id="safety"><div class="wrap">
+  <h2>Kept safe and legal</h2>
+  <ul class="safe">
+   <li>The honeypot runs in a locked-down Docker container: non-root user, read-only filesystem, every Linux capability dropped, memory and process limits.</li>
+   <li>It is bound to my own computer only (127.0.0.1), so nothing is exposed to the internet.</li>
+   <li>No attacker command is ever executed. The fake SSH server refuses every login, so no shell exists.</li>
+   <li>Published data holds no raw IP addresses or passwords: the public dataset was anonymised by its publisher, and my pipeline masks addresses before anything leaves my machine.</li>
+   <li>The attack simulator refuses any target except my own machine.</li>
+  </ul>
+ </div></section>
+</main>
+
+<footer><div class="wrap">
+ <p id="credit"></p>
+ <p>Code: <a href="https://github.com/SairajJadhav18/honeypot">github.com/SairajJadhav18/honeypot</a> · Map data: Natural Earth via world-atlas · Charts: D3.</p>
+</div></footer>
+<div id="tip" role="status"></div>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/topojson-client.min.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => Number(n).toLocaleString('en-US');
+const pct = (a, b) => Math.round(100 * a / b) + '%';
+const tip = $('#tip');
+const showTip = (e, html) => { tip.innerHTML = html; tip.style.opacity = 1;
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8); tip.style.left = x + 'px'; tip.style.top = (e.clientY + 14) + 'px'; };
+const hideTip = () => { tip.style.opacity = 0; };
+const dateText = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', {day:'numeric', month:'short', year:'numeric', timeZone:'UTC'});
+
+const barRows = (items, label, value, max, cls = '') => items.map(it =>
+  `<div class="row" data-tip="${esc(label(it))}: ${fmt(value(it))}"><span class="t" title="${esc(label(it))}">${esc(label(it))}</span>` +
+  `<div class="bar ${cls}" style="width:${100 * value(it) / max}%"></div><span class="n">${fmt(value(it))}</span></div>`).join('');
+
+document.addEventListener('mousemove', e => { const r = e.target.closest?.('[data-tip]'); if (r) showTip(e, esc(r.dataset.tip)); else if (!e.target.closest?.('#map')) hideTip(); });
+
+let S, world;
+
+function render() {
+  const k = S.kpis;
+  $('#status').textContent = `Data: ${dateText(k.first)} to ${dateText(k.last)}`;
+  $('#kpis').innerHTML = [
+    [fmt(k.sessions), 'attacker sessions'],
+    [k.countries, 'source countries'],
+    [k.days, 'days of capture'],
+    [fmt(k.ssh_key), 'backdoor SSH keys planted', 1],
+    [fmt(k.downloads), 'sessions downloading tools or malware', 1],
+    [pct(k.telnet, k.telnet + k.ssh), 'came in over Telnet'],
+  ].map(([v, l, hot]) => `<div class="kpi"><b class="${hot ? 'hot' : ''}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+
+  $('#nCountries').textContent = k.countries;
+  const C = S.countries, cmax = C[0].n;
+  $('#countries').innerHTML = barRows(C.slice(0, 10), c => c.name, c => c.n, cmax);
+  $('#ctable').innerHTML = C.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.code)}</td><td class="num">${fmt(c.n)}</td></tr>`).join('');
+
+  // weekly bars
+  const weeks = new Map();
+  for (const {d, n} of S.daily) { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); const key = t.toISOString().slice(0, 10); weeks.set(key, (weeks.get(key) || 0) + n); }
+  const W = [...weeks.entries()].sort(), wmax = Math.max(...W.map(w => w[1]));
+  $('#weeks').innerHTML = W.map(([d, n]) => `<div style="height:${100 * n / wmax}%" data-tip="Week of ${esc(dateText(d))}: ${n} sessions"></div>`).join('');
+  $('#wFirst').textContent = dateText(W[0][0]); $('#wLast').textContent = dateText(W[W.length - 1][0]);
+  const avg = (k.sessions / W.length).toFixed(0);
+  $('#whenLede').textContent = `Sessions per week. About ${avg} a week in this sample, with no quiet period: bots scan the whole internet around the clock.`;
+
+  const L = S.labels, lmax = L[0].n;
+  $('#types').innerHTML = L.map(l => `<div class="type" data-tip="${esc(l.name)}: ${l.n} sessions"><div class="head">${esc(l.name)}<span>${fmt(l.n)}</span></div><div class="bar ${/Persistence|Botnet/.test(l.name) ? 'red' : ''}" style="width:${100 * l.n / lmax}%"></div><p>${esc(l.help)}</p></div>`).join('');
+  $('#clients').innerHTML = barRows(S.clients, c => c.name, c => c.n, S.clients[0].n);
+  $('#sampleNote').textContent = S.source.note;
+
+  $('#cmds').innerHTML = S.commands.map(c => `<tr><td><code>${esc(c.cmd)}</code></td><td>${esc(c.help || '')}</td><td class="num">${fmt(c.n)}</td></tr>`).join('');
+  $('#mitreRows').innerHTML = barRows(S.mitre, m => `${m.id} ${m.name}`, m => m.n, S.mitre[0].n);
+
+  const Lb = S.local;
+  if (Lb) {
+    const list = (title, arr) => `<div><h3>${esc(title)}</h3><div class="rows">${barRows(arr.map(([t, n]) => ({t: t || '(empty)', n})), x => x.t, x => x.n, arr[0]?.[1] || 1)}</div></div>`;
+    $('#labLede').textContent += ` Test run on ${dateText(Lb.first.slice(0, 10))}: ${fmt(Lb.attempts)} login attempts logged (${Object.entries(Lb.by_service).map(([s, n]) => `${n} ${s.toUpperCase()}`).join(', ')}), all rejected.`;
+    $('#labGrid').innerHTML = list('Usernames tried', Lb.usernames) + list('Passwords tried', Lb.passwords) +
+      `<div><h3>Latest attempts</h3><table class="feed"><tbody>${Lb.recent.slice(0, 8).map(r => `<tr><td><span class="pill ${r.service === 'http' ? 'http' : ''}">${esc(r.service.toUpperCase())}</span></td><td><code>${esc(r.username)}:${esc(r.password)}</code></td><td>${esc(r.src)}</td></tr>`).join('')}</tbody></table></div>`;
+  } else {
+    $('#labGrid').innerHTML = '<p>Run the honeypot and the simulator, then rebuild the data to see results here.</p>';
+  }
+
+  const src = S.source;
+  $('#credit').innerHTML = `Attack data: <a href="${esc(src.url)}">${esc(src.name)}</a> by ${esc(src.author)}, licensed <a href="${esc(src.license_url)}">${esc(src.license)}</a>. Summarised and visualised by me; the publisher removed IP addresses, credentials and malware before release.`;
+  drawMap();
+}
+
+function drawMap() {
+  const svg = d3.select('#map'), w = $('#map').clientWidth || 700, h = Math.round(w * 0.52);
+  svg.attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
+  const feats = topojson.feature(world, world.objects.countries).features.filter(f => f.properties.name !== 'Antarctica');
+  const proj = d3.geoNaturalEarth1().fitSize([w, h], {type: 'FeatureCollection', features: feats});
+  const path = d3.geoPath(proj);
+  const byNum = new Map(S.countries.map(c => [String(c.num).padStart(3, '0'), c]));
+  const probe = $('#tip'), keep = probe.style.color;
+  const css = v => { probe.style.color = `var(${v})`; const c = getComputedStyle(probe).color; probe.style.color = keep; return c; };
+  const col = d3.scaleSequentialSqrt(d3.interpolateRgb(css('--lo'), css('--hi'))).domain([0, S.countries[0].n]);
+  const land = css('--land');
+  svg.selectAll('path').data(feats).join('path')
+    .attr('d', path)
+    .attr('class', f => byNum.has(f.id) ? 'has' : null)
+    .attr('fill', f => byNum.has(f.id) ? col(byNum.get(f.id).n) : land)
+    .on('mousemove', (e, f) => { const c = byNum.get(f.id); showTip(e, c ? `<b>${esc(c.name)}</b><br>${fmt(c.n)} sessions` : `${esc(f.properties.name)}<br>no sessions`); })
+    .on('mouseleave', hideTip);
+}
+
+async function load(url, label) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${label}: ${r.status}`);
+  return r.json();
+}
+
+Promise.all([load('data/summary.json', 'summary'), load('data/countries-110m.json', 'map')])
+  .then(([s, w]) => { S = s; world = w; render();
+    let lastW = 0; const ro = new ResizeObserver(() => { const cw = $('#map').clientWidth; if (cw !== lastW) { lastW = cw; drawMap(); } }); ro.observe($('#map'));
+    const mo = new MutationObserver(() => drawMap()); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMap); })
+  .catch(e => { $('#status').textContent = 'Could not load the data (' + e.message + '). If you opened this file directly, run a local server: python -m http.server -d docs'; });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+paramiko==3.5.1
+pycountry==24.6.1

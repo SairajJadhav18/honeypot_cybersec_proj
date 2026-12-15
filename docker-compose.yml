@@ -1,0 +1,18 @@
+services:
+  honeypot:
+    build: ./honeypot
+    container_name: honeypot
+    # Bind to 127.0.0.1 ONLY: the fake services are reachable from your own
+    # computer, never from your network or the internet.
+    ports:
+      - "127.0.0.1:2222:2222"   # fake SSH
+      - "127.0.0.1:8080:8080"   # fake web admin login
+    volumes:
+      - ./logs:/logs            # the only folder the container can write to on your machine
+    read_only: true             # the container's own filesystem can't be changed
+    cap_drop: [ALL]             # drop every Linux privilege
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m             # a flood of connections can't eat your RAM
+    pids_limit: 200
+    restart: unless-stopped

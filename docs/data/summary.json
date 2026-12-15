@@ -1,0 +1,1068 @@
+{
+ "source": {
+  "name": "Cowrie SSH/Telnet Honeypot, AI-Ready Attack Sessions (free sample)",
+  "author": "Elsiddik",
+  "url": "https://huggingface.co/datasets/elsiddik/cowrie-honeypot-ai-sample",
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "note": "The publisher balanced this sample across attack types (about 150 sessions per common type), so the type mix shows variety, not real-world frequency."
+ },
+ "kpis": {
+  "sessions": 611,
+  "first": "2026-08-30",
+  "last": "2026-12-01",
+  "days": 94,
+  "countries": 50,
+  "telnet": 325,
+  "ssh": 280,
+  "hosting": 119,
+  "ssh_key": 148,
+  "downloads": 237,
+  "commands": 4429
+ },
+ "daily": [
+  {
+   "d": "2026-08-30",
+   "n": 3
+  },
+  {
+   "d": "2026-08-31",
+   "n": 2
+  },
+  {
+   "d": "2026-09-01",
+   "n": 2
+  },
+  {
+   "d": "2026-09-02",
+   "n": 1
+  },
+  {
+   "d": "2026-09-03",
+   "n": 1
+  },
+  {
+   "d": "2026-09-04",
+   "n": 1
+  },
+  {
+   "d": "2026-09-05",
+   "n": 1
+  },
+  {
+   "d": "2026-09-06",
+   "n": 2
+  },
+  {
+   "d": "2026-09-07",
+   "n": 5
+  },
+  {
+   "d": "2026-09-08",
+   "n": 4
+  },
+  {
+   "d": "2026-09-09",
+   "n": 9
+  },
+  {
+   "d": "2026-09-11",
+   "n": 2
+  },
+  {
+   "d": "2026-09-13",
+   "n": 6
+  },
+  {
+   "d": "2026-09-14",
+   "n": 2
+  },
+  {
+   "d": "2026-09-15",
+   "n": 6
+  },
+  {
+   "d": "2026-09-16",
+   "n": 2
+  },
+  {
+   "d": "2026-09-17",
+   "n": 4
+  },
+  {
+   "d": "2026-09-18",
+   "n": 6
+  },
+  {
+   "d": "2026-09-19",
+   "n": 1
+  },
+  {
+   "d": "2026-09-20",
+   "n": 6
+  },
+  {
+   "d": "2026-09-21",
+   "n": 3
+  },
+  {
+   "d": "2026-09-22",
+   "n": 4
+  },
+  {
+   "d": "2026-09-23",
+   "n": 7
+  },
+  {
+   "d": "2026-09-24",
+   "n": 7
+  },
+  {
+   "d": "2026-09-25",
+   "n": 7
+  },
+  {
+   "d": "2026-09-26",
+   "n": 2
+  },
+  {
+   "d": "2026-09-27",
+   "n": 4
+  },
+  {
+   "d": "2026-09-29",
+   "n": 9
+  },
+  {
+   "d": "2026-09-30",
+   "n": 3
+  },
+  {
+   "d": "2026-10-02",
+   "n": 1
+  },
+  {
+   "d": "2026-10-03",
+   "n": 7
+  },
+  {
+   "d": "2026-10-04",
+   "n": 6
+  },
+  {
+   "d": "2026-10-05",
+   "n": 2
+  },
+  {
+   "d": "2026-10-06",
+   "n": 10
+  },
+  {
+   "d": "2026-10-07",
+   "n": 4
+  },
+  {
+   "d": "2026-10-08",
+   "n": 8
+  },
+  {
+   "d": "2026-10-09",
+   "n": 8
+  },
+  {
+   "d": "2026-10-10",
+   "n": 12
+  },
+  {
+   "d": "2026-10-11",
+   "n": 6
+  },
+  {
+   "d": "2026-10-12",
+   "n": 12
+  },
+  {
+   "d": "2026-10-13",
+   "n": 8
+  },
+  {
+   "d": "2026-10-14",
+   "n": 5
+  },
+  {
+   "d": "2026-10-15",
+   "n": 7
+  },
+  {
+   "d": "2026-10-16",
+   "n": 8
+  },
+  {
+   "d": "2026-10-17",
+   "n": 9
+  },
+  {
+   "d": "2026-10-18",
+   "n": 9
+  },
+  {
+   "d": "2026-10-19",
+   "n": 8
+  },
+  {
+   "d": "2026-10-20",
+   "n": 8
+  },
+  {
+   "d": "2026-10-21",
+   "n": 4
+  },
+  {
+   "d": "2026-10-22",
+   "n": 2
+  },
+  {
+   "d": "2026-10-23",
+   "n": 2
+  },
+  {
+   "d": "2026-10-24",
+   "n": 5
+  },
+  {
+   "d": "2026-10-25",
+   "n": 9
+  },
+  {
+   "d": "2026-10-26",
+   "n": 11
+  },
+  {
+   "d": "2026-10-27",
+   "n": 8
+  },
+  {
+   "d": "2026-10-28",
+   "n": 7
+  },
+  {
+   "d": "2026-10-29",
+   "n": 6
+  },
+  {
+   "d": "2026-10-30",
+   "n": 10
+  },
+  {
+   "d": "2026-10-31",
+   "n": 5
+  },
+  {
+   "d": "2026-11-01",
+   "n": 6
+  },
+  {
+   "d": "2026-11-02",
+   "n": 3
+  },
+  {
+   "d": "2026-11-03",
+   "n": 5
+  },
+  {
+   "d": "2026-11-04",
+   "n": 3
+  },
+  {
+   "d": "2026-11-05",
+   "n": 6
+  },
+  {
+   "d": "2026-11-06",
+   "n": 19
+  },
+  {
+   "d": "2026-11-07",
+   "n": 14
+  },
+  {
+   "d": "2026-11-08",
+   "n": 3
+  },
+  {
+   "d": "2026-11-09",
+   "n": 1
+  },
+  {
+   "d": "2026-11-10",
+   "n": 3
+  },
+  {
+   "d": "2026-11-11",
+   "n": 2
+  },
+  {
+   "d": "2026-11-12",
+   "n": 3
+  },
+  {
+   "d": "2026-11-13",
+   "n": 5
+  },
+  {
+   "d": "2026-11-14",
+   "n": 7
+  },
+  {
+   "d": "2026-11-15",
+   "n": 2
+  },
+  {
+   "d": "2026-11-16",
+   "n": 7
+  },
+  {
+   "d": "2026-11-17",
+   "n": 5
+  },
+  {
+   "d": "2026-11-18",
+   "n": 8
+  },
+  {
+   "d": "2026-11-19",
+   "n": 3
+  },
+  {
+   "d": "2026-11-20",
+   "n": 9
+  },
+  {
+   "d": "2026-11-21",
+   "n": 3
+  },
+  {
+   "d": "2026-11-22",
+   "n": 7
+  },
+  {
+   "d": "2026-11-23",
+   "n": 13
+  },
+  {
+   "d": "2026-11-24",
+   "n": 13
+  },
+  {
+   "d": "2026-11-25",
+   "n": 22
+  },
+  {
+   "d": "2026-11-26",
+   "n": 12
+  },
+  {
+   "d": "2026-11-27",
+   "n": 12
+  },
+  {
+   "d": "2026-11-28",
+   "n": 22
+  },
+  {
+   "d": "2026-11-29",
+   "n": 23
+  },
+  {
+   "d": "2026-11-30",
+   "n": 25
+  },
+  {
+   "d": "2026-12-01",
+   "n": 26
+  }
+ ],
+ "countries": [
+  {
+   "code": "PK",
+   "num": "586",
+   "name": "Pakistan",
+   "n": 116
+  },
+  {
+   "code": "US",
+   "num": "840",
+   "name": "United States",
+   "n": 92
+  },
+  {
+   "code": "CN",
+   "num": "156",
+   "name": "China",
+   "n": 45
+  },
+  {
+   "code": "UA",
+   "num": "804",
+   "name": "Ukraine",
+   "n": 35
+  },
+  {
+   "code": "KR",
+   "num": "410",
+   "name": "South Korea",
+   "n": 30
+  },
+  {
+   "code": "DE",
+   "num": "276",
+   "name": "Germany",
+   "n": 29
+  },
+  {
+   "code": "VN",
+   "num": "704",
+   "name": "Vietnam",
+   "n": 26
+  },
+  {
+   "code": "IR",
+   "num": "364",
+   "name": "Iran",
+   "n": 25
+  },
+  {
+   "code": "IN",
+   "num": "356",
+   "name": "India",
+   "n": 20
+  },
+  {
+   "code": "GB",
+   "num": "826",
+   "name": "United Kingdom",
+   "n": 19
+  },
+  {
+   "code": "RU",
+   "num": "643",
+   "name": "Russian Federation",
+   "n": 18
+  },
+  {
+   "code": "SG",
+   "num": "702",
+   "name": "Singapore",
+   "n": 17
+  },
+  {
+   "code": "HK",
+   "num": "344",
+   "name": "Hong Kong",
+   "n": 14
+  },
+  {
+   "code": "PA",
+   "num": "591",
+   "name": "Panama",
+   "n": 10
+  },
+  {
+   "code": "ID",
+   "num": "360",
+   "name": "Indonesia",
+   "n": 9
+  },
+  {
+   "code": "NL",
+   "num": "528",
+   "name": "Netherlands",
+   "n": 9
+  },
+  {
+   "code": "BR",
+   "num": "076",
+   "name": "Brazil",
+   "n": 8
+  },
+  {
+   "code": "SC",
+   "num": "690",
+   "name": "Seychelles",
+   "n": 7
+  },
+  {
+   "code": "IT",
+   "num": "380",
+   "name": "Italy",
+   "n": 6
+  },
+  {
+   "code": "SE",
+   "num": "752",
+   "name": "Sweden",
+   "n": 5
+  },
+  {
+   "code": "FR",
+   "num": "250",
+   "name": "France",
+   "n": 5
+  },
+  {
+   "code": "AR",
+   "num": "032",
+   "name": "Argentina",
+   "n": 5
+  },
+  {
+   "code": "MX",
+   "num": "484",
+   "name": "Mexico",
+   "n": 4
+  },
+  {
+   "code": "RW",
+   "num": "646",
+   "name": "Rwanda",
+   "n": 3
+  },
+  {
+   "code": "BO",
+   "num": "068",
+   "name": "Bolivia",
+   "n": 3
+  },
+  {
+   "code": "TH",
+   "num": "764",
+   "name": "Thailand",
+   "n": 3
+  },
+  {
+   "code": "MY",
+   "num": "458",
+   "name": "Malaysia",
+   "n": 3
+  },
+  {
+   "code": "TW",
+   "num": "158",
+   "name": "Taiwan",
+   "n": 2
+  },
+  {
+   "code": "HU",
+   "num": "348",
+   "name": "Hungary",
+   "n": 2
+  },
+  {
+   "code": "CO",
+   "num": "170",
+   "name": "Colombia",
+   "n": 2
+  },
+  {
+   "code": "JP",
+   "num": "392",
+   "name": "Japan",
+   "n": 2
+  },
+  {
+   "code": "MA",
+   "num": "504",
+   "name": "Morocco",
+   "n": 2
+  },
+  {
+   "code": "UZ",
+   "num": "860",
+   "name": "Uzbekistan",
+   "n": 2
+  },
+  {
+   "code": "BG",
+   "num": "100",
+   "name": "Bulgaria",
+   "n": 2
+  },
+  {
+   "code": "EE",
+   "num": "233",
+   "name": "Estonia",
+   "n": 2
+  },
+  {
+   "code": "IL",
+   "num": "376",
+   "name": "Israel",
+   "n": 1
+  },
+  {
+   "code": "BE",
+   "num": "056",
+   "name": "Belgium",
+   "n": 1
+  },
+  {
+   "code": "MD",
+   "num": "498",
+   "name": "Moldova",
+   "n": 1
+  },
+  {
+   "code": "BD",
+   "num": "050",
+   "name": "Bangladesh",
+   "n": 1
+  },
+  {
+   "code": "MM",
+   "num": "104",
+   "name": "Myanmar",
+   "n": 1
+  },
+  {
+   "code": "CL",
+   "num": "152",
+   "name": "Chile",
+   "n": 1
+  },
+  {
+   "code": "KZ",
+   "num": "398",
+   "name": "Kazakhstan",
+   "n": 1
+  },
+  {
+   "code": "PY",
+   "num": "600",
+   "name": "Paraguay",
+   "n": 1
+  },
+  {
+   "code": "KE",
+   "num": "404",
+   "name": "Kenya",
+   "n": 1
+  },
+  {
+   "code": "AZ",
+   "num": "031",
+   "name": "Azerbaijan",
+   "n": 1
+  },
+  {
+   "code": "GH",
+   "num": "288",
+   "name": "Ghana",
+   "n": 1
+  },
+  {
+   "code": "CM",
+   "num": "120",
+   "name": "Cameroon",
+   "n": 1
+  },
+  {
+   "code": "TZ",
+   "num": "834",
+   "name": "Tanzania",
+   "n": 1
+  },
+  {
+   "code": "PT",
+   "num": "620",
+   "name": "Portugal",
+   "n": 1
+  },
+  {
+   "code": "MO",
+   "num": "446",
+   "name": "Macao",
+   "n": 1
+  }
+ ],
+ "labels": [
+  {
+   "name": "Reconnaissance",
+   "n": 150,
+   "help": "Looks around: CPU, OS, users and running processes, to decide if the box is worth using."
+  },
+  {
+   "name": "Botnet propagation",
+   "n": 150,
+   "help": "Tries to download and run malware that enlists the server in a botnet (Mirai-style)."
+  },
+  {
+   "name": "Persistence setup",
+   "n": 150,
+   "help": "Plants the attacker's own SSH key or changes passwords so they can come back later."
+  },
+  {
+   "name": "Credential brute force (login only)",
+   "n": 60,
+   "help": "Guessed a password, then left. The login is sold or saved for later."
+  },
+  {
+   "name": "Proxy / tunnel abuse",
+   "n": 43,
+   "help": "Uses the server as a relay to hide where their traffic really comes from."
+  },
+  {
+   "name": "Unclassified",
+   "n": 40,
+   "help": "Typed commands our rules could not place in any category."
+  },
+  {
+   "name": "Payload drop",
+   "n": 16,
+   "help": "Uploads a file without doing anything else we could classify."
+  },
+  {
+   "name": "Defense evasion",
+   "n": 2,
+   "help": "Kills competing malware, clears logs or disables the firewall."
+  }
+ ],
+ "mitre": [
+  {
+   "id": "T1078",
+   "name": "Valid Accounts",
+   "n": 605
+  },
+  {
+   "id": "T1082",
+   "name": "System Information Discovery",
+   "n": 324
+  },
+  {
+   "id": "T1105",
+   "name": "Ingress Tool Transfer",
+   "n": 277
+  },
+  {
+   "id": "T1059.004",
+   "name": "Command and Scripting Interpreter: Unix Shell",
+   "n": 232
+  },
+  {
+   "id": "T1222.002",
+   "name": "File and Directory Permissions Modification: Linux",
+   "n": 231
+  },
+  {
+   "id": "T1070.004",
+   "name": "Indicator Removal: File Deletion",
+   "n": 228
+  },
+  {
+   "id": "T1098.004",
+   "name": "Account Manipulation: SSH Authorized Keys",
+   "n": 148
+  },
+  {
+   "id": "T1033",
+   "name": "System Owner/User Discovery",
+   "n": 134
+  },
+  {
+   "id": "T1057",
+   "name": "Process Discovery",
+   "n": 112
+  },
+  {
+   "id": "T1098",
+   "name": "Account Manipulation",
+   "n": 89
+  }
+ ],
+ "commands": [
+  {
+   "cmd": "cd ~; chattr -ia .ssh; lockr -ia .ssh",
+   "n": 151,
+   "help": "Removes the 'immutable' flag so the SSH key folder can be overwritten."
+  },
+  {
+   "cmd": "cd ~ && rm -rf .ssh && mkdir .ssh && echo \"[REDACTED_SSH_KEY]\">>.ssh/authorized_keys && ch",
+   "n": 148,
+   "help": "Replaces the server's SSH keys with the attacker's, a permanent backdoor."
+  },
+  {
+   "cmd": "cat /proc/cpuinfo | grep name | wc -l",
+   "n": 147,
+   "help": "Counts CPU cores: is this machine worth using for cryptomining?"
+  },
+  {
+   "cmd": "system",
+   "n": 139,
+   "help": "Router/IoT shell escape: tries to break out of a restricted menu."
+  },
+  {
+   "cmd": "sh",
+   "n": 138,
+   "help": "Starts a shell, typical first step of IoT botnets."
+  },
+  {
+   "cmd": "enable",
+   "n": 138,
+   "help": "Router/IoT shell escape: tries to reach a privileged prompt."
+  },
+  {
+   "cmd": "linuxshell",
+   "n": 121,
+   "help": "Router/IoT shell escape: asks the device for a Linux shell."
+  },
+  {
+   "cmd": "uname -m",
+   "n": 113,
+   "help": "Asks which OS and CPU type this is, to pick the right malware build."
+  },
+  {
+   "cmd": "ls -lh $(which ls)",
+   "n": 111,
+   "help": "Checks whether common tools are real or a honeypot's fakes."
+  },
+  {
+   "cmd": "uname -a",
+   "n": 109,
+   "help": "Asks which OS and CPU type this is, to pick the right malware build."
+  },
+  {
+   "cmd": "crontab -l",
+   "n": 103,
+   "help": "Checks scheduled jobs, often to add one that restarts the malware."
+  },
+  {
+   "cmd": "cat /proc/cpuinfo | grep model | grep name | wc -l",
+   "n": 103,
+   "help": "Counts CPU cores: is this machine worth using for cryptomining?"
+  }
+ ],
+ "clients": [
+  {
+   "name": "libssh_0.9.6",
+   "n": 141
+  },
+  {
+   "name": "Go",
+   "n": 49
+  },
+  {
+   "name": "libssh_0.11.1",
+   "n": 12
+  },
+  {
+   "name": "libssh2_1.11.1",
+   "n": 11
+  },
+  {
+   "name": "libssh2_1.8.1",
+   "n": 10
+  },
+  {
+   "name": "russh_0.45.0",
+   "n": 4
+  },
+  {
+   "name": "PuTTY_Release_0.63",
+   "n": 3
+  },
+  {
+   "name": "PuTTY_Release_0.62",
+   "n": 3
+  }
+ ],
+ "local": {
+  "attempts": 32,
+  "by_service": {
+   "ssh": 16,
+   "http": 16
+  },
+  "sources": 1,
+  "first": "2026-12-15T18:59:05+00:00",
+  "last": "2026-12-15T18:59:09+00:00",
+  "usernames": [
+   [
+    "root",
+    12
+   ],
+   [
+    "admin",
+    4
+   ],
+   [
+    "ubuntu",
+    2
+   ],
+   [
+    "pi",
+    2
+   ],
+   [
+    "user",
+    2
+   ],
+   [
+    "oracle",
+    2
+   ],
+   [
+    "test",
+    2
+   ],
+   [
+    "support",
+    2
+   ]
+  ],
+  "passwords": [
+   [
+    "root",
+    2
+   ],
+   [
+    "123456",
+    2
+   ],
+   [
+    "admin",
+    2
+   ],
+   [
+    "password",
+    2
+   ],
+   [
+    "ubuntu",
+    2
+   ],
+   [
+    "raspberry",
+    2
+   ],
+   [
+    "1234",
+    2
+   ],
+   [
+    "user",
+    2
+   ]
+  ],
+  "paths": [
+   [
+    "/admin",
+    8
+   ],
+   [
+    "/wp-login.php",
+    7
+   ],
+   [
+    "/",
+    6
+   ],
+   [
+    "/phpmyadmin/",
+    5
+   ],
+   [
+    "/login",
+    5
+   ],
+   [
+    "/.env",
+    1
+   ]
+  ],
+  "recent": [
+   {
+    "time": "2026-12-15T18:59:09+00:00",
+    "service": "http",
+    "src": "127.0.0.x",
+    "username": "root",
+    "password": "12345678"
+   },
+   {
+    "time": "2026-12-15T18:59:09+00:00",
+    "service": "ssh",
+    "src": "127.0.0.x",
+    "username": "root",
+    "password": "12345678"
+   },
+   {
+    "time": "2026-12-15T18:59:09+00:00",
+    "service": "http",
+    "src": "127.0.0.x",
+    "username": "ftpuser",
+    "password": "ftpuser"
+   },
+   {
+    "time": "2026-12-15T18:59:09+00:00",
+    "service": "ssh",
+    "src": "127.0.0.x",
+    "username": "ftpuser",
+    "password": "ftpuser"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "http",
+    "src": "127.0.0.x",
+    "username": "guest",
+    "password": "guest"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "ssh",
+    "src": "127.0.0.x",
+    "username": "guest",
+    "password": "guest"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "http",
+    "src": "127.0.0.x",
+    "username": "support",
+    "password": "support"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "ssh",
+    "src": "127.0.0.x",
+    "username": "support",
+    "password": "support"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "http",
+    "src": "127.0.0.x",
+    "username": "root",
+    "password": "admin123"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "ssh",
+    "src": "127.0.0.x",
+    "username": "root",
+    "password": "admin123"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "http",
+    "src": "127.0.0.x",
+    "username": "test",
+    "password": "test"
+   },
+   {
+    "time": "2026-12-15T18:59:08+00:00",
+    "service": "ssh",
+    "src": "127.0.0.x",
+    "username": "test",
+    "password": "test"
+   }
+  ]
+ },
+ "generated": "2026-12-15T18:59:12"
+}
