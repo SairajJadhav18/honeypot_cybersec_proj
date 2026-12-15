@@ -8,7 +8,7 @@ A beginner-built cybersecurity project, made to learn from and to show:
 - **Cowrie** (optional, one command): the industry-standard SSH/Telnet honeypot, run alongside mine, with its logs merged into the same pipeline.
 - **A hardened Docker setup**: non-root, read-only, all Linux capabilities dropped, bound to localhost only.
 - **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0).
-- **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: world map, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
+- **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: a draggable 3D globe of attack origins, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
 
 ![Pipeline](https://img.shields.io/badge/Python-3.12-blue) ![Docker](https://img.shields.io/badge/Docker-hardened-2496ED) ![D3](https://img.shields.io/badge/D3.js-v7-F9A03C)
 
@@ -68,6 +68,10 @@ The `lessons/` folder explains every part for beginners:
 7. [Reading the dashboard and MITRE ATT&CK](lessons/07-reading-the-dashboard.md)
 8. [Publishing on GitHub Pages](lessons/08-publish-on-github-pages.md)
 9. [Cowrie, and the checklist for going live](lessons/09-cowrie-and-going-live.md)
+10. [Reading the research: four IEEE papers](lessons/10-research-papers.md)
+
+## Research
+The design draws on four IEEE papers, summarised on the dashboard and in [lesson 10](lessons/10-research-papers.md): Spitzner (ACSAC 2003), Thom et al. (CCWC 2021), Shamsi et al. (EuroS&PW 2022) and Otal & Canbaz (CNS 2024).
 
 ## Safety
 The honeypot never executes attacker input, is reachable only from this computer, and runs in a locked-down container. The simulator refuses any target but `127.0.0.1`. Published data contains no raw IPs or passwords.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honeypot attack dashboard</title>
-<meta name="claude:search" content="A cybersecurity portfolio dashboard for a honeypot project. It shows real SSH and Telnet attacks captured by a public Cowrie honeypot dataset on a world map, with charts of attack types, MITRE ATT&amp;CK techniques, attacker commands and tools, plus results from a self-built Python honeypot tested in a local lab. Styled like a newspaper data page.">
+<meta name="claude:search" content="A cybersecurity portfolio dashboard for a honeypot project. It shows real SSH and Telnet attacks captured by a public Cowrie honeypot dataset on a draggable rotating 3D globe or flat world map, summaries of four IEEE honeypot research papers, with charts of attack types, MITRE ATT&amp;CK techniques, attacker commands and tools, plus results from a self-built Python honeypot tested in a local lab. Styled like a newspaper data page.">
 <meta name="description" content="Honeypot project: what real attackers do after breaking into an exposed server, visualised.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
@@ -12,7 +12,7 @@
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--muted:light-dark(#545b60,#9fb0b9);
  --panel:light-dark(#e3ecf0,#18252c);--rule:light-dark(#cfd9de,#2a3a42);--red:light-dark(#e3120b,#ff5a4a);
- --slate:light-dark(#2e6f8e,#6aaecb);--land:light-dark(#eef1f3,#22313a);--lo:light-dark(#cce3fd,#1b3f6b);--hi:light-dark(#0e3d7e,#b6d5f8)}
+ --slate:light-dark(#2e6f8e,#6aaecb);--land:light-dark(#eef1f3,#22313a);--sea:light-dark(#f3f7fa,#0b1317);--lo:light-dark(#cce3fd,#1b3f6b);--hi:light-dark(#0e3d7e,#b6d5f8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -48,7 +48,10 @@ section.panel{background:var(--panel);border:0}
 @media(max-width:800px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
 #map{width:100%;height:auto;display:block}
 #map path{stroke:var(--bg);stroke-width:.5}
-#map path.has{cursor:pointer}
+#map path.has,#map circle{cursor:pointer}
+#map.globe{cursor:grab;touch-action:none}#map.globe:active{cursor:grabbing}
+.views{display:flex;gap:0;margin-bottom:12px}.views button{font:500 14px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer}.views button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.views button+button{border-left:0}
+.hint{font-size:13px;color:var(--muted);margin-left:auto;align-self:center}
 #map path.has:hover,#map path.on{stroke:var(--ink);stroke-width:1.2}
 .scale{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin-top:8px}
 .scale i{display:block;width:160px;height:10px;border-radius:2px;background:linear-gradient(90deg,var(--lo),var(--hi))}
@@ -82,6 +85,11 @@ section.panel .cmd code{background:var(--bg)}
 .step b{display:block;font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:8px 0 4px}
 .step p{font-size:14px;color:var(--muted)}
 .step small{font-size:13px;font-weight:600;color:var(--slate)}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:0;border-top:4px solid var(--ink)}
+.papers article{padding:18px 20px 18px 0;border-bottom:1px solid var(--rule)}
+.papers small{font-size:13px;font-weight:600;color:var(--red)}
+.papers h3{font:600 20px/1.2 "Source Serif 4",Georgia,serif;margin:6px 0 8px}
+.papers p{font-size:14px}.papers .cite{color:var(--muted);font-size:13px}.papers .link{border-left:3px solid var(--slate);padding-left:10px}
 .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
 .feed{font-size:14px}
 .feed td{padding:6px 10px 6px 0}
@@ -107,7 +115,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <p class="by">Built by <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Python, Docker, D3 · <span id="status">Loading data…</span></p>
  </div>
  <nav><div class="wrap scroll">
-  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#commands">Commands</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a>
+  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#commands">Commands</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a>
  </div></nav>
 </header>
 
@@ -118,8 +126,9 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <h2>Attacks came from <span id="nCountries">many</span> countries</h2>
   <p class="lede">Country of the connecting address. Attackers often route through hacked machines or rented cloud servers, so this shows where the bots run, not where the people behind them live.</p>
   <div class="mapgrid">
-   <div><svg id="map" role="img" aria-label="World map of attack sessions by country"></svg>
-    <div class="scale"><span>Fewer sessions</span><i></i><span>More</span></div></div>
+   <div><div class="views" role="group" aria-label="Map view"><button id="vGlobe" aria-pressed="true">3D globe</button><button id="vFlat" aria-pressed="false">Flat map</button><span class="hint" id="hint">Drag to spin · hover a country</span></div>
+    <svg id="map" class="globe" role="img" aria-label="Rotating 3D globe of attack sessions by country. Drag to spin."></svg>
+    <div class="scale"><span>Fewer sessions</span><i></i><span>More</span><span id="dotKey">· red circles sized by sessions</span></div></div>
    <div><h3>Top countries</h3><div class="rows" id="countries"></div></div>
   </div>
   <details><summary>Show all countries as a table</summary><div class="scroll"><table class="stack"><thead><tr><th>Country</th><th>Code</th><th>Sessions</th></tr></thead><tbody id="ctable"></tbody></table></div></details>
@@ -158,6 +167,29 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <div class="rows" id="mitreRows"></div>
  </div></section>
 
+
+ <section id="research"><div class="wrap">
+  <h2>What the research says</h2>
+  <p class="lede">Four peer-reviewed IEEE papers that shaped this project, from the idea of a honeypot to using AI to run one.</p>
+  <div class="papers">
+   <article><small>2003 · Foundations</small><h3>Honeypots: catching the insider threat</h3>
+    <p class="cite">L. Spitzner. 19th Annual Computer Security Applications Conference (ACSAC), IEEE, pp. 170–179. <a href="https://doi.org/10.1109/CSAC.2003.1254322">doi:10.1109/CSAC.2003.1254322</a></p>
+    <p>From one of the founders of the Honeynet Project. Honeypots had mostly been used to watch outside attackers; Spitzner argues they and "honeytokens" (bait data) can also detect trusted insiders, who are after information rather than systems.</p>
+    <p class="link"><b>In my project:</b> the core idea that any interaction with a decoy is suspicious by definition.</p></article>
+   <article><small>2021 · Cowrie in the cloud</small><h3>Correlation of cyber threat intelligence data across global honeypots</h3>
+    <p class="cite">J. Thom, Y. Shah, S. Sengupta. IEEE 11th Computing and Communication Workshop and Conference (CCWC), pp. 766–772. <a href="https://doi.org/10.1109/CCWC51732.2021.9376038">doi:10.1109/CCWC51732.2021.9376038</a></p>
+    <p>Six Cowrie honeypots in six cities over ten months saw 170,865 unique source IPs. Most post-login activity was traffic forwarding: hacked hosts used as SSH tunnels or proxies, a sign of coordinated botnets.</p>
+    <p class="link"><b>In my project:</b> the same Cowrie software, and the same "proxy / tunnel abuse" behaviour shows up in my data.</p></article>
+   <article><small>2022 · Finding the operators</small><h3>Measuring and clustering network attackers using medium-interaction honeypots</h3>
+    <p class="cite">Z. Shamsi, D. Zhang, D. Kyoung, A. Liu. IEEE European Symposium on Security and Privacy Workshops (EuroS&amp;PW), pp. 294–306. <a href="https://doi.org/10.1109/EuroSPW55150.2022.00036">doi:10.1109/EuroSPW55150.2022.00036</a></p>
+    <p>Honeypots on five protocols (SSH, HTTP, RDP and more) across AWS regions for 22 months. Clustering attackers by the passwords they tried, the commands they ran and their timing revealed groups of IPs run by a single operator, including a botnet running one shared script.</p>
+    <p class="link"><b>In my project:</b> why I chart passwords, commands and client software. Those are the fingerprints that link bots together.</p></article>
+   <article><small>2024 · AI honeypots</small><h3>LLM Honeypot: leveraging large language models as advanced interactive honeypot systems</h3>
+    <p class="cite">H. T. Otal, M. A. Canbaz. IEEE Conference on Communications and Network Security (CNS). <a href="https://doi.org/10.1109/CNS62487.2024.10735607">doi:10.1109/CNS62487.2024.10735607</a></p>
+    <p>Fine-tuned Llama 3 (8B) on attacker commands taken from Cowrie logs, so a language model can answer attackers like a real Linux shell. It ran behind an SSH server built with Paramiko and came closer to Cowrie's real responses than the base model did.</p>
+    <p class="link"><b>In my project:</b> my SSH honeypot is also built on Paramiko. An LLM-driven shell is a natural next version.</p></article>
+  </div>
+ </div></section>
  <section id="lab" class="panel"><div class="wrap">
   <h2>My honeypot, tested in a lab</h2>
   <p class="lede" id="labLede">I wrote a fake SSH server and a fake web admin login in Python. They accept no one and log every attempt. I tested them by running a brute-force bot simulator against them on my own computer.</p>
@@ -266,23 +298,72 @@ function render() {
   drawMap();
 }
 
+let mode = 'globe', rot = [-20, -18], spin = null, dragging = false, hovering = false;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+
 function drawMap() {
-  const svg = d3.select('#map'), w = $('#map').clientWidth || 700, h = Math.round(w * 0.52);
-  svg.attr('viewBox', `0 0 ${w} ${h}`).attr('height', h);
+  const svg = d3.select('#map'), w = $('#map').clientWidth || 700, globe = mode === 'globe';
+  const h = globe ? Math.round(Math.min(w * 0.82, 560)) : Math.round(w * 0.52);
+  svg.attr('viewBox', `0 0 ${w} ${h}`).attr('height', h).attr('aria-label', globe ? 'Rotating 3D globe of attack sessions by country. Drag to spin.' : 'World map of attack sessions by country');
+  svg.selectAll('*').remove();
   const feats = topojson.feature(world, world.objects.countries).features.filter(f => f.properties.name !== 'Antarctica');
-  const proj = d3.geoNaturalEarth1().fitSize([w, h], {type: 'FeatureCollection', features: feats});
+  const proj = globe ? d3.geoOrthographic().rotate(rot).fitExtent([[10, 10], [w - 10, h - 10]], {type: 'Sphere'}).clipAngle(90)
+                     : d3.geoNaturalEarth1().fitSize([w, h], {type: 'FeatureCollection', features: feats});
   const path = d3.geoPath(proj);
   const byNum = new Map(S.countries.map(c => [String(c.num).padStart(3, '0'), c]));
   const probe = $('#tip'), keep = probe.style.color;
   const css = v => { probe.style.color = `var(${v})`; const c = getComputedStyle(probe).color; probe.style.color = keep; return c; };
   const col = d3.scaleSequentialSqrt(d3.interpolateRgb(css('--lo'), css('--hi'))).domain([0, S.countries[0].n]);
-  const land = css('--land');
-  svg.selectAll('path').data(feats).join('path')
-    .attr('d', path)
+  const land = css('--land'), sea = css('--sea'), red = css('--red'), ink = css('--ink');
+  const tipFor = (e, f) => { const c = byNum.get(f.id); showTip(e, c ? `<b>${esc(c.name)}</b><br>${fmt(c.n)} sessions` : `${esc(f.properties.name)}<br>no sessions`); };
+
+  if (globe) {  // shading: a radial gradient makes the flat disc read as a lit sphere
+    const g = svg.append('defs').append('radialGradient').attr('id', 'shade').attr('cx', '35%').attr('cy', '30%').attr('r', '75%');
+    g.append('stop').attr('offset', '0%').attr('stop-color', '#fff').attr('stop-opacity', .22);
+    g.append('stop').attr('offset', '60%').attr('stop-color', '#fff').attr('stop-opacity', 0);
+    g.append('stop').attr('offset', '100%').attr('stop-color', '#000').attr('stop-opacity', .35);
+    svg.append('path').datum({type: 'Sphere'}).attr('class', 'sea').attr('fill', sea);
+    svg.append('path').datum(d3.geoGraticule10()).attr('class', 'grat').attr('fill', 'none').attr('stroke', ink).attr('stroke-opacity', .08);
+  }
+  const countries = svg.append('g').selectAll('path').data(feats).join('path')
     .attr('class', f => byNum.has(f.id) ? 'has' : null)
     .attr('fill', f => byNum.has(f.id) ? col(byNum.get(f.id).n) : land)
-    .on('mousemove', (e, f) => { const c = byNum.get(f.id); showTip(e, c ? `<b>${esc(c.name)}</b><br>${fmt(c.n)} sessions` : `${esc(f.properties.name)}<br>no sessions`); })
-    .on('mouseleave', hideTip);
+    .on('mousemove', tipFor).on('mouseleave', hideTip);
+  let dots = null;
+  if (globe) {
+    const r = d3.scaleSqrt().domain([0, S.countries[0].n]).range([0, Math.max(8, w / 45)]);
+    const pts = feats.filter(f => byNum.has(f.id)).map(f => ({f, c: byNum.get(f.id), at: d3.geoCentroid(f)}));
+    dots = svg.append('g').attr('class', 'dots').selectAll('circle').data(pts).join('circle')
+      .attr('r', d => r(d.c.n)).attr('fill', red).attr('fill-opacity', .55).attr('stroke', red).attr('stroke-width', 1)
+      .on('mousemove', (e, d) => tipFor(e, d.f)).on('mouseleave', hideTip);
+    svg.append('path').datum({type: 'Sphere'}).attr('class', 'shade').attr('fill', 'url(#shade)').attr('pointer-events', 'none');
+    svg.append('path').datum({type: 'Sphere'}).attr('class', 'rim').attr('fill', 'none').attr('stroke', ink).attr('stroke-opacity', .25);
+  }
+  const paint = () => {
+    svg.selectAll('.sea,.grat,.shade,.rim').attr('d', path);
+    countries.attr('d', path);
+    if (dots) {
+      const centre = [-rot[0], -rot[1]];
+      dots.each(function (d) {
+        const front = d3.geoDistance(d.at, centre) < Math.PI / 2 - 0.05, xy = proj(d.at);
+        d3.select(this).attr('display', front ? null : 'none').attr('cx', xy[0]).attr('cy', xy[1]);
+      });
+    }
+  };
+  paint();
+
+  if (spin) { spin.stop(); spin = null; }
+  if (!globe) return;
+  svg.call(d3.drag()
+    .on('start', () => { dragging = true; hideTip(); })
+    .on('drag', e => { const k = 75 / proj.scale(); rot = [rot[0] + e.dx * k * 1.4, Math.max(-70, Math.min(70, rot[1] - e.dy * k * 1.4))]; proj.rotate(rot); paint(); })
+    .on('end', () => { dragging = false; }));
+  svg.on('mouseenter', () => { hovering = true; }).on('mouseleave', () => { hovering = false; });
+  if (!still.matches) {
+    let last = 0;
+    spin = d3.timer(t => { const dt = t - last; last = t; if (dragging || hovering || document.hidden) return;
+      rot = [rot[0] + dt * 0.006, rot[1]]; proj.rotate(rot); paint(); });
+  }
 }
 
 async function load(url, label) {
@@ -293,6 +374,9 @@ async function load(url, label) {
 
 Promise.all([load('data/summary.json', 'summary'), load('data/countries-110m.json', 'map')])
   .then(([s, w]) => { S = s; world = w; render();
+    const setMode = m => { mode = m; $('#vGlobe').setAttribute('aria-pressed', m === 'globe'); $('#vFlat').setAttribute('aria-pressed', m !== 'globe');
+      $('#map').classList.toggle('globe', m === 'globe'); $('#hint').hidden = $('#dotKey').hidden = m !== 'globe'; drawMap(); };
+    $('#vGlobe').addEventListener('click', () => setMode('globe')); $('#vFlat').addEventListener('click', () => setMode('flat'));
     let lastW = 0; const ro = new ResizeObserver(() => { const cw = $('#map').clientWidth; if (cw !== lastW) { lastW = cw; drawMap(); } }); ro.observe($('#map'));
     const mo = new MutationObserver(() => drawMap()); mo.observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMap); })
