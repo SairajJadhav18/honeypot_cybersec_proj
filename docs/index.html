@@ -86,7 +86,7 @@ section.panel .cmd code{background:var(--bg)}
 .feed{font-size:14px}
 .feed td{padding:6px 10px 6px 0}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--slate);color:var(--bg)}
-.pill.http{background:var(--red)}
+.pill.http{background:var(--red)}.pill.cowrie{background:var(--ink)}
 ul.safe{padding-left:20px;margin:0}ul.safe li{margin-bottom:8px;max-width:70ch}
 footer{padding:28px 0 48px;font-size:14px;color:var(--muted)}
 details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
@@ -167,7 +167,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 
  <section id="how"><div class="wrap">
   <h2>How it works</h2>
-  <p class="lede">From a decoy server to this page in four steps. All of the code is <a href="https://github.com/SairajJadhav18/honeypot">on GitHub</a>.</p>
+  <p class="lede">From a decoy server to this page in four steps. All of the code is <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj">on GitHub</a>.</p>
   <div class="steps">
    <div class="step"><small>Step 1</small><b>Decoy services</b><p>A fake SSH server (Python and paramiko) and a fake router login page. Both look real, reject every login and run nothing an attacker sends.</p></div>
    <div class="step"><small>Step 2</small><b>Structured logs</b><p>Every connection and password attempt is written as one JSON line, ready for tools like jq, pandas or a SIEM.</p></div>
@@ -190,7 +190,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 
 <footer><div class="wrap">
  <p id="credit"></p>
- <p>Code: <a href="https://github.com/SairajJadhav18/honeypot">github.com/SairajJadhav18/honeypot</a> · Map data: Natural Earth via world-atlas · Charts: D3.</p>
+ <p>Code: <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj">github.com/SairajJadhav18/honeypot_cybersec_proj</a> · Map data: Natural Earth via world-atlas · Charts: D3.</p>
 </div></footer>
 <div id="tip" role="status"></div>
 
@@ -253,9 +253,10 @@ function render() {
   const Lb = S.local;
   if (Lb) {
     const list = (title, arr) => `<div><h3>${esc(title)}</h3><div class="rows">${barRows(arr.map(([t, n]) => ({t: t || '(empty)', n})), x => x.t, x => x.n, arr[0]?.[1] || 1)}</div></div>`;
-    $('#labLede').textContent += ` Test run on ${dateText(Lb.first.slice(0, 10))}: ${fmt(Lb.attempts)} login attempts logged (${Object.entries(Lb.by_service).map(([s, n]) => `${n} ${s.toUpperCase()}`).join(', ')}), all rejected.`;
+    $('#labLede').textContent += ` Test run on ${dateText(Lb.first.slice(0, 10))}: ${fmt(Lb.attempts)} login attempts logged (${Object.entries(Lb.by_service).map(([s, n]) => `${n} ${s === 'cowrie' ? 'Cowrie' : s.toUpperCase()}`).join(', ')}).${Lb.by_service.cowrie ? ' Cowrie lets some logins "succeed" into a fake shell, so it can record what attackers type.' : ' All were rejected.'}`;
     $('#labGrid').innerHTML = list('Usernames tried', Lb.usernames) + list('Passwords tried', Lb.passwords) +
-      `<div><h3>Latest attempts</h3><table class="feed"><tbody>${Lb.recent.slice(0, 8).map(r => `<tr><td><span class="pill ${r.service === 'http' ? 'http' : ''}">${esc(r.service.toUpperCase())}</span></td><td><code>${esc(r.username)}:${esc(r.password)}</code></td><td>${esc(r.src)}</td></tr>`).join('')}</tbody></table></div>`;
+      (Lb.commands?.length ? list('Commands typed in Cowrie', Lb.commands) : '') +
+      `<div><h3>Latest attempts</h3><table class="feed"><tbody>${Lb.recent.slice(0, 8).map(r => `<tr><td><span class="pill ${esc(r.service)}">${esc(r.service.toUpperCase())}</span></td><td><code>${esc(r.username)}:${esc(r.password)}</code></td><td>${esc(r.src)}</td></tr>`).join('')}</tbody></table></div>`;
   } else {
     $('#labGrid').innerHTML = '<p>Run the honeypot and the simulator, then rebuild the data to see results here.</p>';
   }

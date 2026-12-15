@@ -800,14 +800,14 @@
    "help": "Router/IoT shell escape: tries to break out of a restricted menu."
   },
   {
-   "cmd": "sh",
-   "n": 138,
-   "help": "Starts a shell, typical first step of IoT botnets."
-  },
-  {
    "cmd": "enable",
    "n": 138,
    "help": "Router/IoT shell escape: tries to reach a privileged prompt."
+  },
+  {
+   "cmd": "sh",
+   "n": 138,
+   "help": "Starts a shell, typical first step of IoT botnets."
   },
   {
    "cmd": "linuxshell",
@@ -977,6 +977,7 @@
     1
    ]
   ],
+  "commands": [],
   "recent": [
    {
     "time": "2026-12-15T18:59:09+00:00",
@@ -1064,5 +1065,5 @@
    }
   ]
  },
- "generated": "2026-12-15T18:59:12"
+ "generated": "2026-12-15T19:06:02"
 }

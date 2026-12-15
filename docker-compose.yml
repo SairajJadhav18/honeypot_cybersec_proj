@@ -16,3 +16,26 @@ services:
     mem_limit: 256m             # a flood of connections can't eat your RAM
     pids_limit: 200
     restart: unless-stopped
+
+  # Optional second honeypot: Cowrie, the open-source medium-interaction
+  # SSH/Telnet honeypot that produced our public dataset. It gives attackers a
+  # FAKE shell, so it also records the commands they type after "logging in".
+  # Start it with:  docker compose --profile cowrie up -d
+  cowrie:
+    image: cowrie/cowrie:latest
+    container_name: cowrie
+    profiles: [cowrie]
+    ports:
+      - "127.0.0.1:2223:2222"   # fake SSH (Cowrie)
+      - "127.0.0.1:2323:2223"   # fake Telnet (Cowrie)
+    volumes:
+      - ./logs/cowrie:/cowrie/cowrie-git/var/log/cowrie   # cowrie.json lands here
+    environment:
+      - COWRIE_TELNET_ENABLED=yes
+      - COWRIE_HONEYPOT_HOSTNAME=backup-srv01   # a believable name, never "honeypot"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 512m
+    pids_limit: 200
+    restart: unless-stopped

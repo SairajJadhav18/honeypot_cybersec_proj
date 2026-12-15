@@ -3,6 +3,7 @@
 Inputs
   data/raw/cowrie_sample_sessions.jsonl  public dataset (see download_dataset.py)
   logs/events.jsonl                      your own honeypot's logs (optional)
+  logs/cowrie/cowrie.json                Cowrie's logs, if you ran it (optional)
 Output
   docs/data/summary.json                 everything the website needs, nothing more
 
@@ -24,6 +25,7 @@ import pycountry
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw/cowrie_sample_sessions.jsonl"
 LOCAL_LOG = ROOT / "logs/events.jsonl"
+COWRIE_LOG = ROOT / "logs/cowrie/cowrie.json"   # written by the optional Cowrie container
 OUT = ROOT / "docs/data/summary.json"
 
 # Plain-English meaning of each attack category (from the dataset's label taxonomy).
@@ -152,11 +154,37 @@ def mask_ip(ip: str) -> str:
     return ip.split(":")[0] + ":…"
 
 
-def summarise_local(path: pathlib.Path):
-    """Summarise your own honeypot's logs, if you have run it."""
+def read_jsonl(path: pathlib.Path):
     if not path.exists():
-        return None
-    events = [json.loads(l) for l in path.open(encoding="utf-8") if l.strip()]
+        return []
+    out = []
+    for line in path.open(encoding="utf-8", errors="replace"):
+        try:
+            out.append(json.loads(line))
+        except json.JSONDecodeError:
+            pass  # a half-written last line while the honeypot is running
+    return out
+
+
+def from_cowrie(e: dict):
+    """Translate one Cowrie event into the same shape our own honeypot logs.
+    Normalising different sources into one schema is everyday work in a SOC."""
+    kind = e.get("eventid", "")
+    base = {"time": e.get("timestamp", "")[:19] + "+00:00", "service": "cowrie",
+            "src_ip": e.get("src_ip", "")}
+    if kind in ("cowrie.login.failed", "cowrie.login.success"):
+        return {**base, "event": "login_attempt", "username": e.get("username", ""),
+                "password": e.get("password", ""), "success": kind.endswith("success")}
+    if kind == "cowrie.command.input":
+        return {**base, "event": "command", "command": e.get("input", "")}
+    if kind == "cowrie.session.connect":
+        return {**base, "event": "connect"}
+    return None
+
+
+def summarise_local(path: pathlib.Path, cowrie_path: pathlib.Path = COWRIE_LOG):
+    """Summarise your own honeypots' logs (custom + Cowrie), if you have run them."""
+    events = read_jsonl(path) + [x for x in map(from_cowrie, read_jsonl(cowrie_path)) if x]
     attempts = [e for e in events if e["event"] == "login_attempt"]
     if not attempts:
         return None
@@ -169,9 +197,10 @@ def summarise_local(path: pathlib.Path):
         "passwords": top(collections.Counter(e.get("password", "") for e in attempts if "password" in e), 8),
         "paths": top(collections.Counter(e.get("path", "") for e in events
                                          if e["service"] == "http" and e["event"] == "request"), 6),
+        "commands": top(collections.Counter(e["command"] for e in events if e["event"] == "command"), 8),
         "recent": [{"time": e["time"], "service": e["service"], "src": mask_ip(e["src_ip"]),
                     "username": e.get("username", ""), "password": e.get("password", "")}
-                   for e in attempts[-12:]][::-1],
+                   for e in sorted(attempts, key=lambda e: e["time"])[-12:]][::-1],
     }
 
 

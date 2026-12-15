@@ -1,10 +1,11 @@
 # Honeypot: what attackers do after breaking into a server
 
-**Live dashboard:** https://sairajjadhav18.github.io/honeypot/
+**Live dashboard:** https://sairajjadhav18.github.io/honeypot_cybersec_proj/
 
 A beginner-built cybersecurity project, made to learn from and to show:
 
 - **A honeypot I wrote in Python**: a fake SSH server and a fake web admin login that look real, reject every login, and log every attempt as JSON.
+- **Cowrie** (optional, one command): the industry-standard SSH/Telnet honeypot, run alongside mine, with its logs merged into the same pipeline.
 - **A hardened Docker setup**: non-root, read-only, all Linux capabilities dropped, bound to localhost only.
 - **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0).
 - **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: world map, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
@@ -29,7 +30,7 @@ A beginner-built cybersecurity project, made to learn from and to show:
 ## Run it yourself
 Needs Python 3.10+ and Docker Desktop.
 ```bash
-git clone https://github.com/SairajJadhav18/honeypot.git && cd honeypot
+git clone https://github.com/SairajJadhav18/honeypot_cybersec_proj.git && cd honeypot_cybersec_proj
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
@@ -47,8 +48,11 @@ python pipeline/download_dataset.py      # fetch the public dataset (already inc
 python pipeline/build_dashboard_data.py
 python -m http.server -d docs 8000       # open http://localhost:8000
 
-# 4. stop the honeypot
-docker compose down
+# optional: also run Cowrie (lesson 9)
+docker compose --profile cowrie up -d && python pipeline/attack_simulator.py --cowrie
+
+# 4. stop the honeypots
+docker compose --profile cowrie down
 ```
 No Docker? `cd honeypot && HONEYPOT_LOG=../logs/events.jsonl SSH_HOST_KEY=../logs/ssh_host_key python main.py`.
 
@@ -63,6 +67,7 @@ The `lessons/` folder explains every part for beginners:
 6. [Containment with Docker](lessons/06-docker-isolation.md)
 7. [Reading the dashboard and MITRE ATT&CK](lessons/07-reading-the-dashboard.md)
 8. [Publishing on GitHub Pages](lessons/08-publish-on-github-pages.md)
+9. [Cowrie, and the checklist for going live](lessons/09-cowrie-and-going-live.md)
 
 ## Safety
 The honeypot never executes attacker input, is reachable only from this computer, and runs in a locked-down container. The simulator refuses any target but `127.0.0.1`. Published data contains no raw IPs or passwords.
