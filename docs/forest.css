@@ -1,0 +1,169 @@
+/* Forest theme, parallax scenery, tour bar, chat window, and the refined layout grid.
+   Loaded by every page AFTER the page's own styles, so it can override them.
+   Lesson: lessons/17-forest-theme-tour-and-chat.md */
+
+/* ---------- 1. Palettes: day forest = data-theme light, night forest = data-theme dark ---------- */
+:root[data-theme=light]{
+ --bg:#f6f9ef;--ink:#14231a;--muted:#4a6053;--panel:#e5eedb;--rule:#c8d6bc;
+ --red:#c9261b;--slate:#27664f;--green:#1d7a46;--redbg:#fbe6e2;
+ --land:#e1ead6;--sea:#eaf3ec;--lo:#d3e9d9;--hi:#14532d;
+ /* scenery */
+ --sky1:#8ec9e3;--sky2:#d6ecd8;--glow:#fff6c2;
+ --f1:#a6cbb2;--f2:#82b592;--f3:#5c9772;--f4:#3b7656;--f5:#274f3a}
+:root[data-theme=dark]{
+ --bg:#0b1612;--ink:#e8f1ea;--muted:#9ab1a1;--panel:#13241c;--rule:#28402f;
+ --red:#ff6a58;--slate:#7cc4a4;--green:#62cf92;--redbg:#3a1d1b;
+ --land:#1e332a;--sea:#08110e;--lo:#1d4a33;--hi:#a6e8bc;
+ --sky1:#050b17;--sky2:#123530;--glow:#cfe0ff;
+ --f1:#15342f;--f2:#10292a;--f3:#0b2020;--f4:#071715;--f5:#040e0c}
+
+/* --surface: page colour at 88% so scenery shows faintly through, text stays readable */
+:root{--surface:color-mix(in srgb,var(--bg) 88%,transparent);--surface2:color-mix(in srgb,var(--panel) 88%,transparent);
+ --u:8px;--gap:24px;--gutter:clamp(16px,4vw,32px)}
+body{background:transparent;position:relative}
+html{background:var(--bg)}
+html,body{transition:background-color .5s,color .5s}
+
+/* ---------- 2. Layout grid refined with CRAP ----------
+   Contrast   : three rule weights only: 2px ink (opens a section), 1px ink (table header), 1px rule (rows).
+   Repetition : one 8px spacing unit, one 24px gap, one content width on every page.
+   Alignment  : every page shares one container; all columns and cards start on its left edge.
+   Proximity  : a heading sits close to its intro (8px) and far from the previous section (64px). */
+.wrap{max-width:1200px;padding-inline:var(--gutter)}
+header{background:color-mix(in srgb,var(--bg) 74%,transparent);border-top:6px solid var(--red)}
+.top{padding-block:calc(var(--u)*4) calc(var(--u)*4)}
+nav{background:var(--surface);border-block:0;border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
+nav .wrap{padding-right:calc(var(--gutter) + 200px);gap:calc(var(--u)*3)}
+main>section{background:var(--surface);padding-block:calc(var(--u)*8);border-top:2px solid var(--ink);border-bottom:0}
+main>section.panel{background:var(--surface2)}
+main>section>.wrap>h2{margin-bottom:var(--u)}
+main>section>.wrap>.lede{margin-bottom:calc(var(--u)*3)}
+.lede{max-width:68ch}
+footer{background:var(--surface);border-top:2px solid var(--ink);padding-block:calc(var(--u)*4) calc(var(--u)*6)}
+/* the report is one printable page, not sections */
+main:not(:has(>section)){background:var(--surface);padding-top:var(--u);margin-block:0}
+
+/* hairline grid for the headline numbers: 1px gaps over a rule-coloured background = clean inner lines, no stray edges */
+.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-width:1px 0;margin-block:0}
+.kpi{background:var(--surface);padding:calc(var(--u)*2) calc(var(--u)*3);border:0}
+.kpi:first-child{padding-left:0}
+.kpis{background:var(--rule)}
+@media(max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.kpi:first-child{padding-left:calc(var(--u)*3)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.verdict{border:0;border-block:2px solid var(--ink);gap:1px;background:var(--rule)}
+.verdict div{background:var(--surface);border:0}
+
+/* one gap size for every card/column grid */
+.cards,.bridge,.finds,.lab,.two,.mapgrid,.replay{gap:var(--gap)}
+.two{gap:calc(var(--u)*4) calc(var(--u)*6)}
+.mapgrid{gap:calc(var(--u)*4)}
+.steps,.papers,.why{gap:0 calc(var(--u)*4);border-top:2px solid var(--ink)}
+.steps{border-top:0;gap:var(--gap)}
+.step{border-top:3px solid var(--slate);padding:calc(var(--u)*2) 0}
+.step:first-child{border-top-color:var(--red)}
+.papers article,.why article{padding:calc(var(--u)*2.5) 0;border-bottom:1px solid var(--rule)}
+.card{background:var(--surface);border:1px solid var(--rule);border-top-width:3px;border-radius:2px}
+
+/* tables: header gets the stronger line, rows get the faint one, numbers align right */
+th{border-bottom:1px solid var(--ink);color:var(--muted)}
+td,th{border-bottom-color:var(--rule)}
+tbody tr:last-child td{border-bottom:1px solid var(--ink)}
+details{border-top:1px solid var(--rule)}
+
+/* weekly chart: faint horizontal gridlines at 25/50/75%, solid baseline, labelled peak and midpoint */
+#weeks{position:relative;gap:2px;border-bottom:1px solid var(--ink);margin-top:calc(var(--u)*3);height:200px;
+ background:linear-gradient(var(--rule) 1px,transparent 1px) 0 0/100% 25%;border-top:1px solid var(--rule)}
+#weeks::before,#weeks::after{position:absolute;left:0;font-size:12px;color:var(--muted);background:var(--surface);padding-inline:4px;pointer-events:none;z-index:1}
+#weeks::before{content:attr(data-max);top:-9px}
+#weeks::after{content:attr(data-half);top:calc(50% - 9px)}
+#weeks div{border-radius:2px 2px 0 0}
+.axis{margin-top:var(--u)}
+/* bar rows: faint track so bar length reads against a common scale */
+.row{align-items:center}.row .bar{position:relative}
+.type .bar{margin:var(--u) 0}
+
+/* ---------- 3. Parallax scenery ---------- */
+#forest{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+ background:linear-gradient(var(--sky1),var(--sky2) 70%)}
+#forest .orb{position:absolute;top:9%;right:14%;width:clamp(70px,9vw,130px);aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#fff 0 28%,var(--glow) 30%,transparent 70%);transition:background .5s}
+:root[data-theme=dark] #forest .orb{background:radial-gradient(circle at 38% 38%,#fff 0 40%,#dfe8ff 42% 54%,transparent 56%),radial-gradient(circle,rgba(207,224,255,.35),transparent 68%)}
+#forest .stars{position:absolute;inset:0 0 40% 0;opacity:0;transition:opacity .6s}
+:root[data-theme=dark] #forest .stars{opacity:1}
+#forest .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+#forest .cloud{position:absolute;height:34px;width:130px;border-radius:40px;background:rgba(255,255,255,.7);filter:blur(1px);
+ animation:drift 120s linear infinite;transition:opacity .6s}
+#forest .cloud::before{content:"";position:absolute;left:24px;top:-16px;width:56px;height:44px;border-radius:50%;background:inherit}
+:root[data-theme=dark] #forest .cloud{opacity:0}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+.fl{position:absolute;left:-3%;width:106%;bottom:calc(var(--r)*-1px);height:calc(var(--h) + var(--r)*1px);will-change:transform}
+.fl svg{position:absolute;left:0;top:0;width:100%;height:var(--h);display:block}
+.fl svg path{fill:var(--c);transition:fill .5s}
+.fl::after{content:"";position:absolute;left:0;right:0;top:calc(var(--h) - 1px);bottom:0;background:var(--c);transition:background .5s}
+/* fireflies at night, drifting pollen by day */
+#forest .fx{position:absolute;width:5px;height:5px;border-radius:50%;animation:float 14s ease-in-out infinite;opacity:.7;
+ background:#fff8b0;box-shadow:0 0 8px 3px rgba(255,248,176,.7)}
+:root[data-theme=light] #forest .fx{background:#fff;box-shadow:0 0 4px 1px rgba(255,255,255,.9);width:4px;height:4px}
+@keyframes float{0%,100%{transform:translate(0,0)}25%{transform:translate(30px,-26px)}50%{transform:translate(-14px,-52px);opacity:.25}75%{transform:translate(24px,-24px)}}
+
+/* ---------- 4. Floating controls ---------- */
+.fx-theme{position:fixed;top:10px;right:12px;z-index:40;display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;background:var(--bg);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fx-theme button{display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:0;border-radius:0;background:transparent;color:var(--ink);font:500 13px Inter,system-ui,sans-serif;cursor:pointer}
+.fx-theme button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fx-theme svg{width:16px;height:16px;flex:none}
+@media(max-width:560px){.fx-theme button span{display:none}.fx-theme button{padding:0 12px}}
+nav .wrap{padding-right:calc(var(--gutter) + 8px)}
+@media(min-width:561px){nav .wrap{padding-right:calc(var(--gutter) + 230px)}}
+@media(max-width:560px){nav .wrap{padding-right:calc(var(--gutter) + 110px)}}
+.fx-pill{position:fixed;left:12px;bottom:12px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fx-chatbtn{position:fixed;right:12px;bottom:12px;z-index:40;min-height:48px;padding:0 18px;border-radius:999px;border:0;background:var(--slate);color:var(--bg);font:600 14px Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 12px rgba(0,0,0,.35);display:flex;align-items:center;gap:8px}
+:root[data-theme=dark] .fx-chatbtn{color:#04120f}
+.fx-chatbtn svg{width:18px;height:18px}
+body.tour-on .fx-pill,body.tour-on .fx-chatbtn{bottom:calc(var(--tourh,96px) + 12px)}
+body.tour-on{padding-bottom:var(--tourh,96px)}
+
+/* ---------- 5. Tour bar ---------- */
+.fx-tour{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--bg);color:var(--ink);border-top:3px solid var(--red);box-shadow:0 -4px 18px rgba(0,0,0,.3)}
+.fx-tour[hidden]{display:none}
+.fx-tour .bar{height:3px;background:var(--rule)}
+.fx-tour .bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.fx-tour .in{max-width:1200px;margin:0 auto;padding:12px var(--gutter);display:flex;gap:var(--gap);align-items:center;flex-wrap:wrap}
+.fx-tour .txt{flex:1 1 320px}
+.fx-tour small{display:block;font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--red)}
+.fx-tour b{font:600 18px/1.25 "Source Serif 4",Georgia,serif}
+.fx-tour p{margin:2px 0 0;font-size:14px;color:var(--muted);max-width:75ch}
+.fx-tour .btns{display:flex;gap:8px;flex:none}
+.fx-btn{min-height:44px;padding:0 16px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;border-radius:3px}
+.fx-btn.primary{background:var(--ink);color:var(--bg)}
+.fx-btn:disabled{opacity:.4;cursor:default}
+.tour-hl{outline:3px solid var(--red);outline-offset:8px;border-radius:2px;scroll-margin-top:84px;scroll-margin-bottom:200px;animation:hl 1.6s ease-in-out 2}
+@keyframes hl{50%{outline-color:transparent}}
+.fx-invite{position:fixed;left:12px;bottom:68px;z-index:45;max-width:300px;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-top:4px solid var(--red);padding:14px 16px;box-shadow:0 4px 18px rgba(0,0,0,.3);font-size:14px}
+.fx-invite p{margin:0 0 10px}.fx-invite[hidden]{display:none}.fx-invite .btns{display:flex;gap:8px}
+
+/* ---------- 6. Chat window ---------- */
+.fx-chat{position:fixed;right:12px;bottom:72px;z-index:60;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-top:4px solid var(--slate);box-shadow:0 8px 30px rgba(0,0,0,.4);border-radius:4px}
+.fx-chat[hidden]{display:none}
+body.tour-on .fx-chat{bottom:calc(var(--tourh,96px) + 72px);height:min(520px,calc(100vh - var(--tourh,96px) - 100px))}
+.fx-chat header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:0;border-bottom:1px solid var(--rule);background:var(--panel)}
+.fx-chat header b{font:600 16px "Source Serif 4",Georgia,serif}
+.fx-chat header small{display:block;font-size:12px;color:var(--muted)}
+.fx-chat header button{min-height:36px;min-width:36px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;padding:0}
+.fx-log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
+.fx-msg{max-width:92%;padding:9px 12px;border-radius:10px;line-height:1.45}
+.fx-msg.bot{background:var(--panel);border-bottom-left-radius:2px;align-self:flex-start}
+.fx-msg.me{background:var(--slate);color:var(--bg);border-bottom-right-radius:2px;align-self:flex-end}
+:root[data-theme=dark] .fx-msg.me{color:#04120f}
+.fx-msg a{color:inherit;font-weight:600}
+.fx-msg p{margin:0 0 6px;font-size:14px}.fx-msg p:last-child{margin:0}
+.fx-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-top:1px solid var(--rule);max-height:96px;overflow-y:auto}
+.fx-chips button{min-height:34px;padding:0 12px;border:1px solid var(--slate);border-radius:999px;background:transparent;color:var(--ink);font:500 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.fx-chips button:hover{background:var(--panel)}
+.fx-form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--rule)}
+.fx-form input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,sans-serif}
+.fx-form .fx-btn{flex:none}
+
+@media(prefers-reduced-motion:reduce){#forest *,.tour-hl{animation:none!important}.fl{will-change:auto}}
+@media print{#forest,.fx-theme,.fx-pill,.fx-chatbtn,.fx-tour,.fx-chat,.fx-invite{display:none!important}main>section,header,footer,main:not(:has(>section)){background:none}}
+h1.tour-hl,h2.tour-hl{width:fit-content;max-width:100%}

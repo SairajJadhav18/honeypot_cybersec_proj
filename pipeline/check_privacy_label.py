@@ -80,9 +80,16 @@ def main() -> int:
           [f"{name}: loads an external file" for name, html in pages.items() if LOADS.search(html)] +
           [f"{name}: external url() in CSS" for name, text in {**pages, **css}.items() if CSS_URL.search(text)])
 
+    own_js = {p.name: p.read_text(encoding="utf-8") for p in DOCS.glob("*.js")}  # our scripts (not vendor/ libraries)
     claim("No cookies, local storage, analytics or tracking scripts",
           [f"{name}: uses {m.group(0)}" for name, html in pages.items()
-           for m in [TRACKING.search(" ".join(SCRIPTS.findall(html)))] if m])
+           for m in [TRACKING.search(" ".join(SCRIPTS.findall(html)))] if m] +
+          [f"{name}: uses {m.group(0)}" for name, js in own_js.items() for m in [TRACKING.search(js)] if m])
+
+    # The tour and chat (forest.js) only read files from this same site and never send what you type.
+    claim("The tour and chat send nothing out: no requests to other sites, no uploads of what you type",
+          [f"{name}: {m.group(0)}" for name, js in own_js.items()
+           for m in re.finditer(r"fetch\(\s*[\"'`]?(?:https?:)?//|XMLHttpRequest|WebSocket|EventSource|method\s*:\s*[\"']POST", js, re.I)])
 
     raw_fields = {"src_ip", "dst_ip", "ip", "password"}
     def walk(o, path="$"):

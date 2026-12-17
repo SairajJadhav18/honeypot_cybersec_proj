@@ -135,6 +135,8 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em}}
 </style>
+<link rel="stylesheet" href="forest.css">
+<script src="forest.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -331,6 +333,7 @@ function render() {
   const weeks = new Map();
   for (const {d, n} of S.daily) { const t = new Date(d + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - ((t.getUTCDay() + 6) % 7)); const key = t.toISOString().slice(0, 10); weeks.set(key, (weeks.get(key) || 0) + n); }
   const W = [...weeks.entries()].sort(), wmax = Math.max(...W.map(w => w[1]));
+  $('#weeks').dataset.max = wmax; $('#weeks').dataset.half = Math.round(wmax / 2);
   $('#weeks').innerHTML = W.map(([d, n]) => `<div style="height:${100 * n / wmax}%" data-tip="Week of ${esc(dateText(d))}: ${n} sessions"></div>`).join('');
   $('#wFirst').textContent = dateText(W[0][0]); $('#wLast').textContent = dateText(W[W.length - 1][0]);
   const avg = (k.sessions / W.length).toFixed(0);

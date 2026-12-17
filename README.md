@@ -9,6 +9,7 @@ A beginner-built cybersecurity project, made to learn from and to show:
 - **A hardened Docker setup**: non-root, read-only, all Linux capabilities dropped, bound to localhost only.
 - **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0).
 - **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: a draggable 3D globe with a live attack replay, four data-backed findings, a step-by-step attacker session replay, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
+- **Day and night forest themes, a parallax forest, a guided tour and a scripted help chat** (no storage, no third-party requests; see lesson 17).
 - **A privacy label for the honeypot**, designed with my usable-privacy research on app store privacy labels and **checked by code** against what the site actually publishes.
 
 ![Pipeline](https://img.shields.io/badge/Python-3.12-blue) ![Docker](https://img.shields.io/badge/Docker-hardened-2496ED) ![D3](https://img.shields.io/badge/D3.js-v7-F9A03C)

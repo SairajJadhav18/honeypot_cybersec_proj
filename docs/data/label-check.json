@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17T16:13:47+00:00",
+ "checked": "2026-12-17T17:18:18+00:00",
  "script": "pipeline/check_privacy_label.py",
  "results": [
   {
@@ -19,6 +19,11 @@
   },
   {
    "claim": "No cookies, local storage, analytics or tracking scripts",
+   "pass": true,
+   "problems": 0
+  },
+  {
+   "claim": "The tour and chat send nothing out: no requests to other sites, no uploads of what you type",
    "pass": true,
    "problems": 0
   },
