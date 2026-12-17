@@ -1,6 +1,6 @@
 # Honeypot: what attackers do after breaking into a server
 
-**Live dashboard:** https://sairajjadhav18.github.io/honeypot_cybersec_proj/ · **Threat report:** [report.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/report.html)
+**Live dashboard:** https://sairajjadhav18.github.io/honeypot_cybersec_proj/ · **Threat report:** [report.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/report.html) · **Privacy label:** [privacy-label.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/privacy-label.html) · **Related research:** [research.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/research.html)
 
 A beginner-built cybersecurity project, made to learn from and to show:
 
@@ -9,6 +9,7 @@ A beginner-built cybersecurity project, made to learn from and to show:
 - **A hardened Docker setup**: non-root, read-only, all Linux capabilities dropped, bound to localhost only.
 - **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0).
 - **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: a draggable 3D globe with a live attack replay, four data-backed findings, a step-by-step attacker session replay, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
+- **A privacy label for the honeypot**, designed with my usable-privacy research on app store privacy labels and **checked by code** against what the site actually publishes.
 
 ![Pipeline](https://img.shields.io/badge/Python-3.12-blue) ![Docker](https://img.shields.io/badge/Docker-hardened-2496ED) ![D3](https://img.shields.io/badge/D3.js-v7-F9A03C)
 
@@ -69,13 +70,17 @@ The `lessons/` folder explains every part for beginners:
 13. [Turning data into findings](lessons/13-finding-insights.md)
 14. [Writing a SOC threat report](lessons/14-writing-a-threat-report.md)
 15. [Recording a demo video for LinkedIn](lessons/15-recording-a-demo-video.md)
+16. [A privacy label for your honeypot, checked by code](lessons/16-privacy-label.md)
 
 ## Research
 The design draws on four IEEE papers, summarised on the dashboard and in [lesson 10](lessons/10-research-papers.md): Spitzner (ACSAC 2003), Thom et al. (CCWC 2021), Shamsi et al. (EuroS&PW 2022) and Otal & Canbaz (CNS 2024).
 
+It is also linked to my own research, *Can you trust this app? Privacy labels and user understanding* (CSCI 4169, Usable Security and Privacy), on [research.html](docs/research.html). The honeypot's [privacy label](docs/privacy-label.html) puts that research's design fixes into practice ([lesson 16](lessons/16-privacy-label.md)).
+
 ## Safety
-The honeypot never executes attacker input, is reachable only from this computer, and runs in a locked-down container. The simulator refuses any target but `127.0.0.1`. Published data contains no raw IPs or passwords.
+The honeypot never executes attacker input, is reachable only from this computer, and runs in a locked-down container. The simulator refuses any target but `127.0.0.1`. Published data contains no full IPs, and no passwords except well-known defaults; `pipeline/check_privacy_label.py` verifies this on every build.
 
 ## Credits
 - Attack data: [Cowrie SSH/Telnet Honeypot, AI-Ready Attack Sessions (free sample)](https://huggingface.co/datasets/elsiddik/cowrie-honeypot-ai-sample) by Elsiddik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - Map: Natural Earth via [world-atlas](https://github.com/topojson/world-atlas). Charts: [D3](https://d3js.org) and [topojson-client](https://github.com/topojson/topojson-client) (ISC licence).
+- Fonts: [Inter](https://github.com/rsms/inter) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), SIL Open Font License 1.1, self-hosted in `docs/vendor/fonts/`.

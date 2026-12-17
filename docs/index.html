@@ -4,10 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honeypot attack dashboard</title>
-<meta name="claude:search" content="A cybersecurity portfolio dashboard for a honeypot project. It shows real SSH and Telnet attacks captured by a public Cowrie honeypot dataset on a draggable rotating 3D globe or flat world map, summaries of four IEEE honeypot research papers, with charts of attack types, MITRE ATT&amp;CK techniques, attacker commands and tools, plus results from a self-built Python honeypot tested in a local lab. Styled like a newspaper data page.">
+<meta name="claude:search" content="A cybersecurity portfolio dashboard for a honeypot project. It shows real SSH and Telnet attacks captured by a public Cowrie honeypot dataset on a draggable rotating 3D globe or flat world map, summaries of four IEEE honeypot research papers, with charts of attack types, MITRE ATT&amp;CK techniques, attacker commands and tools, plus results from a self-built Python honeypot tested in a local lab, a privacy label for the honeypot, and linked research on app privacy labels. Styled like a newspaper data page.">
 <meta name="description" content="Honeypot project: what real attackers do after breaking into an exposed server, visualised.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;
  --bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#eef2f4);--muted:light-dark(#545b60,#9fb0b9);
@@ -144,10 +143,10 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <span class="tab">Honeypot project</span>
   <h1>What attackers do in the first seconds after breaking into a server</h1>
   <p class="dek">I built a honeypot, a decoy server that exists only to be attacked, and analysed 611 real break-ins captured by an internet-facing honeypot. Almost all of them were bots: they logged in, checked whether the machine was worth using, then tried to plant a backdoor or download malware.</p>
-  <p class="by">Built by <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Python, Docker, D3 · <span id="status">Loading data…</span></p>
+  <p class="by">Built by <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Python, Docker, D3 · Linked to <a href="research.html">my research on privacy labels</a> · <span id="status">Loading data…</span></p>
  </div>
  <nav><div class="wrap scroll">
-  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a>
+  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a>
  </div></nav>
 </header>
 
@@ -261,13 +260,23 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   </div>
  </div></section>
 
+ <section id="privacy" class="panel"><div class="wrap">
+  <h2>The other side: privacy</h2>
+  <p class="lede">A honeypot collects data from strangers: IP addresses, passwords, commands. My research on app privacy labels asks whether people can trust what a system says about their data. So I gave the honeypot a label of its own and designed it with that research.</p>
+  <div class="papers">
+   <article><small>Privacy label</small><h3>What this honeypot records, and what it never publishes</h3><p>A layered label in plain words, with sensitive data marked and a glossary. A script checks its claims against the published files.</p><p><a href="privacy-label.html">Read the privacy label</a></p></article>
+   <article><small>Research</small><h3>Can you trust this app? Privacy labels and user understanding</h3><p>Why people misread or skip app store privacy labels, and the design fixes the honeypot's label puts into practice.</p><p><a href="research.html">Read the research</a></p></article>
+  </div>
+ </div></section>
+
  <section id="safety"><div class="wrap">
   <h2>Kept safe and legal</h2>
   <ul class="safe">
    <li>The honeypot runs in a locked-down Docker container: non-root user, read-only filesystem, every Linux capability dropped, memory and process limits.</li>
    <li>It is bound to my own computer only (127.0.0.1), so nothing is exposed to the internet.</li>
    <li>No attacker command is ever executed. The fake SSH server refuses every login, so no shell exists.</li>
-   <li>Published data holds no raw IP addresses or passwords: the public dataset was anonymised by its publisher, and my pipeline masks addresses before anything leaves my machine.</li>
+   <li>Published data holds no full IP addresses, and no passwords except well-known defaults like <code>123456</code>: the public dataset was anonymised by its publisher, and my pipeline masks addresses and hides any other password before anything leaves my machine.</li>
+   <li>Everything the honeypot records, and what reaches this site, is set out in its <a href="privacy-label.html">privacy label</a>, and a script checks the label against the published files every time the site is built.</li>
    <li>The attack simulator refuses any target except my own machine.</li>
   </ul>
  </div></section>
@@ -339,7 +348,7 @@ function render() {
   if (Lb) {
     const list = (title, arr) => `<div><h3>${esc(title)}</h3><div class="rows">${barRows(arr.map(([t, n]) => ({t: t || '(empty)', n})), x => x.t, x => x.n, arr[0]?.[1] || 1)}</div></div>`;
     $('#labLede').textContent += ` Test run on ${dateText(Lb.first.slice(0, 10))}: ${fmt(Lb.attempts)} login attempts logged (${Object.entries(Lb.by_service).map(([s, n]) => `${n} ${s === 'cowrie' ? 'Cowrie' : s.toUpperCase()}`).join(', ')}).${Lb.by_service.cowrie ? ' Cowrie lets some logins "succeed" into a fake shell, so it can record what attackers type.' : ' All were rejected.'}`;
-    $('#labGrid').innerHTML = list('Usernames tried', Lb.usernames) + list('Passwords tried', Lb.passwords) +
+    $('#labGrid').innerHTML = list('Usernames tried', Lb.usernames) + list('Passwords tried (well-known defaults only)', Lb.passwords) +
       (Lb.commands?.length ? list('Commands typed in Cowrie', Lb.commands) : '') +
       `<div><h3>Latest attempts</h3><table class="feed"><tbody>${Lb.recent.slice(0, 8).map(r => `<tr><td><span class="pill ${esc(r.service)}">${esc(r.service.toUpperCase())}</span></td><td><code>${esc(r.username)}:${esc(r.password)}</code></td><td>${esc(r.src)}</td></tr>`).join('')}</tbody></table></div>`;
   } else {

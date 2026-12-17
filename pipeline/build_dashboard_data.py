@@ -288,6 +288,26 @@ def mask_ip(ip: str) -> str:
     return ip.split(":")[0] + ":…"
 
 
+# Passwords that appear on every public "default credentials" list. Publishing these
+# tells nobody anything new. Any other password an attacker types could be a real
+# person's reused password (stolen elsewhere and replayed by a bot), so it is never
+# published, only its length. This is the rule the site's privacy label declares,
+# and pipeline/check_privacy_label.py verifies it. Lesson: lessons/16-privacy-label.md
+PUBLIC_DEFAULT_PASSWORDS = {
+    "", "root", "toor", "admin", "admin123", "administrator", "password", "123456", "1234",
+    "12345", "12345678", "123456789", "1234567890", "111111", "000000", "qwerty", "guest",
+    "user", "test", "ubuntu", "raspberry", "pi", "oracle", "support", "ftpuser", "default",
+    "changeme", "letmein", "pass", "alpine", "vagrant", "ubnt", "service", "system",
+}
+
+
+def publishable_password(pw: str) -> str:
+    """Show well-known default passwords as they are; hide everything else."""
+    if pw in PUBLIC_DEFAULT_PASSWORDS:
+        return pw
+    return f"(hidden, {len(pw)} characters)"
+
+
 def read_jsonl(path: pathlib.Path):
     if not path.exists():
         return []
@@ -328,12 +348,13 @@ def summarise_local(path: pathlib.Path, cowrie_path: pathlib.Path = COWRIE_LOG):
         "sources": len({e["src_ip"] for e in events}),
         "first": min(e["time"] for e in events), "last": max(e["time"] for e in events),
         "usernames": top(collections.Counter(e.get("username", "") for e in attempts), 8),
-        "passwords": top(collections.Counter(e.get("password", "") for e in attempts if "password" in e), 8),
+        "passwords": top(collections.Counter(publishable_password(e.get("password", ""))
+                                             for e in attempts if "password" in e), 8),
         "paths": top(collections.Counter(e.get("path", "") for e in events
                                          if e["service"] == "http" and e["event"] == "request"), 6),
         "commands": top(collections.Counter(e["command"] for e in events if e["event"] == "command"), 8),
         "recent": [{"time": e["time"], "service": e["service"], "src": mask_ip(e["src_ip"]),
-                    "username": e.get("username", ""), "password": e.get("password", "")}
+                    "username": e.get("username", ""), "password": publishable_password(e.get("password", ""))}
                    for e in sorted(attempts, key=lambda e: e["time"])[-12:]][::-1],
     }
 
@@ -351,3 +372,7 @@ if __name__ == "__main__":
     print(f"Wrote {OUT} ({OUT.stat().st_size // 1024} KB): {summary['kpis']}")
     if summary["local"]:
         print(f"Included {summary['local']['attempts']} login attempts from your own honeypot")
+    # Check the published files against the privacy label (docs/privacy-label.html).
+    import check_privacy_label
+    if check_privacy_label.main():
+        raise SystemExit("The summary breaks a privacy label promise: fix it before publishing.")
