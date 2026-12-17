@@ -9,16 +9,16 @@
  --land:#e1ead6;--sea:#eaf3ec;--lo:#d3e9d9;--hi:#14532d;
  /* scenery */
  --sky1:#8ec9e3;--sky2:#d6ecd8;--glow:#fff6c2;
- --f1:#a6cbb2;--f2:#82b592;--f3:#5c9772;--f4:#3b7656;--f5:#274f3a}
+ --f0:#b9d4cf;--f1:#9cc3ae;--f2:#76ab88;--f3:#4f8a66;--f4:#2f6648;--f5:#1d4731;--sh:rgba(10,40,25,.2);--mist:rgba(236,246,232,.55)}
 :root[data-theme=dark]{
  --bg:#0b1612;--ink:#e8f1ea;--muted:#9ab1a1;--panel:#13241c;--rule:#28402f;
  --red:#ff6a58;--slate:#7cc4a4;--green:#62cf92;--redbg:#3a1d1b;
  --land:#1e332a;--sea:#08110e;--lo:#1d4a33;--hi:#a6e8bc;
  --sky1:#050b17;--sky2:#123530;--glow:#cfe0ff;
- --f1:#15342f;--f2:#10292a;--f3:#0b2020;--f4:#071715;--f5:#040e0c}
+ --f0:#2b5d58;--f1:#214c47;--f2:#183d3b;--f3:#102e2d;--f4:#091f1d;--f5:#040f0d;--sh:rgba(0,0,0,.38);--mist:rgba(90,150,150,.18)}
 
 /* --surface: page colour at 88% so scenery shows faintly through, text stays readable */
-:root{--surface:color-mix(in srgb,var(--bg) 88%,transparent);--surface2:color-mix(in srgb,var(--panel) 88%,transparent);
+:root{--surface:color-mix(in srgb,var(--bg) 84%,transparent);--surface2:color-mix(in srgb,var(--panel) 84%,transparent);
  --u:8px;--gap:24px;--gutter:clamp(16px,4vw,32px)}
 body{background:transparent;position:relative}
 html{background:var(--bg)}
@@ -30,7 +30,7 @@ html,body{transition:background-color .5s,color .5s}
    Alignment  : every page shares one container; all columns and cards start on its left edge.
    Proximity  : a heading sits close to its intro (8px) and far from the previous section (64px). */
 .wrap{max-width:1200px;padding-inline:var(--gutter)}
-header{background:color-mix(in srgb,var(--bg) 74%,transparent);border-top:6px solid var(--red)}
+header{background:color-mix(in srgb,var(--bg) 66%,transparent);border-top:6px solid var(--red)}
 .top{padding-block:calc(var(--u)*4) calc(var(--u)*4)}
 nav{background:var(--surface);border-block:0;border-bottom:1px solid var(--rule);backdrop-filter:blur(6px)}
 nav .wrap{padding-right:calc(var(--gutter) + 200px);gap:calc(var(--u)*3)}
@@ -100,6 +100,10 @@ details{border-top:1px solid var(--rule)}
 .fl{position:absolute;left:-3%;width:106%;bottom:calc(var(--r)*-1px);height:calc(var(--h) + var(--r)*1px);will-change:transform}
 .fl svg{position:absolute;left:0;top:0;width:100%;height:var(--h);display:block}
 .fl svg path{fill:var(--c);transition:fill .5s}
+.fl svg path.sh{fill:var(--sh)}
+#forest .mist{position:absolute;left:0;right:0;bottom:-20vh;height:62vh;will-change:transform;background:linear-gradient(transparent,var(--mist) 55%,transparent)}
+#forest .rays{position:absolute;inset:0;opacity:.55;background:repeating-linear-gradient(112deg,transparent 0 90px,rgba(255,250,210,.13) 90px 150px,transparent 150px 260px);-webkit-mask-image:linear-gradient(to bottom left,#000 0,transparent 60%);mask-image:linear-gradient(to bottom left,#000 0,transparent 60%)}
+:root[data-theme=dark] #forest .rays{background:repeating-linear-gradient(112deg,transparent 0 110px,rgba(170,200,255,.07) 110px 160px,transparent 160px 300px);opacity:.6}
 .fl::after{content:"";position:absolute;left:0;right:0;top:calc(var(--h) - 1px);bottom:0;background:var(--c);transition:background .5s}
 /* fireflies at night, drifting pollen by day */
 #forest .fx{position:absolute;width:5px;height:5px;border-radius:50%;animation:float 14s ease-in-out infinite;opacity:.7;
@@ -143,24 +147,25 @@ body.tour-on{padding-bottom:var(--tourh,96px)}
 .fx-invite p{margin:0 0 10px}.fx-invite[hidden]{display:none}.fx-invite .btns{display:flex;gap:8px}
 
 /* ---------- 6. Chat window ---------- */
-.fx-chat{position:fixed;right:12px;bottom:72px;z-index:60;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 100px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-top:4px solid var(--slate);box-shadow:0 8px 30px rgba(0,0,0,.4);border-radius:4px}
+.fx-chat{position:fixed;right:12px;bottom:72px;z-index:60;width:min(480px,calc(100vw - 24px));height:min(720px,calc(100vh - 92px));display:flex;flex-direction:column;background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-top:4px solid var(--slate);box-shadow:0 8px 30px rgba(0,0,0,.4);border-radius:4px}
 .fx-chat[hidden]{display:none}
-body.tour-on .fx-chat{bottom:calc(var(--tourh,96px) + 72px);height:min(520px,calc(100vh - var(--tourh,96px) - 100px))}
+body.tour-on .fx-chat{bottom:calc(var(--tourh,96px) + 72px);height:min(640px,calc(100vh - var(--tourh,96px) - 92px))}
 .fx-chat header{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border:0;border-bottom:1px solid var(--rule);background:var(--panel)}
 .fx-chat header b{font:600 16px "Source Serif 4",Georgia,serif}
 .fx-chat header small{display:block;font-size:12px;color:var(--muted)}
 .fx-chat header button{min-height:36px;min-width:36px;border:0;background:transparent;color:var(--ink);font-size:20px;cursor:pointer;padding:0}
-.fx-log{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px;font-size:14px}
-.fx-msg{max-width:92%;padding:9px 12px;border-radius:10px;line-height:1.45}
+.fx-log{flex:1 1 40%;min-height:200px;overflow-y:auto;padding:16px 18px;display:flex;flex-direction:column;gap:12px;font-size:15px}
+.fx-msg{max-width:94%;padding:12px 14px;border-radius:12px;line-height:1.55}
 .fx-msg.bot{background:var(--panel);border-bottom-left-radius:2px;align-self:flex-start}
 .fx-msg.me{background:var(--slate);color:var(--bg);border-bottom-right-radius:2px;align-self:flex-end}
 :root[data-theme=dark] .fx-msg.me{color:#04120f}
 .fx-msg a{color:inherit;font-weight:600}
-.fx-msg p{margin:0 0 6px;font-size:14px}.fx-msg p:last-child{margin:0}
-.fx-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 14px;border-top:1px solid var(--rule);max-height:96px;overflow-y:auto}
-.fx-chips button{min-height:34px;padding:0 12px;border:1px solid var(--slate);border-radius:999px;background:transparent;color:var(--ink);font:500 13px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
-.fx-chips button:hover{background:var(--panel)}
-.fx-form{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--rule)}
+.fx-msg p{margin:0 0 8px;font-size:15px}.fx-msg p:last-child{margin:0}
+.fx-chips{display:flex;flex-direction:column;gap:6px;padding:12px 18px;border-top:1px solid var(--rule);flex:0 1 38%;overflow-y:auto;background:var(--panel)}
+.fx-chips::before{content:"Suggested questions";font:600 12px Inter,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.fx-chips button{min-height:40px;padding:8px 14px;border:1px solid var(--slate);border-radius:8px;background:transparent;color:var(--ink);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;text-align:left}
+.fx-chips button:hover{background:var(--bg)}
+.fx-form{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--rule)}
 .fx-form input{flex:1;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:3px;background:var(--bg);color:var(--ink);font:14px Inter,system-ui,sans-serif}
 .fx-form .fx-btn{flex:none}
 

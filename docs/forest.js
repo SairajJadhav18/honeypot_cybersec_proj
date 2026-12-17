@@ -38,28 +38,54 @@ function setTheme(t) {
 
 /* ================= parallax forest ================= */
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-function pines(seed, count, minH, maxH, wRatio) {          // one path of stacked-triangle pine trees on a 1600x600 canvas
-  const r = rng(seed); let d = '';
+function pines(seed, count, minH, maxH, wRatio) {          // pine trees on a 1600x600 canvas: returns [body path, shaded-side path]
+  const r = rng(seed); let d = '', sh = '';
   for (let i = 0; i < count; i++) {
-    const x = (i + r() * .9) * (1700 / count) - 50, h = minH + r() * (maxH - minH), w = h * wRatio, tiers = 4;
-    d += `M${x - w * .04},600V${600 - h * .12}H${x + w * .04}V600Z`;               // trunk
+    const x = (i + r() * .9) * (1700 / count) - 50, h = minH + r() * (maxH - minH), w = h * wRatio, tiers = 6, lean = (r() - .5) * h * .04;
+    d += `M${x - w * .035},600V${600 - h * .14}H${x + w * .035}V600Z`;                  // trunk
     for (let t = 0; t < tiers; t++) {
-      const top = 600 - h + t * h * .2, bot = 600 - h * .1 - (tiers - 1 - t) * h * .17, half = w * (.28 + t * .2) / 2;
-      d += `M${x},${top}L${x + half},${bot}L${x - half},${bot}Z`;
+      const top = 600 - h + t * h * .15, bot = 600 - h * .12 - (tiers - 1 - t) * h * .13, half = w * (.2 + t * .15) / 2, mid = (top + bot) / 2, tx = x + lean * (1 - t / tiers);
+      d += `M${tx},${top}L${tx + half * .55},${mid}L${tx + half},${bot}L${tx + half * .3},${bot - h * .02}L${tx - half * .3},${bot - h * .02}L${tx - half},${bot}L${tx - half * .55},${mid}Z`;  // drooping, notched tier
+      sh += `M${tx},${top}L${tx + half * .55},${mid}L${tx + half},${bot}L${tx + half * .3},${bot - h * .02}L${tx},${bot - h * .02}Z`;   // right half in shade
     }
   }
-  return d;
+  return [d, sh];
 }
-function ridge(seed, base, amp) {                           // soft rolling hills / far mountains
+function broadleaf(seed, count, minH, maxH) {              // round-crowned trees with trunks, for variety among the pines
+  const r = rng(seed); let d = '', sh = '';
+  for (let i = 0; i < count; i++) {
+    const x = (i + r() * .8) * (1700 / count) - 50, h = minH + r() * (maxH - minH), cr = h * .3, cy = 600 - h * .62;
+    d += `M${x - h * .03},600V${cy}H${x + h * .03}V600Z`;
+    for (const [dx, dy, k] of [[0, 0, 1], [-.7, .35, .75], [.7, .3, .8], [-.2, -.55, .7], [.35, -.45, .6]]) {
+      const rr = cr * k, cx = x + dx * cr, cyy = cy + dy * cr;
+      d += `M${cx - rr},${cyy}a${rr},${rr} 0 1,0 ${2 * rr},0a${rr},${rr} 0 1,0 ${-2 * rr},0Z`;
+      sh += `M${cx},${cyy - rr}a${rr},${rr} 0 0,1 0,${2 * rr}a${rr * .5},${rr} 0 0,0 0,${-2 * rr}Z`;
+    }
+  }
+  return [d, sh];
+}
+function grass(seed, count, minH, maxH) {                   // foreground blades and ferns
+  const r = rng(seed); let d = '';
+  for (let i = 0; i < count; i++) {
+    const x = r() * 1700 - 50, h = minH + r() * (maxH - minH), lean = (r() - .5) * h * .9;
+    if (r() < .22) { for (let k = -3; k <= 3; k++) d += `M${x},600Q${x + k * h * .12},${600 - h * .7} ${x + k * h * .3},${600 - h * (.8 - Math.abs(k) * .12)}Q${x + k * h * .16},${600 - h * .45} ${x + 6},600Z`; }   // fern fan
+    else d += `M${x - 5},600Q${x + lean * .3},${600 - h * .6} ${x + lean},${600 - h}Q${x + lean * .5 + 4},${600 - h * .5} ${x + 5},600Z`;
+  }
+  return [d, ''];
+}
+function ridge(seed, base, amp, jag = 1) {                  // far mountains / rolling hills
   const r = rng(seed), p = [r() * 6, r() * 6, r() * 6]; let d = `M0,600V${base}`;
-  for (let x = 0; x <= 1600; x += 20) d += `L${x},${base - amp * (Math.sin(x / 210 + p[0]) * .5 + Math.sin(x / 90 + p[1]) * .3 + Math.sin(x / 47 + p[2]) * .2 + .5)}`;
-  return d + 'V600Z';
+  for (let x = 0; x <= 1600; x += 16) d += `L${x},${base - amp * (Math.sin(x / 210 + p[0]) * .5 + Math.abs(Math.sin(x / 120 + p[1])) * .3 * jag + Math.sin(x / 47 + p[2]) * .12 * jag + .5)}`;
+  return [d + 'V600Z', ''];
 }
-const LAYERS = [   // [colour var, travel in px over the whole page, height in vh, path]
-  ['--f1', 40, 62, () => ridge(3, 330, 210)],
-  ['--f2', 90, 56, () => pines(11, 46, 90, 170, .55) + ridge(5, 520, 70)],
-  ['--f3', 170, 62, () => pines(23, 26, 170, 300, .5) + ridge(8, 540, 50)],
-  ['--f4', 290, 78, () => pines(37, 12, 300, 520, .46)],
+const join = (...ps) => [ps.map(p => p[0]).join(''), ps.map(p => p[1]).join('')];
+const LAYERS = [   // [colour var, travel px over the whole page, height vh, [body, shade] paths, mist after layer?]
+  ['--f0', 20, 66, () => ridge(14, 300, 240, 1.6), 1],
+  ['--f1', 45, 58, () => ridge(3, 360, 170), 0],
+  ['--f2', 90, 56, () => join(pines(11, 54, 80, 170, .6), ridge(5, 540, 60)), 1],
+  ['--f3', 160, 62, () => join(broadleaf(41, 8, 130, 230), pines(23, 24, 170, 320, .55), ridge(8, 560, 40)), 1],
+  ['--f4', 270, 78, () => pines(37, 11, 320, 540, .52), 0],
+  ['--f5', 400, 34, () => grass(77, 90, 40, 150), 0],
 ];
 let layers = [];
 function buildForest() {
@@ -70,10 +96,13 @@ function buildForest() {
   for (let i = 0; i < 70; i++) stars.append(el('i', {style: `left:${r() * 100}%;top:${r() * 100}%;animation-delay:${r() * 4}s`}));
   f.append(stars);
   for (let i = 0; i < 4; i++) f.append(el('div', {class: 'cloud', style: `top:${6 + r() * 26}%;animation-delay:-${r() * 120}s;animation-duration:${90 + r() * 80}s;transform:scale(${.7 + r()})`}));
-  for (const [c, travel, vh, path] of LAYERS) {
+  f.append(el('div', {class: 'rays'}));
+  for (const [c, travel, vh, path, mist] of LAYERS) {
+    const [body, shade] = path();
     const d = el('div', {class: 'fl', style: `--c:var(${c});--r:${travel};--h:${vh}vh`},
-      `<svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice"><path d="${path()}"/></svg>`);
+      `<svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice"><path d="${body}"/>${shade ? `<path class="sh" d="${shade}"/>` : ''}</svg>`);
     f.append(d); layers.push([d, travel]);
+    if (mist) { const m = el('div', {class: 'mist'}); f.append(m); layers.push([m, travel * .9]); }
   }
   for (let i = 0; i < 22; i++) f.append(el('div', {class: 'fx', style: `left:${r() * 100}%;top:${45 + r() * 50}%;animation-delay:-${r() * 14}s;animation-duration:${10 + r() * 10}s`}));
   document.body.prepend(f);
