@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy label: what this honeypot collects</title>
+<meta name="description" content="A layered, plain-language privacy label for a honeypot project: what it records about attackers, what reaches the public website, what is never published, and code that checks the label is true.">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <span class="tab">Privacy label</span>
+  <h1>What my honeypot records about the people who attack it</h1>
+  <p class="dek">A honeypot is built to record strangers. This page says what it records, why, and what ends up on this website, set out as a privacy label. Its design follows the fixes from <a href="research.html">my research on why people misread app privacy labels</a>, and code checks that the label is true.</p>
+  <p class="by">By <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Applies to the honeypot code and this website</p>
+ </div>
+ <nav aria-label="Site"><div class="wrap">
+  <a href="index.html">Attack dashboard</a><a href="report.html">Threat report</a><a href="privacy-label.html" aria-current="page">Privacy label</a><a href="research.html">My privacy labels research</a>
+  <a href="#glance">At a glance</a><a href="#details">Full label</a><a href="#questions">Questions</a><a href="#verified">Is it true?</a><a href="#design">Why it looks like this</a>
+ </div></nav>
+</header>
+
+<main>
+ <section id="glance"><div class="wrap">
+  <h2>At a glance</h2>
+  <p class="lede">The five-second version. Red marks the sensitive parts.</p>
+  <div class="verdict" role="list">
+   <div role="listitem"><small>Used to track anyone</small><b class="ok">No</b></div>
+   <div role="listitem"><small>Sold or shared</small><b class="ok">No</b></div>
+   <div role="listitem"><small>Linked to a person</small><b class="warn">IP address, on my computer only</b></div>
+   <div role="listitem"><small>Cookies on this site</small><b class="ok">None</b></div>
+  </div>
+  <p class="note">Right now the honeypot runs only on my own computer, so the only "attacker" it has ever recorded is my own test script. The real attacks on the dashboard come from a public dataset that its publisher anonymised before release.</p>
+  <div class="cards" style="margin-top:24px">
+   <div class="card red"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/></svg><h3>Recorded</h3></div>
+    <ul><li>The IP address that connected</li><li><b>Usernames and passwords tried</b></li><li>Commands typed (Cowrie only)</li><li>Web pages requested</li><li>Attack software name and version</li><li>Time of each attempt</li></ul></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 21h10M7 14l3-3 3 2 4-5"/></svg><h3>Shown on this website</h3></div>
+    <ul><li>Counts and charts</li><li>Countries, not addresses</li><li>IP addresses with the last part hidden (203.0.113.x)</li><li>Passwords <b>only</b> if they are well-known defaults like <code>123456</code></li></ul></div>
+   <div class="card green"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><h3>Never published</h3></div>
+    <ul><li>Full IP addresses</li><li>Any password that is not a well-known default. Only its length is shown.</li><li>The raw log files</li></ul></div>
+   <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Kept</h3></div>
+    <p>In one folder (<code>logs/</code>) on my computer, which git never uploads. Nothing deletes it automatically yet.</p></div>
+   <div class="card green"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><h3>You, visiting this site</h3></div>
+    <p>No cookies, no analytics and nothing loaded from other websites. Fonts and charts are served from this site. GitHub, which hosts it, <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitors' IP addresses for security</a>. I can't see those logs.</p></div>
+  </div>
+ </div></section>
+
+ <section id="details" class="panel"><div class="wrap">
+  <h2>The full label</h2>
+  <p class="lede">Every kind of data, in plain words. The "category" column uses the closest category from the App Store privacy label, so it can be compared with a real app.</p>
+  <div class="scroll"><table class="stack">
+   <thead><tr><th>What</th><th>App Store category</th><th>Example</th><th>Why I record it</th><th>What reaches this website</th></tr></thead>
+   <tbody>
+    <tr class="sens"><td data-l="What"><b>IP address</b><br><span class="tag red">Sensitive</span></td><td data-l="App Store category">Identifiers</td><td data-l="Example"><code>203.0.113.57</code></td><td data-l="Why I record it">To count how many different machines attacked, and to spot one machine trying many passwords.</td><td data-l="What reaches this website">Last part hidden: <code>203.0.113.x</code>. The dataset's publisher removed addresses entirely.</td></tr>
+    <tr><td data-l="What"><b>Country and network</b></td><td data-l="App Store category">Coarse location</td><td data-l="Example">Vietnam, Viettel</td><td data-l="Why I record it">To show where attacks come from on the map.</td><td data-l="What reaches this website">Country counts only. Worked out by the dataset's publisher from the address.</td></tr>
+    <tr class="sens"><td data-l="What"><b>Passwords tried</b><br><span class="tag red">Sensitive</span></td><td data-l="App Store category">None fits. App Store labels have no category for passwords, so "Other data".</td><td data-l="Example"><code>123456</code></td><td data-l="Why I record it">To learn which default passwords bots try, so people know which to change.</td><td data-l="What reaches this website">Only well-known defaults. Anything else becomes "(hidden, 9 characters)". The public dataset holds no passwords at all.</td></tr>
+    <tr><td data-l="What"><b>Usernames tried</b></td><td data-l="App Store category">Other data</td><td data-l="Example"><code>root</code></td><td data-l="Why I record it">To see which accounts bots target.</td><td data-l="What reaches this website">The most common ones, as counts.</td></tr>
+    <tr><td data-l="What"><b>Commands typed</b></td><td data-l="App Store category">User content</td><td data-l="Example"><code>uname -a</code></td><td data-l="Why I record it">To learn what attackers do after they get in. Only Cowrie, the optional fake shell, records these.</td><td data-l="What reaches this website">Most common commands, and three replayed sessions from the dataset.</td></tr>
+    <tr><td data-l="What"><b>Web pages requested</b></td><td data-l="App Store category">Browsing history</td><td data-l="Example"><code>/wp-login.php</code></td><td data-l="Why I record it">To see which admin pages bots scan for.</td><td data-l="What reaches this website">The most requested paths, as counts.</td></tr>
+    <tr><td data-l="What"><b>Software fingerprint</b></td><td data-l="App Store category">Diagnostics</td><td data-l="Example"><code>SSH-2.0-libssh_0.9.6</code></td><td data-l="Why I record it">To link many attacking machines to one shared attack tool.</td><td data-l="What reaches this website">Tool names and fingerprints (HASSH), as counts.</td></tr>
+    <tr><td data-l="What"><b>Time of attempt</b></td><td data-l="App Store category">Usage data</td><td data-l="Example">15 Dec, 18:59 UTC</td><td data-l="Why I record it">To see when attacks happen and how fast bots work.</td><td data-l="What reaches this website">Daily counts, and the time of each session in the replay feed.</td></tr>
+   </tbody>
+  </table></div>
+ </div></section>
+
+ <section id="questions"><div class="wrap">
+  <h2>Questions, in more depth</h2>
+  <p class="lede">Open only the ones you care about.</p>
+  <details><summary>Why record passwords at all?</summary>
+   <p>A password guess is the clearest sign of what a bot is after. If thousands of bots try <code>raspberry</code>, owners of Raspberry Pi computers should change that default. The honeypot never accepts a password, so nothing is ever logged in with it.</p></details>
+  <details><summary>Why hide some passwords but show others?</summary>
+   <p>Bots often replay passwords stolen from real people in earlier data breaches. A password like <code>Maria1987!</code> could be someone's real password that they still use elsewhere, so publishing it could harm a person who has nothing to do with the attack. A password like <code>123456</code> is on every public list of default passwords, so showing it tells nobody anything new. The pipeline keeps a fixed list of well-known defaults and replaces anything else with its length.</p></details>
+  <details><summary>Why hide only the last part of an IP address?</summary>
+   <p>The first three parts usually point to a network (a company or internet provider), not a single person. The last part narrows it down to one connection. Hiding it keeps the pattern visible, such as "many attacks from one provider", without pointing at one machine. An attacking machine is often someone's hacked computer or router, so its owner may be a victim too.</p></details>
+  <details><summary>How long is the data kept?</summary>
+   <p>The raw logs stay on my computer until I delete them. There is no automatic deletion yet. The <code>logs/</code> folder is listed in <code>.gitignore</code>, so it can never be uploaded to GitHub by accident. If the honeypot ever goes online for real, I will add a fixed retention period, such as 30 days, and update this label first.</p></details>
+  <details><summary>Where does the real attack data come from?</summary>
+   <p>From a free public dataset of Cowrie honeypot sessions by Elsiddik on Hugging Face (CC BY 4.0). The publisher removed IP addresses, credentials and malware before release, and replaced attacker identities with random IDs. My pipeline summarises it further before anything reaches this site.</p></details>
+  <details><summary>Words used on this page</summary>
+   <dl class="gloss">
+    <dt>Honeypot</dt><dd>A fake server that exists only to be attacked, so its owner can watch what attackers do.</dd>
+    <dt>IP address</dt><dd>The number a computer uses on the internet, like a postal address for data.</dd>
+    <dt>Masked</dt><dd>Partly hidden. 203.0.113.57 becomes 203.0.113.x.</dd>
+    <dt>Anonymised</dt><dd>Changed so the data can't be traced back to a person.</dd>
+    <dt>Linked to a person</dt><dd>Can be tied back to one person or machine. An IP address can, a country count can't.</dd>
+    <dt>Fingerprint (HASSH)</dt><dd>A short code built from how a program starts an SSH connection. The same attack tool gives the same code, even from different machines.</dd>
+    <dt>Cookie</dt><dd>A small file a website stores in your browser to recognise you later. This site uses none.</dd>
+    <dt>Retention</dt><dd>How long data is kept before it is deleted.</dd>
+   </dl></details>
+ </div></section>
+
+ <section id="verified" class="panel"><div class="wrap">
+  <h2>Is this label true? Checked by code</h2>
+  <p class="lede">My research found that app labels depend on the developer reporting honestly, and studies keep finding apps that do not match their label. So every promise above that can be tested is tested. A script reads the files this website actually publishes and fails if any claim is false.</p>
+  <ul class="checks" id="checks"><li><span class="fail">…</span><span>Loading the latest check…</span></li></ul>
+  <p class="note" id="checked">The script: <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj/blob/main/pipeline/check_privacy_label.py">pipeline/check_privacy_label.py</a>. Some promises, such as how long I keep logs on my own computer, can't be checked from the website. You have to trust me on those, and that is exactly where real privacy labels fall short too.</p>
+ </div></section>
+
+ <section id="design"><div class="wrap">
+  <h2>Why the label looks like this</h2>
+  <p class="lede">Each design choice answers a problem found in research on privacy labels. The full argument is in <a href="research.html">my research project</a>.</p>
+  <div class="why">
+   <article><small>Problem: too much to read</small><h3>A five-second summary first, details underneath</h3><p>The "nutrition label" idea: short and standard at the top, with more on request. It serves both people in my research: the convenience-driven reader stops at the top, the privacy-conscious reader keeps going.</p><p class="src">Kelley et al., 2009 · my research, personas and layered design</p></article>
+   <article><small>Problem: confusing terms</small><h3>Plain words and a glossary</h3><p>People misread labels because of words like "linked to you" or "identifiers". Every technical term here has an example or an entry in the glossary.</p><p class="src">Keswani et al., 2025 · Zhang et al., 2022</p></article>
+   <article><small>Problem: risks hidden among routine items</small><h3>Sensitive data marked in red</h3><p>Passwords and IP addresses are the two things that could hurt someone, so they stand out from routine items like timestamps.</p><p class="src">Yee, 2004 · my research, proposed solution "highlight sensitive data"</p></article>
+   <article><small>Problem: labels are self-reported</small><h3>Claims checked by code</h3><p>A label is only useful if it is true. Publishing the check, and saying plainly which promises can't be checked, aims to earn the right amount of trust rather than too much.</p><p class="src">Bradbury et al., 2022 · my research, "improve verification of disclosures"</p></article>
+  </div>
+ </div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>Part of a two-part portfolio: <a href="index.html">a honeypot attack dashboard</a> and <a href="research.html">research on privacy labels</a>. Code on <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj">GitHub</a>.</p>
+</div></footer>
+
+<script>
+{
+  const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  fetch('data/label-check.json').then(r => r.ok ? r.json() : Promise.reject(new Error(r.status))).then(d => {
+    const ok = d.results.filter(x => x.pass).length;
+    document.getElementById('checks').innerHTML = d.results.map(x =>
+      `<li><span class="${x.pass ? 'pass' : 'fail'}">${x.pass ? 'PASS' : 'FAIL'}</span><span>${esc(x.claim)}</span></li>`).join('');
+    const when = new Date(d.checked).toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric'});
+    document.getElementById('checked').insertAdjacentHTML('afterbegin', `<b>${ok} of ${d.results.length} claims verified</b> when the site was last built (${esc(when)}). `);
+  }).catch(() => {
+    document.getElementById('checks').innerHTML = '<li><span class="fail">?</span><span>The check results could not be loaded. Run python pipeline/check_privacy_label.py.</span></li>';
+  });
+}
+</script>
+</body>
+</html>

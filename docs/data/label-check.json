@@ -1,0 +1,31 @@
+{
+ "checked": "2026-12-17T16:13:47+00:00",
+ "script": "pipeline/check_privacy_label.py",
+ "results": [
+  {
+   "claim": "No full IP address is published (only masked ones like 203.0.113.x)",
+   "pass": true,
+   "problems": 0
+  },
+  {
+   "claim": "Only well-known default passwords are shown; any other password is hidden",
+   "pass": true,
+   "problems": 0
+  },
+  {
+   "claim": "Pages load nothing from other websites (no CDNs, Google Fonts, embeds)",
+   "pass": true,
+   "problems": 0
+  },
+  {
+   "claim": "No cookies, local storage, analytics or tracking scripts",
+   "pass": true,
+   "problems": 0
+  },
+  {
+   "claim": "The public summary holds counts, not raw log records",
+   "pass": true,
+   "problems": 0
+  }
+ ]
+}

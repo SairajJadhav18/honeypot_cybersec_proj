@@ -1,0 +1,4 @@
+/* Self-hosted so visitors' browsers never contact Google Fonts (see privacy-label.html).
+   Inter and Source Serif 4 are licensed under the SIL Open Font License 1.1. Latin subset only. */
+@font-face{font-family:'Inter';font-style:normal;font-weight:400 600;font-display:swap;src:url(inter-latin.woff2) format('woff2')}
+@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(source-serif-4-latin-600.woff2) format('woff2')}

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can you trust this app? Privacy labels and user understanding</title>
+<meta name="description" content="Research project on whether app store privacy labels help people make informed decisions or create a false sense of trust, and how it connects to a honeypot project.">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <span class="tab slate">Research</span>
+  <h1>Can you trust this app? Privacy labels and user understanding</h1>
+  <p class="dek">Do the privacy labels in the App Store and Google Play help people make informed decisions, or do they create a false sense of trust?</p>
+  <p class="by">Sairaj Jadhav · CSCI 4169 Usable Security and Privacy, Faculty of Computer Science, Dalhousie University · Supervised by Dr. Raghav Sampangi · Poster project</p>
+ </div>
+ <nav aria-label="Site"><div class="wrap">
+  <a href="index.html">Attack dashboard</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html" aria-current="page">My privacy labels research</a>
+  <a href="#question">Question</a><a href="#findings">Findings</a><a href="#people">Two kinds of users</a><a href="#fixes">What would help</a><a href="#poster">Poster</a><a href="#connect">Link to the honeypot</a><a href="#refs">References</a>
+ </div></nav>
+</header>
+
+<main>
+ <section id="question"><div class="wrap">
+  <h2>The question</h2>
+  <p>Apps collect a lot of personal data. To make that visible, Apple added privacy labels to the App Store and Google added a Data Safety section to Google Play. Both summarise what an app collects, such as location, contacts and identifiers, and whether that data is linked to you or used to track you.</p>
+  <p>The idea is that people read the label before installing an app. Research in usable security says giving people information does not mean they understand it or use it. This project asks how privacy labels shape trust and install decisions, what gets in the way, and how labels could be designed better.</p>
+  <p class="note">Method: a qualitative synthesis of peer-reviewed research on usable security, privacy labels and trust, compared against how Apple and Google actually present their labels.</p>
+ </div></section>
+
+ <section id="findings" class="panel"><div class="wrap">
+  <h2>What I found</h2>
+  <div class="cards">
+   <div class="card red"><h3>People misread labels</h3><p>Users struggle with the terms and the structure. Many misunderstand iOS labels (Zhang et al., 2022), and words like "identifiers" or "linked to you" confuse people (Keswani et al., 2025). Permission screens had the same problem years earlier (Felt et al., 2012).</p></div>
+   <div class="card red"><h3>Most people skip them</h3><p>Many users decide by ratings, reviews and popularity instead. The label is there, but it is not part of the decision.</p></div>
+   <div class="card red"><h3>Labels can be wrong</h3><p>Labels are written by the developer. Studies have found apps whose real behaviour does not match what their label declares.</p></div>
+   <div class="card red"><h3>Wrong trust in both directions</h3><p>A confusing label can make people trust an app too much, or avoid a harmless one (Bradbury et al., 2022). Either way the label has failed.</p></div>
+  </div>
+  <p class="note">The bottom line: privacy labels are a real improvement on long privacy policies (Kelley et al., 2009), but they only work if they are clear, easy to scan and true.</p>
+ </div></section>
+
+ <section id="people"><div class="wrap">
+  <h2>Two kinds of users</h2>
+  <div class="cards">
+   <div class="card"><h3>The privacy-conscious user</h3><p>Reads labels and permissions before installing, and avoids apps that ask for more than they need. Needs detail and wants to know the label is accurate.</p></div>
+   <div class="card"><h3>The convenience-driven user</h3><p>Cares about features and popularity, decides fast and rarely opens the label. Needs the important risk to be visible in seconds, or it will not be seen at all.</p></div>
+  </div>
+  <p class="note">One design can't serve both people. That is why the fixes below are layered.</p>
+ </div></section>
+
+ <section id="fixes" class="panel"><div class="wrap">
+  <h2>What would help</h2>
+  <div class="cards">
+   <div class="card green"><h3>Plain language</h3><p>Replace jargon with everyday words, and explain the terms that have to stay.</p></div>
+   <div class="card green"><h3>Visual cues</h3><p>Icons and structured layouts, with sensitive data highlighted, so risks stand out.</p></div>
+   <div class="card green"><h3>Layers</h3><p>A short summary first, with details for people who want them (Yee, 2004: keep the effort low).</p></div>
+   <div class="card green"><h3>Verification</h3><p>Check that disclosures match what the app really does, and keep formats consistent across platforms.</p></div>
+  </div>
+  <p class="note">Limits: people may still ignore labels, labels still depend on honest developers, too much detail overwhelms, and popularity will keep influencing choices.</p>
+ </div></section>
+
+ <section id="poster"><div class="wrap">
+  <h2>The poster</h2>
+  <p class="lede">The project was presented as an academic poster.</p>
+  <img class="poster" src="research-poster.png" width="756" height="566" alt="Research poster titled Can you trust this app? Privacy labels and user understanding, with sections for introduction, objective, methodology, results, analysis and conclusion, and a chart comparing data collection and sharing disclosures across Android and iOS apps.">
+ </div></section>
+
+ <section id="connect" class="panel"><div class="wrap">
+  <h2>How this connects to my honeypot</h2>
+  <p class="lede">My research asks whether we can trust what a system says about our data. In my honeypot project I was on the other side: I built a system that collects data from strangers. So I wrote it a privacy label and used my own research to design it.</p>
+  <div class="bridge">
+   <a class="card" href="privacy-label.html"><h3>The honeypot's privacy label</h3><p>A layered label with plain words, a glossary and sensitive data in red. Every design choice is tied to a finding on this page. <b>Read the label →</b></p></a>
+   <a class="card" href="privacy-label.html#verified"><h3>A label that is checked</h3><p>My research's biggest worry is that labels are self-reported. The honeypot's label is tested by code every time the site is built. <b>See the checks →</b></p></a>
+   <a class="card" href="index.html"><h3>The attack dashboard</h3><p>What 611 real attacks on an exposed server looked like: where they came from, what bots typed, and which tools they used. <b>Open the dashboard →</b></p></a>
+  </div>
+ </div></section>
+
+ <section id="refs"><div class="wrap">
+  <h2>References</h2>
+  <ol class="refs">
+   <li>Bradbury, J., Green, M., &amp; Rashid, A. (2022). Attributes and dimensions of trust in secure systems. <i>Journal of Cybersecurity, 8</i>(1), 1–17.</li>
+   <li>Cranor, L. F. (2008). A framework for reasoning about the human in the loop. In <i>Proceedings of the 1st Conference on Usability, Psychology, and Security</i>.</li>
+   <li>Felt, A. P., Ha, E., Egelman, S., Haney, A., Chin, E., &amp; Wagner, D. (2012). Android permissions: User attention, comprehension, and behavior. In <i>Proceedings of the 8th Symposium on Usable Privacy and Security</i>.</li>
+   <li>Kelley, P. G., Bresee, J., Cranor, L. F., &amp; Reeder, R. W. (2009). A "nutrition label" for privacy. In <i>Proceedings of the 5th Symposium on Usable Privacy and Security</i> (pp. 1–12).</li>
+   <li>Keswani, A., et al. (2025). User understandings of technical terms in app privacy labels. In <i>Proceedings of the Symposium on Usable Privacy and Security (SOUPS 2025)</i>.</li>
+   <li>Zhang, S., Feng, Y., Yao, Y., Cranor, L. F., &amp; Sadeh, N. (2022). How usable are iOS app privacy labels? In <i>Proceedings on Privacy Enhancing Technologies</i>.</li>
+   <li>Yee, K. P. (2004). Principles for secure interaction design. In <i>Proceedings of the Symposium on Usable Privacy and Security</i>.</li>
+  </ol>
+ </div></section>
+</main>
+
+<footer><div class="wrap">
+ <p>Part of a two-part portfolio: <a href="index.html">a honeypot attack dashboard</a> and this research on privacy labels. Code on <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj">GitHub</a>.</p>
+</div></footer>
+</body>
+</html>
