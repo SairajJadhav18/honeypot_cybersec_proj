@@ -4,6 +4,7 @@
 <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5dffa0"/></marker>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06100b"/><stop offset="1" stop-color="#0b1f15"/></linearGradient>
 <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".35" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".9"/></linearGradient>
+<filter id="blur" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
 <mask id="fm"><rect width="1200" height="700" fill="url(#fade)"/></mask>
 <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff3b2e" stop-opacity=".35"/><stop offset="1" stop-color="#ff3b2e" stop-opacity="0"/></radialGradient>
 <radialGradient id="glowg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#2fbf71" stop-opacity=".4"/><stop offset="1" stop-color="#2fbf71" stop-opacity="0"/></radialGradient>
@@ -153,81 +154,97 @@
 <text x="40" y="58" text-anchor="start" font-size="30" font-weight="700" fill="#fff" font-family="Source Serif 4, Georgia, serif">From decoy to dashboard</text>
 <text x="40" y="86" text-anchor="start" font-size="15" font-weight="400" fill="#a9c7b6" >Every attempt is logged, merged with real-world data, anonymised, and published as one small summary file.</text>
 <rect x="0" y="0" width="1200" height="5" fill="#e3120b"/>
-<ellipse cx="130" cy="450" rx="110" ry="40" fill="url(#glow)"/>
-<polygon points="17.4,460.0 130.0,525.0 130.0,509.0 17.4,444.0" fill="#1a0b0c" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="130.0,525.0 242.6,460.0 242.6,444.0 130.0,509.0" fill="#120708" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="17.4,444.0 130.0,509.0 242.6,444.0 130.0,379.0" fill="#2a1214" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<g class="bob"><use href="#attacker" x="45" y="310" width="170" height="170"/></g>
-<rect x="30" y="532" width="200" height="112" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
-<text x="130" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">1 · ATTACKERS</text>
-<text x="130" y="572" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" >Bot simulator</text>
-<text x="130" y="592" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >brute-force passwords</text>
-<text x="130" y="609" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >probe /admin pages</text>
-<text x="130" y="626" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >targets 127.0.0.1 only</text>
-<polygon points="435.0,345.0 634.2,460.0 435.0,575.0 235.8,460.0" fill="#e3120b" fill-opacity=".07" stroke="#ff4a3a" stroke-width="2.5" stroke-dasharray="9 7"/>
-<text x="435" y="300" text-anchor="middle" font-size="12" font-weight="700" fill="#ff7a6b" >Docker · localhost only · non-root</text>
-<ellipse cx="435" cy="452" rx="90" ry="34" fill="url(#glowg)"/>
-<polygon points="331.1,454.0 435.0,514.0 435.0,502.0 331.1,442.0" fill="#2a1d08" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="435.0,514.0 538.9,454.0 538.9,442.0 435.0,502.0" fill="#1e1405" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="331.1,442.0 435.0,502.0 538.9,442.0 435.0,382.0" fill="#3a2a0c" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<g class="bob2"><use href="#honeypot" x="340" y="285" width="190" height="190"/></g>
+<ellipse cx="125" cy="450" rx="110" ry="40" fill="url(#glow)"/>
+<ellipse cx="135" cy="468" rx="100.023" ry="63.25" fill="#000" opacity=".75" filter="url(#blur)"/>
+<polygon points="29.7,460.0 125.0,515.0 125.0,499.0 29.7,444.0" fill="#1a0b0c" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="125.0,515.0 220.3,460.0 220.3,444.0 125.0,499.0" fill="#120708" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="29.7,444.0 125.0,499.0 220.3,444.0 125.0,389.0" fill="#2a1214" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="29.7,444.0 125.0,499.0 220.3,444.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<g class="bob"><use href="#attacker" x="40" y="310" width="170" height="170"/></g>
+<rect x="25" y="532" width="200" height="112" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
+<text x="125" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">1 · ATTACKERS</text>
+<text x="125" y="572" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" >Bot simulator</text>
+<text x="125" y="593" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >brute-force passwords</text>
+<text x="125" y="610" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >probe /admin pages</text>
+<text x="125" y="627" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >targets 127.0.0.1 only</text>
+<polygon points="410.0,340.0 617.8,460.0 410.0,580.0 202.2,460.0" fill="#e3120b" fill-opacity=".07" stroke="#ff4a3a" stroke-width="2.5" stroke-dasharray="9 7"/>
+<rect x="210" y="316" width="212" height="22" rx="11" fill="#2a0d0b" stroke="#ff4a3a" stroke-dasharray="4 3"/>
+<text x="316" y="331" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ff8576" letter-spacing="0.8">DOCKER · LOCALHOST ONLY · NON-ROOT</text>
+<ellipse cx="410" cy="452" rx="120" ry="44" fill="url(#glowg)"/>
+<ellipse cx="420" cy="462" rx="109.116" ry="69" fill="#000" opacity=".75" filter="url(#blur)"/>
+<polygon points="306.1,454.0 410.0,514.0 410.0,502.0 306.1,442.0" fill="#2a1d08" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="410.0,514.0 513.9,454.0 513.9,442.0 410.0,502.0" fill="#1e1405" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="306.1,442.0 410.0,502.0 513.9,442.0 410.0,382.0" fill="#3a2a0c" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="306.1,442.0 410.0,502.0 513.9,442.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<g class="bob2"><use href="#honeypot" x="315" y="285" width="190" height="190"/></g>
 <g font-size="12" font-weight="700">
 </g>
-<rect x="320" y="532" width="230" height="112" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
-<text x="435" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">2 · HONEYPOTS</text>
-<text x="435" y="572" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" >Decoys that look real</text>
-<text x="435" y="592" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >Fake SSH server · :2222</text>
-<text x="435" y="609" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >Fake admin login · :8080</text>
-<text x="435" y="626" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >Cowrie (optional) · :2223</text>
-<ellipse cx="700" cy="450" rx="95" ry="34" fill="url(#glowg)"/>
-<polygon points="604.7,460.0 700.0,515.0 700.0,501.0 604.7,446.0" fill="#0a1c15" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="700.0,515.0 795.3,460.0 795.3,446.0 700.0,501.0" fill="#07120d" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="604.7,446.0 700.0,501.0 795.3,446.0 700.0,391.0" fill="#0f2a1f" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<g class="bob3"><use href="#database" x="615" y="308" width="170" height="170"/></g>
-<rect x="605" y="532" width="190" height="94" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
-<text x="700" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#7fe3a0" letter-spacing="1.2">STORAGE</text>
-<text x="700" y="572" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" >JSON Lines logs</text>
-<text x="700" y="592" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >events.jsonl</text>
-<text x="700" y="609" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >cowrie.json</text>
-<polygon points="765.1,460.0 895.0,535.0 895.0,521.0 765.1,446.0" fill="#0f261b" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="895.0,535.0 1024.9,460.0 1024.9,446.0 895.0,521.0" fill="#0a1a12" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="765.1,446.0 895.0,521.0 1024.9,446.0 895.0,371.0" fill="#173a2a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="791.1,446.0 895.0,506.0 895.0,406.0 791.1,346.0" fill="#1f4560" stroke="#05100a" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="895.0,506.0 998.9,446.0 998.9,346.0 895.0,406.0" fill="#173549" stroke="#05100a" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="791.1,346.0 895.0,406.0 998.9,346.0 895.0,286.0" fill="#2b5a7a" stroke="#05100a" stroke-width="1.5" stroke-linejoin="round"/>
-<g transform="matrix(0.8660,0.5000,0,1,791.1,346.0)"><rect x="8" y="8" width="104" height="84" rx="6" fill="#0b2433" stroke="#5dd0ff" stroke-opacity=".5"/><text x="60" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#5dd0ff" letter-spacing="1.2">PYTHON</text><text x="60" y="56" text-anchor="middle" font-size="10.5" fill="#cfe9f5">mask IPs</text><text x="60" y="72" text-anchor="middle" font-size="10.5" fill="#cfe9f5">map countries</text><text x="60" y="88" text-anchor="middle" font-size="10.5" fill="#cfe9f5">ATT&amp;CK tags</text></g>
-<rect x="810" y="532" width="170" height="76" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
-<text x="895" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">3 · PIPELINE</text>
-<text x="895" y="572" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" >Python</text>
-<text x="895" y="592" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >→ summary.json</text>
-<ellipse cx="1105" cy="446" rx="90" ry="32" fill="url(#glowg)"/>
-<polygon points="1027.1,466.0 1105.0,511.0 1105.0,499.0 1027.1,454.0" fill="#101010" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1105.0,511.0 1182.9,466.0 1182.9,454.0 1105.0,499.0" fill="#0a0a0a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1027.1,454.0 1105.0,499.0 1182.9,454.0 1105.0,409.0" fill="#1b1b1b" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1085.9,452.0 1105.0,463.0 1105.0,423.0 1085.9,412.0" fill="#161616" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1105.0,463.0 1124.1,452.0 1124.1,412.0 1105.0,423.0" fill="#0d0d0d" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1085.9,412.0 1105.0,423.0 1124.1,412.0 1105.0,401.0" fill="#262626" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1033.1,378.5 1163.0,453.5 1163.0,343.5 1033.1,268.5" fill="#0b2a38" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1163.0,453.5 1176.9,445.5 1176.9,335.5 1163.0,343.5" fill="#05161e" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<polygon points="1033.1,268.5 1163.0,343.5 1176.9,335.5 1047.0,260.5" fill="#2a2a2a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
-<g transform="matrix(0.8660,0.5000,0,1,1033.1,268.5)"><rect x="7" y="7" width="136" height="96" rx="4" fill="url(#scr)"/><circle cx="75" cy="55" r="38" fill="#0e5a3a" fill-opacity=".35" stroke="#5dffa0" stroke-width="1.6"/><ellipse cx="75" cy="55" rx="17.1" ry="38" fill="none" stroke="#5dffa0" stroke-opacity=".7"/><ellipse cx="75" cy="55" rx="38" ry="14.44" fill="none" stroke="#5dffa0" stroke-opacity=".7"/><path d="M37 55 H113" stroke="#5dffa0" stroke-opacity=".7"/><circle cx="61" cy="43" r="3.4" fill="#ff5a4a"/><circle cx="91" cy="61" r="3.4" fill="#ff5a4a"/><circle cx="71" cy="75" r="3.4" fill="#ffc83a"/></g>
-<rect x="1020" y="532" width="170" height="112" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
-<text x="1105" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">4 · DASHBOARD</text>
-<text x="1105" y="572" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" >D3.js site</text>
-<text x="1105" y="592" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >3D globe · findings</text>
-<text x="1105" y="609" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >replay · ATT&amp;CK</text>
-<text x="1105" y="626" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >hosted on Netlify</text>
-<g class="bob2"><use href="#database" x="735" y="108" width="84" height="84"/></g>
-<rect x="815" y="116" width="250" height="76" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#ffffff" stroke-opacity=".45"/>
-<text x="940" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" >Public dataset: 611 real attacks</text>
-<text x="940" y="162" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >Cowrie honeypot · Hugging Face</text>
-<text x="940" y="179" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >CC BY 4.0</text>
-<path d="M215 410 Q250 390 300 410" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
-<text x="262" y="378" text-anchor="middle" font-size="11" font-weight="500" fill="#a9c7b6" >logins</text>
-<path d="M560 410 Q590 396 610 410" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
-<path d="M780 410 Q795 396 805 410" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
-<path d="M965 400 Q985 386 1015 400" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
-<text x="990" y="370" text-anchor="middle" font-size="11" font-weight="500" fill="#a9c7b6" >publish</text>
-<path d="M895 200 V262" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
+<rect x="295" y="532" width="230" height="112" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
+<text x="410" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">2 · HONEYPOTS</text>
+<text x="410" y="572" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" >Decoys that look real</text>
+<text x="410" y="593" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >Fake SSH server · :2222</text>
+<text x="410" y="610" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >Fake admin login · :8080</text>
+<text x="410" y="627" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >Cowrie (optional) · :2223</text>
+<ellipse cx="645" cy="450" rx="95" ry="34" fill="url(#glowg)"/>
+<ellipse cx="655" cy="468" rx="90.93" ry="57.5" fill="#000" opacity=".75" filter="url(#blur)"/>
+<polygon points="558.4,460.0 645.0,510.0 645.0,496.0 558.4,446.0" fill="#0a1c15" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="645.0,510.0 731.6,460.0 731.6,446.0 645.0,496.0" fill="#07120d" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="558.4,446.0 645.0,496.0 731.6,446.0 645.0,396.0" fill="#0f2a1f" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="558.4,446.0 645.0,496.0 731.6,446.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<g class="bob3"><use href="#database" x="560" y="308" width="170" height="170"/></g>
+<rect x="550" y="532" width="190" height="94" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
+<text x="645" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#7fe3a0" letter-spacing="1.2">STORAGE</text>
+<text x="645" y="572" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" >JSON Lines logs</text>
+<text x="645" y="593" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >events.jsonl</text>
+<text x="645" y="610" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >cowrie.json</text>
+<ellipse cx="885" cy="468" rx="127.302" ry="80.5" fill="#000" opacity=".75" filter="url(#blur)"/>
+<polygon points="753.8,460.0 875.0,530.0 875.0,516.0 753.8,446.0" fill="#0f261b" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="875.0,530.0 996.2,460.0 996.2,446.0 875.0,516.0" fill="#0a1a12" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="753.8,446.0 875.0,516.0 996.2,446.0 875.0,376.0" fill="#173a2a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="753.8,446.0 875.0,516.0 996.2,446.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<ellipse cx="885" cy="454" rx="109.116" ry="69" fill="#000" opacity=".75" filter="url(#blur)"/>
+<polygon points="771.1,446.0 875.0,506.0 875.0,406.0 771.1,346.0" fill="#1f4560" stroke="#05100a" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="875.0,506.0 978.9,446.0 978.9,346.0 875.0,406.0" fill="#173549" stroke="#05100a" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="771.1,346.0 875.0,406.0 978.9,346.0 875.0,286.0" fill="#2b5a7a" stroke="#05100a" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="771.1,346.0 875.0,406.0 978.9,346.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<g transform="matrix(0.8660,0.5000,0,1,771.1,346.0)"><rect x="8" y="8" width="104" height="84" rx="6" fill="#0b2433" stroke="#5dd0ff" stroke-opacity=".5"/><text x="60" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#5dd0ff" letter-spacing="1.2">PYTHON</text><text x="60" y="56" text-anchor="middle" font-size="10.5" fill="#cfe9f5">mask IPs</text><text x="60" y="72" text-anchor="middle" font-size="10.5" fill="#cfe9f5">map countries</text><text x="60" y="88" text-anchor="middle" font-size="10.5" fill="#cfe9f5">ATT&amp;CK tags</text></g>
+<rect x="790" y="532" width="170" height="76" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
+<text x="875" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">3 · PIPELINE</text>
+<text x="875" y="572" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" >Python</text>
+<text x="875" y="593" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >→ summary.json</text>
+<ellipse cx="1098" cy="446" rx="90" ry="32" fill="url(#glowg)"/>
+<ellipse cx="1108" cy="474" rx="81.837" ry="51.75" fill="#000" opacity=".75" filter="url(#blur)"/>
+<polygon points="1020.1,466.0 1098.0,511.0 1098.0,499.0 1020.1,454.0" fill="#101010" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1098.0,511.0 1175.9,466.0 1175.9,454.0 1098.0,499.0" fill="#0a0a0a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1020.1,454.0 1098.0,499.0 1175.9,454.0 1098.0,409.0" fill="#1b1b1b" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1020.1,454.0 1098.0,499.0 1175.9,454.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1078.9,452.0 1098.0,463.0 1098.0,423.0 1078.9,412.0" fill="#161616" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1098.0,463.0 1117.1,452.0 1117.1,412.0 1098.0,423.0" fill="#0d0d0d" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1078.9,412.0 1098.0,423.0 1117.1,412.0 1098.0,401.0" fill="#262626" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1078.9,412.0 1098.0,423.0 1117.1,412.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<ellipse cx="1108" cy="420" rx="70.9254" ry="44.85" fill="#000" opacity=".75" filter="url(#blur)"/>
+<polygon points="1030.5,381.0 1151.7,451.0 1151.7,341.0 1030.5,271.0" fill="#0b2a38" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1151.7,451.0 1165.5,443.0 1165.5,333.0 1151.7,341.0" fill="#05161e" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polygon points="1030.5,271.0 1151.7,341.0 1165.5,333.0 1044.3,263.0" fill="#2a2a2a" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="1030.5,271.0 1151.7,341.0 1165.5,333.0" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1.5" stroke-linejoin="round"/>
+<g transform="matrix(0.8660,0.5000,0,1,1030.5,271.0)"><rect x="7" y="7" width="126" height="96" rx="4" fill="url(#scr)"/><circle cx="70" cy="55" r="38" fill="#0e5a3a" fill-opacity=".35" stroke="#5dffa0" stroke-width="1.6"/><ellipse cx="70" cy="55" rx="17.1" ry="38" fill="none" stroke="#5dffa0" stroke-opacity=".7"/><ellipse cx="70" cy="55" rx="38" ry="14.44" fill="none" stroke="#5dffa0" stroke-opacity=".7"/><path d="M32 55 H108" stroke="#5dffa0" stroke-opacity=".7"/><circle cx="56" cy="43" r="3.4" fill="#ff5a4a"/><circle cx="86" cy="61" r="3.4" fill="#ff5a4a"/><circle cx="66" cy="75" r="3.4" fill="#ffc83a"/></g>
+<rect x="1013" y="532" width="170" height="112" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#2fbf71" stroke-opacity=".35"/>
+<text x="1098" y="552" text-anchor="middle" font-size="11" font-weight="700" fill="#ff5a4a" letter-spacing="1.2">4 · DASHBOARD</text>
+<text x="1098" y="572" text-anchor="middle" font-size="17" font-weight="700" fill="#fff" >D3.js site</text>
+<text x="1098" y="593" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >3D globe · findings</text>
+<text x="1098" y="610" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >replay · ATT&amp;CK</text>
+<text x="1098" y="627" text-anchor="middle" font-size="13" font-weight="500" fill="#a9c7b6" >hosted on Netlify</text>
+<g class="bob2"><use href="#database" x="715" y="108" width="84" height="84"/></g>
+<rect x="795" y="116" width="250" height="76" rx="10" fill="#0d1b14" fill-opacity=".92" stroke="#ffffff" stroke-opacity=".45"/>
+<text x="920" y="142" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" >Public dataset: 611 real attacks</text>
+<text x="920" y="162" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >Cowrie honeypot · Hugging Face</text>
+<text x="920" y="179" text-anchor="middle" font-size="12" font-weight="500" fill="#a9c7b6" >CC BY 4.0</text>
+<path d="M200 410 Q245 386 300 410" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="250" y="376" text-anchor="middle" font-size="11" font-weight="500" fill="#a9c7b6" >logins</text>
+<path d="M520 410 Q548 396 568 410" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M728 410 Q748 396 772 410" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
+<path d="M960 400 Q985 386 1010 400" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
+<text x="985" y="372" text-anchor="middle" font-size="11" font-weight="500" fill="#a9c7b6" >publish</text>
+<path d="M875 200 V262" class="flow" stroke="#5dffa0" stroke-width="3" fill="none" marker-end="url(#ar)" stroke-linecap="round"/>
 <text x="40" y="678" text-anchor="start" font-size="13" font-weight="500" fill="#a9c7b6" >Raw logs never leave the machine: only aggregated, anonymised counts are published.</text>
 </svg>
