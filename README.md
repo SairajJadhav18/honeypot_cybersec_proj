@@ -15,7 +15,7 @@ A beginner-built cybersecurity project, made to learn from and to show:
 ![Pipeline](https://img.shields.io/badge/Python-3.12-blue) ![Docker](https://img.shields.io/badge/Docker-hardened-2496ED) ![D3](https://img.shields.io/badge/D3.js-v7-F9A03C)
 
 ## Architecture
-![Architecture: honeypots in Docker, JSON logs, Python pipeline with public dataset, D3 dashboard](docs/architecture.svg)
+![Isometric architecture: hooded attacker, honey pot in Docker, database of JSON logs, Python pipeline with public dataset, 3D globe dashboard](docs/architecture.svg)
 
 ## Key findings
 From 611 real attacker sessions (details in the [threat report](https://sairajjadhav18.github.io/honeypot_cybersec_proj/report.html)):
