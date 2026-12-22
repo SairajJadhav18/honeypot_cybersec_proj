@@ -114,6 +114,19 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 #rlog .p{color:#ff6b5b}
 #rlog em{display:inline-block;font:600 11px Inter,system-ui,sans-serif;font-style:normal;background:#2e6f8e;color:#fff;padding:1px 6px;border-radius:8px;margin-left:6px;vertical-align:1px}
 #rlog .cur{outline:1px solid #6aaecb;outline-offset:3px;border-radius:2px}
+.stage{margin:6px 0 20px;background:#0d1117;border-radius:8px;overflow:hidden;color:#d6e2ea}
+.stage svg{display:block;width:100%;height:auto}
+.stage .nd rect{fill:#1b232c;stroke:#3a4652;stroke-width:2;transition:stroke .4s,fill .4s}
+.stage .nd text{fill:#d6e2ea;font:600 13px Inter,system-ui,sans-serif;text-anchor:middle}
+.stage .nd .sub{fill:#9fb0b9;font:500 11px Inter,system-ui,sans-serif}
+.stage .nd.on rect{stroke:#6aaecb}
+.stage #nH.owned rect{stroke:#ff6b5b;fill:#2a1a1c}
+.stage #nP.on rect{stroke:#ff6b5b}
+.stage .wire{stroke:#3a4652;stroke-width:2;stroke-dasharray:4 6}
+.stage .pk text{fill:#fff;font:600 11px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}
+.stage .inlog{fill:#9fe3b0;font:500 11px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}
+.scap{padding:10px 14px 12px;font-size:14px;border-top:1px solid #1b232c;color:#d6e2ea;min-height:3.4em}
+.scap small{display:block;color:#9fb0b9;font-size:12px;margin-top:2px}
 .ctl{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .ctl span{font-size:13px;color:var(--muted)}
 .rnow{margin-top:16px;border-top:4px solid var(--red);padding-top:12px}
@@ -213,6 +226,18 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <h2>Watch one attack, step by step</h2>
   <p class="lede">Three real sessions from the dataset. Press Play to watch each command arrive with the MITRE ATT&amp;CK technique I mapped it to. Secrets were redacted by the dataset publisher.</p>
   <div class="views" role="tablist" id="rtabs"></div>
+  <div class="stage" aria-hidden="false">
+   <svg viewBox="0 0 1000 210" role="img" aria-label="Animated diagram: packets travel from the attacker to the honeypot server and back as each command runs">
+    <line class="wire" x1="170" y1="100" x2="440" y2="100"/><line class="wire" x1="560" y1="100" x2="830" y2="100"/>
+    <g class="nd" id="nA"><rect x="40" y="55" width="130" height="90" rx="10"/><text x="105" y="92">Attacker</text><text class="sub" x="105" y="112" id="aSub">on the internet</text></g>
+    <g class="nd" id="nH"><rect x="440" y="45" width="120" height="110" rx="10"/><text x="500" y="82">Honeypot</text><text class="sub" x="500" y="102">fake server</text><text class="sub" x="500" y="124" id="hLog">events logged: 0</text></g>
+    <g class="nd" id="nP"><rect x="830" y="55" width="130" height="90" rx="10"/><text x="895" y="92">File server</text><text class="sub" x="895" y="112">attacker's downloads</text></g>
+    <text class="inlog" x="500" y="185" id="inlog"></text>
+    <g class="pk" id="pk"></g>
+   </svg>
+   <div class="scap" id="scap" aria-live="polite">Press Play to watch the connection open.</div>
+  </div>
+  <p class="small" style="margin-top:-8px">Illustration: the dataset records sessions and commands, not raw packet captures. The moving packets are drawn from each recorded step so the flow is easy to follow. Over SSH the real traffic is encrypted; only the honeypot, as the machine at the other end, can read the command.</p>
   <div class="replay">
    <div class="term"><div class="bar3"><span></span><span></span><span></span><b id="rmeta"></b></div><div id="rlog" aria-live="polite"></div></div>
    <div><div class="ctl"><button id="rplay">Play</button><button id="rstep">Next step</button><button id="rreset">Reset</button><span id="rcount"></span></div>
@@ -388,7 +413,9 @@ function setPlaying(on) {
 }
 
 // ---- session replay: one command at a time with its ATT&CK technique ----
-let rIdx = 0, rStep = 0, rTimer = null;
+let rIdx = 0, rStep = 0, rTimer = null, rTok = 0, rBusy = false, rConn = false, rLogged = 0;
+const NSV = 'http://www.w3.org/2000/svg';
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 function setupReplay() {
   $('#rtabs').innerHTML = S.replays.map((r, i) => `<button role="tab" aria-pressed="${i === 0}" data-i="${i}">${esc(r.title)}</button>`).join('');
   $('#rtabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pickReplay(+b.dataset.i); });
@@ -398,17 +425,71 @@ function setupReplay() {
   pickReplay(0);
 }
 function pickReplay(i) {
-  stopReplay(); rIdx = i; rStep = 0;
+  stopReplay(); rTok++; rBusy = false; rConn = false; rLogged = 0; rIdx = i; rStep = 0;
+  $('#pk').innerHTML = ''; $('#inlog').textContent = ''; $('#hLog').textContent = 'events logged: 0';
+  ['nA', 'nH', 'nP'].forEach(id => $('#' + id).classList.remove('on', 'owned'));
   [...$('#rtabs').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
   const r = S.replays[i];
+  $('#aSub').textContent = r.country;
+  $('#scap').innerHTML = `Press Play to watch the ${r.protocol.toUpperCase()} connection open.`;
   $('#rmeta').textContent = `${r.protocol.toUpperCase()} session from ${r.country} · ${r.client} · ${r.duration}s · ${r.start.slice(0, 10)}`;
   $('#rlog').innerHTML = `<div style="color:#9fb0b9"># attacker logged in. ${r.steps.length} commands follow. Press Play.</div>`;
   $('#rnow').innerHTML = `<h3>${esc(r.title)}</h3><p>The dataset classed this session as <b>${esc(r.label)}</b> and tagged ${r.session_techniques.length} ATT&amp;CK techniques for it as a whole.</p>`;
   $('#rcount').textContent = `0 / ${r.steps.length}`;
 }
-function nextStep() {
-  const r = S.replays[rIdx]; if (rStep >= r.steps.length) { stopReplay(); return false; }
-  const st = r.steps[rStep++];
+// One packet slides along the wire: x1 -> x2 at height y. Resolves when it lands.
+function packet(x1, x2, y, text, color, dur) {
+  return new Promise(res => {
+    const g = document.createElementNS(NSV, 'g'), w = text.length * 6.8 + 16;
+    const rc = document.createElementNS(NSV, 'rect'), t = document.createElementNS(NSV, 'text');
+    rc.setAttribute('x', -w / 2); rc.setAttribute('y', -10); rc.setAttribute('width', w); rc.setAttribute('height', 20); rc.setAttribute('rx', 10); rc.setAttribute('fill', color);
+    t.setAttribute('y', 4); t.textContent = text; g.append(rc, t); $('#pk').append(g);
+    if (still.matches || !g.animate) { g.remove(); return res(); }
+    const a = g.animate([{ transform: `translate(${x1}px,${y}px)` }, { transform: `translate(${x2}px,${y}px)` }], { duration: dur, easing: 'ease-in-out', fill: 'forwards' });
+    a.onfinish = () => { g.remove(); res(); };
+  });
+}
+function cmdKind(c) {
+  if (/wget|curl|tftp|ftpget/i.test(c)) return 'download';
+  if (/authorized_keys/.test(c)) return 'key';
+  if (/\brm\b|chattr/.test(c)) return 'delete';
+  if (/chmod|\.\/|\bsh\b|bash|nohup/.test(c)) return 'exec';
+  return 'recon';
+}
+const KIND_TXT = {
+  download: 'The honeypot reaches out to the attacker\'s file server to pull down a file.',
+  key: 'The attacker plants their own SSH key, a back door for later.',
+  delete: 'The attacker deletes or locks files, clearing the way or hiding traces.',
+  exec: 'The attacker runs or prepares a program on the machine.',
+  recon: 'The attacker looks around: what is this machine, who am I, what is running?'
+};
+function logEvent(msg) { rLogged++; $('#hLog').textContent = `events logged: ${rLogged}`; $('#inlog').textContent = msg; }
+async function intro(r, tok) {
+  const ok = () => tok === rTok, D = still.matches ? 0 : 700, ssh = r.protocol === 'ssh';
+  $('#nA').classList.add('on'); $('#nH').classList.add('on');
+  $('#scap').innerHTML = 'Step 1. Connect: a three-way handshake (SYN, SYN-ACK, ACK) opens a TCP connection.<small>The honeypot logs this visit before the attacker has typed anything.</small>';
+  await packet(170, 440, 88, 'SYN', '#2e6f8e', D); if (!ok()) return;
+  await packet(440, 170, 112, 'SYN-ACK', '#3d7f5c', D); if (!ok()) return;
+  await packet(170, 440, 88, 'ACK', '#2e6f8e', D); if (!ok()) return;
+  logEvent('connection from ' + r.country); 
+  $('#scap').innerHTML = `Step 2. Log in: ${ssh ? 'SSH agrees encryption keys, then' : 'Telnet sends in plain text, then'} the attacker tries a username and password.<small>The honeypot accepts almost anything, because it wants to see what happens next.</small>`;
+  await packet(170, 440, 88, ssh ? 'login ▒▒▒▒' : 'root / ****', '#8a5a1f', D * 1.4); if (!ok()) return;
+  await packet(440, 170, 112, 'welcome', '#3d7f5c', D); if (!ok()) return;
+  logEvent('login accepted'); $('#nH').classList.add('owned');
+  $('#scap').innerHTML = 'The attacker believes they are inside a real server. The Honeypot box turns red: this is the intrusion.<small>Everything from here on is fake, isolated and recorded.</small>';
+  await sleep(D * 1.5); if (!ok()) return;
+  rConn = true;
+}
+async function nextStep() {
+  const r = S.replays[rIdx]; if (rBusy) return false;
+  if (rStep >= r.steps.length) { stopReplay(); return false; }
+  const tok = rTok, ok = () => tok === rTok, D = still.matches ? 0 : 800; rBusy = true;
+  if (!rConn) { await intro(r, tok); if (!ok()) return false; }
+  const st = r.steps[rStep], kind = cmdKind(st.cmd), ssh = r.protocol === 'ssh';
+  const short = st.cmd.length > 26 ? st.cmd.slice(0, 25) + '…' : st.cmd;
+  $('#scap').innerHTML = `Command ${rStep + 1}: the attacker sends <b>${esc(short)}</b><small>${ssh ? 'Encrypted on the wire (▒); readable only at the honeypot.' : 'Telnet is not encrypted, so anyone on the path could read this.'}</small>`;
+  await packet(170, 440, 88, ssh ? '▒▒▒▒▒▒▒▒' : short, '#2e6f8e', D * 1.3); if (!ok()) return false;
+  rStep++;
   $('#rlog').querySelector('.cur')?.classList.remove('cur');
   const d = document.createElement('div'); d.className = 'cur';
   d.innerHTML = `<span class="p">$</span> ${esc(st.cmd)}${st.id ? `<em>${esc(st.id)}</em>` : ''}`;
@@ -416,11 +497,25 @@ function nextStep() {
   $('#rnow').innerHTML = `<p class="tid">Step ${rStep} of ${r.steps.length}${st.id ? ` · ${esc(st.id)} ${esc(st.tech)}` : ''}</p><h3>${esc(st.help || 'No technique mapped.')}</h3>` +
     (st.id ? `<p><a href="https://attack.mitre.org/techniques/${esc(st.id.replace('.', '/'))}/">Read ${esc(st.id)} on attack.mitre.org</a></p>` : '');
   $('#rcount').textContent = `${rStep} / ${r.steps.length}`;
-  if (rStep >= r.steps.length) stopReplay();
+  logEvent('logged: ' + short);
+  $('#scap').innerHTML = `${esc(KIND_TXT[kind])}<small>The honeypot writes the command to its log, then sends back a believable reply.</small>`;
+  if (kind === 'download') {
+    $('#nP').classList.add('on');
+    await packet(560, 830, 88, 'GET file', '#8a5a1f', D * 1.3); if (!ok()) return false;
+    await packet(830, 560, 112, 'payload ▓▓▓', '#a8402f', D * 1.3); if (!ok()) return false;
+  }
+  await packet(440, 170, 112, 'output', '#3d7f5c', D); if (!ok()) return false;
+  rBusy = false;
+  if (rStep >= r.steps.length) { stopReplay(); $('#scap').innerHTML = `Session over. ${r.steps.length} commands, all captured as evidence.<small>This is what the dashboard counts: each logged command becomes a row of data.</small>`; }
   return true;
 }
-function startReplay() { if (rStep >= S.replays[rIdx].steps.length) pickReplay(rIdx); $('#rplay').textContent = 'Pause'; nextStep(); rTimer = setInterval(nextStep, still.matches ? 4000 : 2200); }
-function stopReplay() { clearInterval(rTimer); rTimer = null; $('#rplay').textContent = 'Play'; }
+function startReplay() {
+  if (rStep >= S.replays[rIdx].steps.length) pickReplay(rIdx);
+  $('#rplay').textContent = 'Pause';
+  const tok = rTok; rTimer = 1;
+  (async () => { while (rTimer && tok === rTok && rStep < S.replays[rIdx].steps.length) { await nextStep(); await sleep(still.matches ? 3000 : 600); } })();
+}
+function stopReplay() { rTimer = null; $('#rplay').textContent = 'Play'; }
 
 let mode = 'globe', rot = [-20, -18], spin = null, dragging = false, hovering = false;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
