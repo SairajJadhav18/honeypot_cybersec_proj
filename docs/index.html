@@ -116,12 +116,13 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 #rlog .cur{outline:1px solid #6aaecb;outline-offset:3px;border-radius:2px}
 .stage{margin:6px 0 20px;background:#0d1117;border-radius:8px;overflow:hidden;color:#d6e2ea}
 .stage svg{display:block;width:100%;height:auto}
-.stage .nd rect{fill:#1b232c;stroke:#3a4652;stroke-width:2;transition:stroke .4s,fill .4s}
+.stage .nd .glow{fill:#1b232c;fill-opacity:.0;stroke:#3a4652;stroke-width:2;stroke-dasharray:3 5;transition:all .4s}
 .stage .nd text{fill:#d6e2ea;font:600 13px Inter,system-ui,sans-serif;text-anchor:middle}
 .stage .nd .sub{fill:#9fb0b9;font:500 11px Inter,system-ui,sans-serif}
-.stage .nd.on rect{stroke:#6aaecb}
-.stage #nH.owned rect{stroke:#ff6b5b;fill:#2a1a1c}
-.stage #nP.on rect{stroke:#ff6b5b}
+.stage .nd.on .glow{stroke:#6aaecb;stroke-dasharray:none;fill:#6aaecb;fill-opacity:.12}
+.stage #nH.owned .glow{stroke:#ff6b5b;stroke-dasharray:none;fill:#ff6b5b;fill-opacity:.18}
+.stage #nP.on .glow{stroke:#ff6b5b;stroke-dasharray:none;fill:#ff6b5b;fill-opacity:.15}
+.stage #nA{animation:nodefloat 4s ease-in-out infinite}@keyframes nodefloat{50%{transform:translateY(-4px)}}@media(prefers-reduced-motion:reduce){.stage #nA{animation:none}}
 .stage .wire{stroke:#3a4652;stroke-width:2;stroke-dasharray:4 6}
 .stage .pk text{fill:#fff;font:600 11px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}
 .stage .inlog{fill:#9fe3b0;font:500 11px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle}
@@ -227,12 +228,12 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <p class="lede">Three real sessions from the dataset. Press Play to watch each command arrive with the MITRE ATT&amp;CK technique I mapped it to. Secrets were redacted by the dataset publisher.</p>
   <div class="views" role="tablist" id="rtabs"></div>
   <div class="stage" aria-hidden="false">
-   <svg viewBox="0 0 1000 210" role="img" aria-label="Animated diagram: packets travel from the attacker to the honeypot server and back as each command runs">
-    <line class="wire" x1="170" y1="100" x2="440" y2="100"/><line class="wire" x1="560" y1="100" x2="830" y2="100"/>
-    <g class="nd" id="nA"><rect x="40" y="55" width="130" height="90" rx="10"/><text x="105" y="92">Attacker</text><text class="sub" x="105" y="112" id="aSub">on the internet</text></g>
-    <g class="nd" id="nH"><rect x="440" y="45" width="120" height="110" rx="10"/><text x="500" y="82">Honeypot</text><text class="sub" x="500" y="102">fake server</text><text class="sub" x="500" y="124" id="hLog">events logged: 0</text></g>
-    <g class="nd" id="nP"><rect x="830" y="55" width="130" height="90" rx="10"/><text x="895" y="92">File server</text><text class="sub" x="895" y="112">attacker's downloads</text></g>
-    <text class="inlog" x="500" y="185" id="inlog"></text>
+   <svg viewBox="0 0 1000 212" role="img" aria-label="Animated diagram: packets travel from the attacker to the honeypot server and back as each command runs">
+    <line class="wire" x1="165" y1="75" x2="435" y2="75"/><line class="wire" x1="565" y1="75" x2="835" y2="75"/>
+    <g class="nd" id="nA"><circle class="glow" cx="105" cy="75" r="62"/><image href="img/attacker.png" x="50" y="20" width="110" height="110"/><text x="105" y="152">Attacker</text><text class="sub" x="105" y="168" id="aSub">on the internet</text></g>
+    <g class="nd" id="nH"><circle class="glow" cx="500" cy="75" r="62"/><image href="img/honeypot.png" x="445" y="20" width="110" height="110"/><text x="500" y="152">Honeypot</text><text class="sub" x="500" y="168" id="hLog">events logged: 0</text></g>
+    <g class="nd" id="nP"><circle class="glow" cx="895" cy="75" r="62"/><image href="img/database.png" x="840" y="20" width="110" height="110"/><text x="895" y="152">Attacker's file server</text><text class="sub" x="895" y="168">where malware is hosted</text></g>
+    <text class="inlog" x="500" y="198" id="inlog"></text>
     <g class="pk" id="pk"></g>
    </svg>
    <div class="scap" id="scap" aria-live="polite">Press Play to watch the connection open.</div>
@@ -468,15 +469,15 @@ async function intro(r, tok) {
   const ok = () => tok === rTok, D = still.matches ? 0 : 700, ssh = r.protocol === 'ssh';
   $('#nA').classList.add('on'); $('#nH').classList.add('on');
   $('#scap').innerHTML = 'Step 1. Connect: a three-way handshake (SYN, SYN-ACK, ACK) opens a TCP connection.<small>The honeypot logs this visit before the attacker has typed anything.</small>';
-  await packet(170, 440, 88, 'SYN', '#2e6f8e', D); if (!ok()) return;
-  await packet(440, 170, 112, 'SYN-ACK', '#3d7f5c', D); if (!ok()) return;
-  await packet(170, 440, 88, 'ACK', '#2e6f8e', D); if (!ok()) return;
+  await packet(160, 440, 63, 'SYN', '#2e6f8e', D); if (!ok()) return;
+  await packet(440, 160, 87, 'SYN-ACK', '#3d7f5c', D); if (!ok()) return;
+  await packet(160, 440, 63, 'ACK', '#2e6f8e', D); if (!ok()) return;
   logEvent('connection from ' + r.country); 
   $('#scap').innerHTML = `Step 2. Log in: ${ssh ? 'SSH agrees encryption keys, then' : 'Telnet sends in plain text, then'} the attacker tries a username and password.<small>The honeypot accepts almost anything, because it wants to see what happens next.</small>`;
-  await packet(170, 440, 88, ssh ? 'login ▒▒▒▒' : 'root / ****', '#8a5a1f', D * 1.4); if (!ok()) return;
-  await packet(440, 170, 112, 'welcome', '#3d7f5c', D); if (!ok()) return;
+  await packet(160, 440, 63, ssh ? 'login ▒▒▒▒' : 'root / ****', '#8a5a1f', D * 1.4); if (!ok()) return;
+  await packet(440, 160, 87, 'welcome', '#3d7f5c', D); if (!ok()) return;
   logEvent('login accepted'); $('#nH').classList.add('owned');
-  $('#scap').innerHTML = 'The attacker believes they are inside a real server. The Honeypot box turns red: this is the intrusion.<small>Everything from here on is fake, isolated and recorded.</small>';
+  $('#scap').innerHTML = 'The attacker believes they are inside a real server. The honeypot glows red: this is the intrusion.<small>Everything from here on is fake, isolated and recorded.</small>';
   await sleep(D * 1.5); if (!ok()) return;
   rConn = true;
 }
@@ -488,7 +489,7 @@ async function nextStep() {
   const st = r.steps[rStep], kind = cmdKind(st.cmd), ssh = r.protocol === 'ssh';
   const short = st.cmd.length > 26 ? st.cmd.slice(0, 25) + '…' : st.cmd;
   $('#scap').innerHTML = `Command ${rStep + 1}: the attacker sends <b>${esc(short)}</b><small>${ssh ? 'Encrypted on the wire (▒); readable only at the honeypot.' : 'Telnet is not encrypted, so anyone on the path could read this.'}</small>`;
-  await packet(170, 440, 88, ssh ? '▒▒▒▒▒▒▒▒' : short, '#2e6f8e', D * 1.3); if (!ok()) return false;
+  await packet(160, 440, 63, ssh ? '▒▒▒▒▒▒▒▒' : short, '#2e6f8e', D * 1.3); if (!ok()) return false;
   rStep++;
   $('#rlog').querySelector('.cur')?.classList.remove('cur');
   const d = document.createElement('div'); d.className = 'cur';
@@ -501,10 +502,10 @@ async function nextStep() {
   $('#scap').innerHTML = `${esc(KIND_TXT[kind])}<small>The honeypot writes the command to its log, then sends back a believable reply.</small>`;
   if (kind === 'download') {
     $('#nP').classList.add('on');
-    await packet(560, 830, 88, 'GET file', '#8a5a1f', D * 1.3); if (!ok()) return false;
-    await packet(830, 560, 112, 'payload ▓▓▓', '#a8402f', D * 1.3); if (!ok()) return false;
+    await packet(560, 830, 63, 'GET file', '#8a5a1f', D * 1.3); if (!ok()) return false;
+    await packet(830, 560, 87, 'payload ▓▓▓', '#a8402f', D * 1.3); if (!ok()) return false;
   }
-  await packet(440, 170, 112, 'output', '#3d7f5c', D); if (!ok()) return false;
+  await packet(440, 160, 87, 'output', '#3d7f5c', D); if (!ok()) return false;
   rBusy = false;
   if (rStep >= r.steps.length) { stopReplay(); $('#scap').innerHTML = `Session over. ${r.steps.length} commands, all captured as evidence.<small>This is what the dashboard counts: each logged command becomes a row of data.</small>`; }
   return true;
