@@ -133,7 +133,10 @@ button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#f
 .rnow{margin-top:16px;border-top:4px solid var(--red);padding-top:12px}
 .rnow h3{font:600 20px/1.2 "Source Serif 4",Georgia,serif}
 .rnow .tid{font-size:13px;font-weight:600;color:var(--slate)}
-.arch{display:block;width:100%;max-width:1100px;height:auto;margin:18px 0 8px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+.archwrap{overflow-x:auto;margin:0 0 8px;max-width:1100px;border-radius:10px;box-shadow:0 10px 28px rgba(5,16,10,.28);-webkit-overflow-scrolling:touch}
+.archhint{display:none;margin:0 0 4px;font-size:.82rem;opacity:.75}
+@media(max-width:860px){.archhint{display:block}}
+.arch{display:block;width:100%;min-width:820px;height:auto;margin:0;border:1px solid var(--rule);border-radius:10px;background:#06100b}
 body.demo nav,body.demo .by{display:none}
 .lab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px}
 .feed{font-size:14px}
@@ -285,7 +288,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
  <section id="how"><div class="wrap">
   <h2>How it works</h2>
   <p class="lede">From a decoy server to this page in four steps. All of the code is <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj">on GitHub</a>.</p>
-  <img class="arch" src="architecture.svg" alt="Architecture: Docker container with fake SSH and web honeypots and optional Cowrie writes JSON logs; a Python pipeline merges them with the public Hugging Face dataset, anonymises and summarises into summary.json; the D3 dashboard on GitHub Pages reads it.">
+  <p class="archhint">Swipe sideways to see the whole diagram →</p><div class="archwrap" tabindex="0" role="group" aria-label="Architecture diagram (scrolls sideways on small screens)"><img class="arch" src="architecture.svg" alt="Isometric architecture: a hooded attacker, a honey pot decoy in a Docker container with fake SSH and web honeypots and optional Cowrie writes JSON logs; a Python pipeline merges them with the public Hugging Face dataset, anonymises and summarises into summary.json; the D3 dashboard hosted on Netlify reads it."></div>
   <div class="steps">
    <div class="step"><small>Step 1</small><b>Decoy services</b><p>A fake SSH server (Python and paramiko) and a fake router login page. Both look real, reject every login and run nothing an attacker sends.</p></div>
    <div class="step"><small>Step 2</small><b>Structured logs</b><p>Every connection and password attempt is written as one JSON line, ready for tools like jq, pandas or a SIEM.</p></div>
