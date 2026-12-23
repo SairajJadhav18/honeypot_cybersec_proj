@@ -164,10 +164,11 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <p class="dek">I built a honeypot, a decoy server that exists only to be attacked, and analysed 611 real break-ins captured by an internet-facing honeypot. Almost all of them were bots: they logged in, checked whether the machine was worth using, then tried to plant a backdoor or download malware.</p>
   <p class="by">Built by <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Python, Docker, D3 · Linked to <a href="research.html">my research on privacy labels</a> · <span id="status">Loading data…</span></p>
  </div>
- <nav><div class="wrap scroll">
-  <a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a>
+ </header>
+<nav aria-label="Site" id="sitenav"><div class="wrap">
+  <div class="tabs" data-set="a"><a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><button type="button" class="swap" data-to="b">Later sections &rsaquo;</button></div>
+  <div class="tabs" data-set="b" hidden><button type="button" class="swap" data-to="a">&lsaquo; Earlier sections</button><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a></div>
  </div></nav>
-</header>
 
 <main>
  <div class="wrap"><div class="kpis" id="kpis"></div></div>
@@ -616,6 +617,14 @@ Promise.all([load('data/summary.json', 'summary'), load('data/countries-110m.jso
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', drawMap); })
   .catch(e => { $('#status').textContent = 'Could not load the data (' + e.message + '). If you opened this file directly, run a local server: python -m http.server -d docs'; });
 }
+</script>
+<script>
+/* Nav shows the first set of tabs at the top and the later set once the reader scrolls to those sections; the button swaps by hand. No storage. */
+(()=>{const nav=document.getElementById('sitenav'),sets={a:nav.querySelector('[data-set=a]'),b:nav.querySelector('[data-set=b]')};
+const show=k=>{sets.a.hidden=k!=='a';sets.b.hidden=k!=='b'};
+let last='a';const auto=()=>{const lab=document.getElementById('lab');const k=lab&&lab.getBoundingClientRect().top<innerHeight*.5?'b':'a';if(k!==last){last=k;show(k)}};
+nav.addEventListener('click',e=>{const b=e.target.closest('.swap');if(b)show(b.dataset.to)});
+addEventListener('scroll',auto,{passive:true});auto()})();
 </script>
 </body>
 </html>

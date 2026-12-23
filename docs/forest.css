@@ -244,3 +244,52 @@ nav .wrap,nav .wrap.scroll{flex-wrap:wrap;overflow:visible;white-space:normal;ju
 nav a{white-space:nowrap}
 @media(min-width:900px){nav{position:static}}
 @media(max-width:560px){nav a{padding:8px 12px;font-size:14px}}
+
+/* ---------- Nav tabs: ONE row, no scrolling, tabs share the width ---------- */
+nav .wrap,nav .wrap.scroll{flex-wrap:nowrap;justify-content:stretch;gap:6px;padding-inline:var(--gutter)!important;padding-block:12px}
+nav a{flex:1 1 auto;text-align:center;padding:9px 8px;font-size:clamp(12px,1.05vw,14px)}
+@media(max-width:1099px){nav .wrap,nav .wrap.scroll{overflow-x:auto;scrollbar-width:none;justify-content:flex-start}nav .wrap::-webkit-scrollbar{display:none}nav a{flex:none;padding:9px 12px;font-size:14px}}
+nav .wrap{max-width:1500px}
+nav a{padding:9px 10px}
+
+/* ---------- "More sections" shortcut menu (no JS): keeps full labels, one row ---------- */
+nav .more{position:relative;flex:none}
+nav .more summary{list-style:none;cursor:pointer;padding:9px 12px;font-size:clamp(12px,1.05vw,14px);font-weight:600;color:var(--ink);background:var(--panel);border:1.5px solid var(--muted);border-radius:8px;white-space:nowrap}
+nav .more summary::-webkit-details-marker{display:none}
+nav .more summary::after{content:" ▾"}
+nav .more[open] summary,nav .more summary:hover{border-color:var(--red);color:var(--red)}
+nav .more .menu{position:absolute;right:0;top:calc(100% + 8px);z-index:30;display:flex;flex-wrap:wrap;gap:8px;width:max-content;max-width:min(560px,92vw);padding:12px;background:var(--bg);border:1.5px solid var(--muted);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+nav .more .menu a{flex:none}
+nav .wrap{overflow:visible!important}
+@media(max-width:1099px){nav .wrap,nav .wrap.scroll{overflow-x:auto!important}nav .more .menu{position:fixed;left:12px;right:12px;top:auto;width:auto;max-width:none}}
+header{overflow:visible;z-index:20}
+header .top{overflow:hidden}
+nav .wrap{align-items:flex-start}
+nav .more{align-self:flex-start}
+nav .more summary{display:block;line-height:1.2;box-sizing:border-box}
+
+/* ---------- Nav on the dashboard: two tab sets in ONE sticky row, swapped by scroll position ---------- */
+#sitenav{position:sticky;top:0;z-index:25}
+#sitenav .wrap{padding-right:calc(var(--gutter) + 8px)!important}
+@media(min-width:561px){#sitenav .wrap{padding-right:calc(var(--gutter) + 230px)!important}}
+#sitenav .tabs{display:flex;flex:1 1 auto;gap:6px;align-items:stretch;min-width:0}
+#sitenav .tabs[hidden]{display:none}
+#sitenav .swap{flex:none;font:600 clamp(12px,1.05vw,14px) Inter,system-ui,sans-serif;line-height:1.2;padding:9px 12px;color:var(--ink);background:transparent;border:1.5px dashed var(--muted);border-radius:8px;cursor:pointer;white-space:nowrap}
+#sitenav .swap:hover,#sitenav .swap:focus-visible{border-color:var(--red);color:var(--red);outline:none}
+#sitenav .wrap{padding-block:10px}
+@media(max-width:1099px){#sitenav .wrap{overflow-x:auto!important}#sitenav .tabs{flex:none}}
+
+/* ---------- Nav bar background: forest-floor gradient, tree-line silhouette, glowing top edge ---------- */
+nav{--tree:var(--f4);position:relative;border-bottom:0;
+ background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V16l8-12 8 12-4 0 8 10H0zm30 0l10-16 10 16zm34 0l7-10 7 10zm30 0l9-14 9 14-3 0 6 8zm36 0l8-12 8 12zm32 0l10-18 10 18zm36 0l7-9 7 9zm26 0l9-13 9 13z' fill='%231d7a46' fill-opacity='.28'/%3E%3C/svg%3E") repeat-x bottom/240px 24px,
+  radial-gradient(60% 140% at 15% 0,color-mix(in srgb,var(--glow) 35%,transparent),transparent 70%),
+  linear-gradient(180deg,color-mix(in srgb,var(--panel) 92%,transparent),color-mix(in srgb,var(--bg) 90%,var(--f3) 10%));
+ box-shadow:0 1px 0 color-mix(in srgb,var(--red) 55%,transparent),0 6px 18px -8px var(--sh)}
+nav::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--red),var(--green),transparent);opacity:.8;pointer-events:none}
+:root[data-theme=dark] nav{background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V16l8-12 8 12-4 0 8 10H0zm30 0l10-16 10 16zm34 0l7-10 7 10zm30 0l9-14 9 14-3 0 6 8zm36 0l8-12 8 12zm32 0l10-18 10 18zm36 0l7-9 7 9zm26 0l9-13 9 13z' fill='%23000' fill-opacity='.45'/%3E%3C/svg%3E") repeat-x bottom/240px 24px,
+  radial-gradient(60% 140% at 85% 0,color-mix(in srgb,var(--glow) 14%,transparent),transparent 70%),
+  linear-gradient(180deg,#0f2a22,#08130f)}
+#sitenav .swap{align-self:stretch;display:flex;align-items:center}
+nav .tabs a{display:flex;align-items:center;justify-content:center}
