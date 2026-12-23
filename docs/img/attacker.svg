@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2b3340"/><stop offset="1" stop-color="#0b0e14"/></radialGradient><radialGradient id="e"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#e5372a"/></radialGradient></defs>
-<path d="M20 196c2-48 26-70 80-70s78 22 80 70z" fill="url(#g)" stroke="#4a5666" stroke-width="3"/>
-<path d="M100 12c-40 0-62 30-62 66 0 22 8 40 20 52l42 10 42-10c12-12 20-30 20-52 0-36-22-66-62-66z" fill="url(#g)" stroke="#4a5666" stroke-width="3"/>
-<path d="M100 40c-26 0-40 18-40 40 0 20 12 38 40 44 28-6 40-24 40-44 0-22-14-40-40-40z" fill="#05070a"/>
-<ellipse cx="82" cy="82" rx="9" ry="6" fill="url(#e)" transform="rotate(12 82 82)"/><ellipse cx="118" cy="82" rx="9" ry="6" fill="url(#e)" transform="rotate(-12 118 82)"/>
-<circle cx="82" cy="82" r="14" fill="#e5372a" opacity=".18"/><circle cx="118" cy="82" r="14" fill="#e5372a" opacity=".18"/>
-<path d="M62 160l38 14 38-14" fill="none" stroke="#4a5666" stroke-width="3"/>
-<g fill="#7fe3a0" font-family="monospace" font-size="11" opacity=".8"><text x="30" y="188">01</text><text x="150" y="188">10</text></g></svg>
