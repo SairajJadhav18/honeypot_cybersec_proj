@@ -238,3 +238,9 @@ nav a::after{display:none}
 nav a:hover,nav a:focus-visible{background:var(--bg);border-color:var(--red);color:var(--red);outline:none}
 nav a:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 40%,transparent)}
 nav a[aria-current=page]{background:var(--red);border-color:var(--red);color:var(--bg);box-shadow:none}
+
+/* ---------- Nav tabs: wrap onto rows instead of scrolling sideways ---------- */
+nav .wrap,nav .wrap.scroll{flex-wrap:wrap;overflow:visible;white-space:normal;justify-content:center;gap:10px 12px;padding-block:14px}
+nav a{white-space:nowrap}
+@media(min-width:900px){nav{position:static}}
+@media(max-width:560px){nav a{padding:8px 12px;font-size:14px}}
