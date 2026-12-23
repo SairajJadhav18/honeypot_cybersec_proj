@@ -228,3 +228,13 @@ header .tab::before,header .tab::after{content:"";position:static;display:block;
 header .tab::after{background:linear-gradient(270deg,transparent,var(--slate))}
 @keyframes sheen{0%,35%{background-position:120% 0}75%,100%{background-position:-20% 0}}
 @media(prefers-reduced-motion:reduce){header .tab,header .tab.slate{animation:none!important;background-image:none;-webkit-text-fill-color:currentColor}}
+
+/* ---------- Nav tabs: individual bordered, higher-contrast tabs ---------- */
+nav .wrap{gap:8px;align-items:center;padding-block:10px}
+nav a{padding:8px 14px;font-size:15px;font-weight:600;line-height:1.2;color:var(--ink);
+ background:var(--panel);border:1.5px solid var(--muted);border-radius:8px;
+ transition:background .2s,color .2s,border-color .2s}
+nav a::after{display:none}
+nav a:hover,nav a:focus-visible{background:var(--bg);border-color:var(--red);color:var(--red);outline:none}
+nav a:focus-visible{box-shadow:0 0 0 3px color-mix(in srgb,var(--red) 40%,transparent)}
+nav a[aria-current=page]{background:var(--red);border-color:var(--red);color:var(--bg);box-shadow:none}
