@@ -186,10 +186,10 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em}}
 /* Trap meter: small side card, visible on landing, fades out once you scroll. */
-.builtgrid{display:grid;grid-template-columns:260px 1fr;gap:28px;align-items:start}
+.builtgrid{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
 .trap{display:block;background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:8px;box-shadow:0 8px 22px rgba(5,16,10,.18);padding:12px 14px;text-align:center;text-decoration:none;color:var(--ink)}
-@media(max-width:700px){.builtgrid{grid-template-columns:1fr}.trap{max-width:280px}}
-.trap svg{width:100%;max-width:236px;height:auto;display:block;margin:0 auto 6px;overflow:visible}
+@media(max-width:700px){.builtgrid{grid-template-columns:1fr}.trap{max-width:220px}}
+.trap svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 6px;overflow:visible}
 .trap .cell{fill:var(--panel);stroke:var(--rule);stroke-width:1;transition:fill .12s}
 .trap .cell.on{fill:#f2a900;stroke:#c98200}
 .trap b{display:block;font:600 28px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
@@ -228,7 +228,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 <main>
  <section id="built" class="panel"><div class="wrap builtgrid">
   <a class="trap" id="trap" href="#insights" aria-label="Trap meter: attack sessions in the dataset. Jump to the findings." hidden>
- <svg id="trapPot" viewBox="0 0 240 152" aria-hidden="true"></svg>
+ <svg id="trapPot" viewBox="0 0 160 228" aria-hidden="true"></svg>
  <b id="trapNum">0</b><small>attack sessions trapped in this public dataset</small><em>See the findings &darr;</em>
 </a>
   <div class="builtbody"><h2>What I built</h2>
@@ -438,19 +438,19 @@ function render() {
     const n=k.sessions,num=$('#trapNum'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
     // Honey pot drawn as a honeycomb: hexagon cells inside a pot outline fill from the bottom up.
     const pot=$('#trapPot'),R=10,W=R*Math.sqrt(3),cells=[],ns='http://www.w3.org/2000/svg';
-    const body='M45 54C12 64 6 100 33 126C51 142 90 148 120 148C150 148 189 142 207 126C234 100 228 64 195 54Z';
+    const body='M30 54C8 72 4 137 22 184C34 213 60 223 80 223C100 223 126 213 138 184C156 137 152 72 130 54Z';
     const hex=(x,y,r,rot=-30)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i+rot);return(x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
     pot.innerHTML=`<defs><clipPath id="potClip"><path d="${body}"/></clipPath></defs>
      <path d="${body}" fill="var(--panel)"/><g id="potCells" clip-path="url(#potClip)"></g>
      <path d="${body}" fill="none" stroke="#b87400" stroke-width="2.5"/>
-     <rect x="30" y="44" width="180" height="11" rx="5.5" fill="#f2a900" stroke="#b87400" stroke-width="2"/>
-     <g stroke="#b87400" stroke-width="1.5" fill="#f2a900">${[0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${35+i*19.5}" y="27" width="18.5" height="17" rx="3"/>`).join('')}</g>
-     <polygon points="${hex(120,15,13)}" fill="#f2a900" stroke="#b87400" stroke-width="2"/>
-     <polygon points="${hex(120,100,28,0)}" fill="#15191d" stroke="#f2a900" stroke-width="2.5"/>
-     <g transform="translate(120 100)"><ellipse cx="-6" cy="-9" rx="6" ry="3.5" transform="rotate(-25 -6 -9)" fill="#fff" fill-opacity=".85"/><ellipse cx="6" cy="-9" rx="6" ry="3.5" transform="rotate(25 6 -9)" fill="#fff" fill-opacity=".85"/>
+     <rect x="20" y="44" width="120" height="11" rx="5.5" fill="#f2a900" stroke="#b87400" stroke-width="2"/>
+     <g stroke="#b87400" stroke-width="1.5" fill="#f2a900">${[0,1,2,3,4,5].map(i=>`<rect x="${26+i*18}" y="27" width="17" height="17" rx="3"/>`).join('')}</g>
+     <polygon points="${hex(80,15,13)}" fill="#f2a900" stroke="#b87400" stroke-width="2"/>
+     <polygon points="${hex(80,137,32,0)}" fill="#15191d" stroke="#f2a900" stroke-width="2.5"/>
+     <g transform="translate(80 137) scale(1.2)"><ellipse cx="-6" cy="-9" rx="6" ry="3.5" transform="rotate(-25 -6 -9)" fill="#fff" fill-opacity=".85"/><ellipse cx="6" cy="-9" rx="6" ry="3.5" transform="rotate(25 6 -9)" fill="#fff" fill-opacity=".85"/>
       <ellipse cx="0" cy="2" rx="8.5" ry="10" fill="#f2a900"/><rect x="-8.5" y="-1" width="17" height="3" fill="#15191d"/><rect x="-7.5" y="5" width="15" height="3" fill="#15191d"/></g>`;
     const g=$('#potCells');
-    for(let row=0,y=44;y<160;row++,y+=R*1.5)for(let x=(row%2?W/2:0);x<250;x+=W){
+    for(let row=0,y=44;y<235;row++,y+=R*1.5)for(let x=(row%2?W/2:0);x<170;x+=W){
       const c=document.createElementNS(ns,'polygon');c.setAttribute('points',hex(x,y,R*.93));c.setAttribute('class','cell');g.appendChild(c);cells.push({c,y})}
     cells.sort((a,b)=>b.y-a.y);
     const set=f=>{num.textContent=fmt(Math.round(n*f));const on=Math.round(cells.length*f);cells.forEach((o,i)=>o.c.classList.toggle('on',i<on))};
