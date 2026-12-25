@@ -79,7 +79,8 @@
   <details><summary>How long is the data kept?</summary>
    <p>The raw logs stay on my computer until I delete them. There is no automatic deletion yet. The <code>logs/</code> folder is listed in <code>.gitignore</code>, so it can never be uploaded to GitHub by accident. If the honeypot ever goes online for real, I will add a fixed retention period, such as 30 days, and update this label first.</p></details>
   <details><summary>Where does the real attack data come from?</summary>
-   <p>From a free public dataset of Cowrie honeypot sessions by Elsiddik on Hugging Face (CC BY 4.0). The publisher removed IP addresses, credentials and malware before release, and replaced attacker identities with random IDs. My pipeline summarises it further before anything reaches this site.</p></details>
+   <p>From a free public dataset of Cowrie honeypot sessions by Elsiddik on Hugging Face (CC BY 4.0). The publisher removed IP addresses, credentials and malware before release, and replaced attacker identities with random IDs. My pipeline summarises it further before anything reaches this site.</p>
+   <p>A second dataset, Cowrie Honeypot TTY Sessions by ffatty (CC0, 2,318 terminal sessions), keeps attacker IPs, URLs and typed passwords in its raw files. My pipeline reads them only on my computer, never commits them, and publishes counts only. The label check scans for leaked URLs, keys and passwords.</p></details>
   <details><summary>Words used on this page</summary>
    <dl class="gloss">
     <dt>Honeypot</dt><dd>A fake server that exists only to be attacked, so its owner can watch what attackers do.</dd>

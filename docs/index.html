@@ -34,9 +34,6 @@ nav .wrap{display:flex;gap:20px;white-space:nowrap}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:12px 0}
 nav a:hover{color:var(--red)}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-nav .brand{font:600 17px "Source Serif 4",Georgia,serif;color:var(--ink);padding:0 16px 0 0;flex:none;display:flex;align-items:center;gap:8px;border-right:1px solid var(--rule);margin-right:4px;transition:font-size .25s}
-nav .brand small{font:500 12px Inter,system-ui,sans-serif;color:var(--muted)}
-@media(max-width:600px){nav .brand small{display:none}}
 /* Big banner at the top, slim sticky bar once you scroll (NN/g: keep sticky headers short, shrink smoothly, keep only what helps navigation). */
 header .top{padding-block:40px 22px!important}
 header h1{font-size:clamp(28px,3.6vw,44px)!important;max-width:24ch!important}
@@ -46,7 +43,6 @@ header h1{font-size:clamp(28px,3.6vw,44px)!important;max-width:24ch!important}
 #sitenav a,#sitenav .swap{transition:padding .25s,font-size .25s,color .2s}
 body.scrolled #sitenav .wrap{padding-block:4px!important}
 body.scrolled #sitenav a,body.scrolled #sitenav .swap{padding-block:5px!important;font-size:13px}
-body.scrolled nav .brand{font-size:15px}
 nav .navtour{display:none;flex:none;margin-left:auto;min-height:34px;padding:0 14px;font-size:13px;background:var(--red);border-color:var(--red);color:#fff;border-radius:8px}
 body.scrolled nav .navtour{display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-bottom:1px solid var(--rule)}
@@ -86,6 +82,9 @@ section.panel{background:var(--panel);border:0}
 #weeks{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--ink);margin-top:10px}
 #weeks div{flex:1;background:var(--slate);border-radius:3px 3px 0 0;position:relative;min-height:2px}
 #weeks div:hover{background:var(--red)}
+#weeks2{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--ink);margin-top:10px}
+#weeks2 div{flex:1;background:var(--slate);border-radius:3px 3px 0 0;min-height:2px}
+#weeks2 div:hover{background:var(--red)}
 .axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -185,6 +184,17 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em}}
+/* Trap meter: small side card, visible on landing, fades out once you scroll. */
+.builtgrid{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:start}
+.trap{display:block;background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:8px;box-shadow:0 8px 22px rgba(5,16,10,.18);padding:12px 14px;text-align:center;text-decoration:none;color:var(--ink)}
+@media(max-width:700px){.builtgrid{grid-template-columns:1fr}.trap{max-width:220px}}
+.trap svg{width:100%;max-width:150px;height:auto;display:block;margin:0 auto 6px;overflow:visible}
+.trap .cell{fill:var(--panel);stroke:var(--rule);stroke-width:1;transition:fill .12s}
+.trap .cell.on{fill:#f2a900;stroke:#c98200}
+.trap b{display:block;font:600 28px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.trap small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.trap em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--slate);margin-top:6px}
+.trap:hover em{text-decoration:underline}
 </style>
 <link rel="stylesheet" href="forest.css">
 <script src="forest.js"></script>
@@ -208,21 +218,24 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
  </div>
  </header>
 <nav aria-label="Site" id="sitenav"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Back to top: Honeypot project">Honeypot <small>attack analysis</small></a>
   <div class="tabs" data-set="a"><a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><button type="button" class="swap" data-to="b">Later sections &rsaquo;</button></div>
   <div class="tabs" data-set="b" hidden><button type="button" class="swap" data-to="a">&lsaquo; Earlier sections</button><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a></div>
   <button type="button" class="navtour" id="navTour">Take the tour</button>
  </div></nav>
 
 <main>
- <section id="built" class="panel"><div class="wrap">
-  <h2>What I built</h2>
+ <section id="built" class="panel"><div class="wrap builtgrid">
+  <a class="trap" id="trap" href="#insights" aria-label="Trap meter: attack sessions in the dataset. Jump to the findings." hidden>
+ <svg id="trapPot" viewBox="0 0 160 228" aria-hidden="true"></svg>
+ <b id="trapNum">0</b><small>attack sessions trapped in this public dataset</small><em>See the findings &darr;</em>
+</a>
+  <div class="builtbody"><h2>What I built</h2>
   <div class="mine">
    <div><b>1. Two fake servers</b><p>I wrote a decoy SSH server and a fake router login page in Python. They refuse every login, run nothing an attacker sends, and log each attempt.</p></div>
    <div><b>2. A safe, private pipeline</b><p>I locked the honeypot in Docker and wrote the script that masks IP addresses and hides passwords before any data is published.</p></div>
    <div><b>3. This site and its research</b><p>I designed the dashboard, replays and report, and tied them to my privacy-label research with a label that is checked against the published files.</p></div>
   </div>
-  <p class="small">The 611 real attacks come from a public research dataset (Hugging Face, CC BY 4.0). My own honeypot was tested only on my own computer.</p>
+  <p class="small">The 611 real attacks come from a public research dataset (Hugging Face, CC BY 4.0). My own honeypot was tested only on my own computer.</p></div>
  </div></section>
  <div class="wrap"><div class="kpis" id="kpis"></div></div>
 
@@ -236,6 +249,22 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <div class="finds" id="finds"></div>
  </div></section>
 
+ <section id="more" class="panel" hidden><div class="wrap">
+  <h2>A second dataset: <span id="moreN"></span> more sessions, one dominant campaign</h2>
+  <p class="lede" id="moreLede"></p>
+  <div class="two">
+   <div class="types" id="moreTypes"></div>
+   <div>
+    <h3>Sessions per week</h3>
+    <div id="weeks2" role="img" aria-label="Sessions per week in the second dataset"></div>
+    <div class="axis"><span id="more1"></span><span id="more2"></span></div>
+    <h3 style="margin-top:22px">Generic commands the other attackers typed</h3>
+    <table><tbody id="moreCmds"></tbody></table>
+    <div class="note" id="moreNote"></div>
+   </div>
+  </div>
+ </div></section>
+
  <section id="where"><div class="wrap">
   <h2>Attacks came from <span id="nCountries">many</span> countries</h2>
   <p class="lede">Country of the connecting address. Attackers often route through hacked machines or rented cloud servers, so this shows where the bots run, not where the people behind them live.</p>
@@ -243,7 +272,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
    <div><div class="views" role="group" aria-label="Map view"><button id="vGlobe" aria-pressed="true">3D globe</button><button id="vFlat" aria-pressed="false">Flat map</button><span class="hint" id="hint">Drag to spin · hover a country</span></div>
     <svg id="map" class="globe" role="img" aria-label="Rotating 3D globe of attack sessions by country. Drag to spin."></svg>
     <div class="scale"><span>Fewer sessions</span><i></i><span>More</span><span id="dotKey">· red circles sized by sessions</span></div></div>
-   <div><h3>Top countries</h3><div class="rows" id="countries"></div>
+   <div><h3>Top countries</h3><p class="small" id="sampleNoteC"></p><div class="rows" id="countries"></div>
     <p class="geonote"><b>Approximate, not attribution.</b> A country is only where an IP address is registered; attackers use VPNs and hacked machines. <a href="#geoh">Why</a></p>
     <div class="live"><div class="livehead"><h3>Attack replay</h3><button id="play" aria-pressed="false">Play</button></div>
      <p class="small">Replays all <span id="feedN"></span> captured sessions in time order, sped up. Each one pings its country on the map. Countries are approximate: they show where an address is registered, not who the attacker is.</p>
@@ -418,10 +447,39 @@ function render() {
     [fmt(k.downloads), 'sessions downloading tools or malware', 1],
     [pct(k.telnet, k.telnet + k.ssh), 'came in over Telnet'],
   ].map(([v, l, hot]) => `<div class="kpi"><b class="${hot ? 'hot' : ''}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  (function(){
+    const t=$('#trap');if(!t)return;t.hidden=false;
+    const n=k.sessions,num=$('#trapNum'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    // Honey pot drawn as a honeycomb: hexagon cells inside a pot outline fill from the bottom up.
+    const pot=$('#trapPot'),R=10,W=R*Math.sqrt(3),cells=[],ns='http://www.w3.org/2000/svg';
+    const body='M30 56H130C136 56 140 62 140 70V205C140 215 132 223 122 223H38C28 223 20 215 20 205V70C20 62 24 56 30 56Z';
+    const hex=(x,y,r,rot=-30)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i+rot);return(x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
+    pot.innerHTML=`<defs><clipPath id="potClip"><path d="${body}"/></clipPath></defs>
+     <path d="${body}" fill="var(--panel)"/><g id="potCells" clip-path="url(#potClip)"></g>
+     <path d="${body}" fill="none" stroke="#b87400" stroke-width="2.5"/>
+     <rect x="24" y="30" width="112" height="26" rx="5" fill="#15191d"/>
+     <g stroke="#3a4048" stroke-width="2">${[40,54,68,82,96,110,124].map(x=>`<line x1="${x}" y1="34" x2="${x}" y2="52"/>`).join('')}</g>
+     <polygon points="${hex(80,145,36,0)}" fill="#fff" stroke="#15191d" stroke-width="3"/><polygon points="${hex(80,145,29,0)}" fill="none" stroke="#f2a900" stroke-width="2"/>
+     <g transform="translate(80 145) scale(1.3)"><ellipse cx="-6" cy="-9" rx="6" ry="3.5" transform="rotate(-25 -6 -9)" fill="#dfe6ea" stroke="#15191d" stroke-width=".6"/><ellipse cx="6" cy="-9" rx="6" ry="3.5" transform="rotate(25 6 -9)" fill="#dfe6ea" stroke="#15191d" stroke-width=".6"/>
+      <ellipse cy="2" rx="8.5" ry="10" fill="#f2a900"/><rect x="-8.5" y="-1" width="17" height="3" fill="#15191d"/><rect x="-7.5" y="5" width="15" height="3" fill="#15191d"/></g>`;
+    const g=$('#potCells');
+    for(let row=0,y=44;y<235;row++,y+=R*1.5)for(let x=(row%2?W/2:0);x<170;x+=W){
+      const c=document.createElementNS(ns,'polygon');c.setAttribute('points',hex(x,y,R*.93));c.setAttribute('class','cell');g.appendChild(c);cells.push({c,y})}
+    cells.sort((a,b)=>b.y-a.y);
+    const set=f=>{num.textContent=fmt(Math.round(n*f));const on=Math.round(cells.length*f);cells.forEach((o,i)=>o.c.classList.toggle('on',i<on))};
+    const run=()=>{const t0=performance.now(),d=2600,step=now=>{const f=Math.min(1,(now-t0)/d);set(1-Math.pow(1-f,3));if(f<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+    set(still?1:0);if(!still){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();run()}},{threshold:.5});io.observe(t)}
+  })();
 
   $('#nCountries').textContent = k.countries; document.querySelectorAll('.geoN').forEach(e => e.textContent = fmt(k.sessions));
   const C = S.countries, cmax = C[0].n;
-  $('#countries').innerHTML = barRows(C.slice(0, 10), c => c.name, c => c.n, cmax);
+  // Top countries: a fresh random sample of the real sessions on every page load (no numbers are invented).
+  const SAMPLE = 400, pool = S.feed.map(f => f[2]);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const tally = new Map(); pool.slice(0, SAMPLE).forEach(n => tally.set(n, (tally.get(n) || 0) + 1));
+  const topS = [...tally].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 10);
+  $('#countries').innerHTML = barRows(topS, c => c.name, c => c.n, topS[0].n);
+  $('#sampleNoteC').textContent = `Random sample of ${SAMPLE} of ${fmt(pool.length)} sessions. Refresh the page for another sample. The map and table show all ${fmt(pool.length)}.`;
   $('#ctable').innerHTML = C.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.code)}</td><td class="num">${fmt(c.n)}</td></tr>`).join('');
 
   // weekly bars
@@ -457,6 +515,22 @@ function render() {
   $('#credit').innerHTML = `Attack data: <a href="${esc(src.url)}">${esc(src.name)}</a> by ${esc(src.author)}, licensed <a href="${esc(src.license_url)}">${esc(src.license)}</a>. Summarised and visualised by me; the publisher removed IP addresses, credentials and malware before release.`;
   $('#finds').innerHTML = S.insights.map(f => `<div class="find"><b>${esc(f.big)}</b><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><p class="do">${esc(f.so_what)}</p></div>`).join('');
   $('#feedN').textContent = S.feed.length;
+  const M = S.more;
+  if (M) {
+    $('#more').hidden = false;
+    $('#moreN').textContent = fmt(M.sessions);
+    $('#moreLede').textContent = `Adding a second public dataset gives ${fmt(S.kpis.sessions_all)} real sessions in total. This one is ${fmt(M.sessions)} terminal recordings from another Cowrie honeypot, ${dateText(M.first)} to ${dateText(M.last)}. ${M.password_change.share}% of them did one thing: log in and replace the account password (${fmt(M.password_change.n)} sessions), a way of taking the server over. Unlike the first dataset it has no countries, so the map is unchanged.`;
+    const cmax = M.categories[0].n;
+    $('#moreTypes').innerHTML = M.categories.map(c => `<div class="type" data-tip="${esc(c.name)}: ${c.n} sessions"><div class="head">${esc(c.name)}<span>${fmt(c.n)}</span></div><div class="bar ${c.id === 'T1098' ? 'red' : ''}" style="width:${Math.max(1, 100 * c.n / cmax)}%"></div><p>${esc(c.help)}${c.id ? ` ATT&CK ${esc(c.id)} ${esc(c.tech)}.` : ''}</p></div>`).join('');
+    const wk = new Map();
+    M.daily.forEach(x => { const d = new Date(x.d + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); const k = d.toISOString().slice(0, 10); wk.set(k, (wk.get(k) || 0) + x.n); });
+    const WK = [...wk.entries()].sort(), wm = Math.max(...WK.map(w => w[1]));
+    $('#weeks2').innerHTML = WK.map(([d, n]) => `<div style="height:${100 * n / wm}%" data-tip="Week of ${esc(dateText(d))}: ${fmt(n)} sessions"></div>`).join('');
+    $('#more1').textContent = dateText(M.first); $('#more2').textContent = dateText(M.last);
+    $('#moreCmds').innerHTML = M.commands.map(c => `<tr><td><code>${esc(c.cmd)}</code></td><td>${esc(c.help || '')}</td><td class="num">${fmt(c.n)}</td></tr>`).join('');
+    $('#moreNote').innerHTML = `${esc(M.source.note)} Source: <a href="${esc(M.source.url)}">${esc(M.source.name)}</a> by ${esc(M.source.author)}, <a href="${esc(M.source.license_url)}">${esc(M.source.license)}</a>.`;
+    $('#credit').innerHTML += ` Second dataset: <a href="${esc(M.source.url)}">${esc(M.source.name)}</a> by ${esc(M.source.author)}, <a href="${esc(M.source.license_url)}">${esc(M.source.license)}</a> (<a href="${esc(M.source.doi)}">Zenodo record</a>; made with <a href="https://github.com/cowrie/cowrie">Cowrie</a>).`;
+  }
   setupReplay();
   drawMap();
 }
