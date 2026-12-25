@@ -37,7 +37,7 @@ Real app labels are self-reported. Ours is checked. `pipeline/check_privacy_labe
 1. No full IP address in the published data.
 2. No password unless it's a well-known default.
 3. No page loads anything from another website (this is why the fonts are now self-hosted in `docs/vendor/fonts/` instead of loaded from Google Fonts, which would send every visitor's IP address to Google).
-4. No cookies, local storage or analytics code.
+4. No cookies, local storage or analytics code. The one exception is a day/night note in `sessionStorage` (this tab only, cleared on close); the checker allows that exact key and nothing else.
 5. The published summary holds counts, not raw log records.
 
 It runs automatically at the end of `build_dashboard_data.py`, refuses to finish if a claim fails, and writes `docs/data/label-check.json`, which the label page shows as PASS/FAIL. Try breaking it:

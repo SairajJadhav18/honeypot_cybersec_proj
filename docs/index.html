@@ -34,6 +34,21 @@ nav .wrap{display:flex;gap:20px;white-space:nowrap}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:12px 0}
 nav a:hover{color:var(--red)}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+nav .brand{font:600 17px "Source Serif 4",Georgia,serif;color:var(--ink);padding:0 16px 0 0;flex:none;display:flex;align-items:center;gap:8px;border-right:1px solid var(--rule);margin-right:4px;transition:font-size .25s}
+nav .brand small{font:500 12px Inter,system-ui,sans-serif;color:var(--muted)}
+@media(max-width:600px){nav .brand small{display:none}}
+/* Big banner at the top, slim sticky bar once you scroll (NN/g: keep sticky headers short, shrink smoothly, keep only what helps navigation). */
+header .top{padding-block:40px 22px!important}
+header h1{font-size:clamp(28px,3.6vw,44px)!important;max-width:24ch!important}
+.dek{font-size:17px;margin-top:10px}
+.start{margin-top:16px}
+#sitenav .wrap{transition:padding .25s}
+#sitenav a,#sitenav .swap{transition:padding .25s,font-size .25s,color .2s}
+body.scrolled #sitenav .wrap{padding-block:4px!important}
+body.scrolled #sitenav a,body.scrolled #sitenav .swap{padding-block:5px!important;font-size:13px}
+body.scrolled nav .brand{font-size:15px}
+nav .navtour{display:none;flex:none;margin-left:auto;min-height:34px;padding:0 14px;font-size:13px;background:var(--red);border-color:var(--red);color:#fff;border-radius:8px}
+body.scrolled nav .navtour{display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-bottom:1px solid var(--rule)}
 .kpi{padding:18px 16px 18px 0;border-right:1px solid var(--rule)}
 .kpi:last-child{border-right:0}
@@ -144,6 +159,25 @@ body.demo nav,body.demo .by{display:none}
 .pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 7px;border-radius:9px;background:var(--slate);color:var(--bg)}
 .pill.http{background:var(--red)}.pill.cowrie{background:var(--ink)}
 ul.safe{padding-left:20px;margin:0}ul.safe li{margin-bottom:8px;max-width:70ch}
+.start{margin:22px auto 14px;text-align:center;padding:16px 18px;border:1px solid var(--rule);border-left:6px solid var(--red);background:var(--panel);max-width:760px}
+.startq{font-weight:600;margin:0 0 10px}
+.startbtns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--red);background:var(--red);color:#fff;font:600 15px Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.cta.alt{background:var(--bg);color:var(--ink);border-color:var(--ink)}
+.mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
+.mine b{font:600 19px/1.25 "Source Serif 4",Georgia,serif;display:block;margin-bottom:6px}.mine p{font-size:14px}
+.geonote{font-size:13px;border-left:3px solid var(--red);padding-left:10px;margin:14px 0 0;color:var(--ink)}
+.inshead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start;margin-bottom:8px}
+.callout{background:var(--bg);border:1px solid var(--rule);border-left:6px solid var(--red);padding:14px 16px;box-shadow:0 8px 22px rgba(5,16,10,.18);border-radius:0 8px 8px 0;font-size:14px}
+.callout b{display:flex;align-items:center;gap:8px;font:600 16px "Source Serif 4",Georgia,serif;margin-bottom:6px}
+.callout b::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:700 13px Inter,system-ui,sans-serif}
+.callout p{margin:0 0 8px;font-size:14px}
+.callout a{font-weight:600}
+@media(max-width:800px){.inshead{grid-template-columns:minmax(0,1fr);gap:12px}.callout{order:-1}}
+.deepbar{display:none;padding:28px 0;text-align:center;border-bottom:1px solid var(--rule)}
+body.simple .deepbar{display:block}
+body.simple [data-deep]{display:none}
+.deepbar p{margin:0 auto 12px;color:var(--muted)}
 footer{padding:28px 0 48px;font-size:14px;color:var(--muted)}
 details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 #tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
@@ -157,25 +191,48 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header>
+<header id="top">
  <div class="wrap top">
   <span class="tab">Honeypot project</span>
-  <h1>What attackers do in the first seconds after breaking into a server</h1>
-  <p class="dek">I built a honeypot, a decoy server that exists only to be attacked, and analysed 611 real break-ins captured by an internet-facing honeypot. Almost all of them were bots: they logged in, checked whether the machine was worth using, then tried to plant a backdoor or download malware.</p>
-  <p class="by">Built by <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · Python, Docker, D3 · Linked to <a href="research.html">my research on privacy labels</a> · <span id="status">Loading data…</span></p>
+  <h1>I built a decoy server to catch hackers, then studied what they did</h1>
+  <p class="dek">A honeypot is a fake server that exists only to be attacked. Here you can see what 611 real break-ins looked like: almost all were bots that checked the machine, then tried to plant a backdoor.</p>
+  <div class="start" id="start">
+   <p class="startq">New here? Pick one:</p>
+   <div class="startbtns">
+    <button type="button" class="cta" id="ctaTour">Take the 1-minute tour</button>
+    <a class="cta alt" href="#insights">Just show me the findings</a>
+    <a class="cta alt" href="#built">What did I build?</a>
+   </div>
+  </div>
+  <p class="by">By <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · <span id="status">Loading data…</span></p>
  </div>
  </header>
 <nav aria-label="Site" id="sitenav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Back to top: Honeypot project">Honeypot <small>attack analysis</small></a>
   <div class="tabs" data-set="a"><a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><button type="button" class="swap" data-to="b">Later sections &rsaquo;</button></div>
   <div class="tabs" data-set="b" hidden><button type="button" class="swap" data-to="a">&lsaquo; Earlier sections</button><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a></div>
+  <button type="button" class="navtour" id="navTour">Take the tour</button>
  </div></nav>
 
 <main>
+ <section id="built" class="panel"><div class="wrap">
+  <h2>What I built</h2>
+  <div class="mine">
+   <div><b>1. Two fake servers</b><p>I wrote a decoy SSH server and a fake router login page in Python. They refuse every login, run nothing an attacker sends, and log each attempt.</p></div>
+   <div><b>2. A safe, private pipeline</b><p>I locked the honeypot in Docker and wrote the script that masks IP addresses and hides passwords before any data is published.</p></div>
+   <div><b>3. This site and its research</b><p>I designed the dashboard, replays and report, and tied them to my privacy-label research with a label that is checked against the published files.</p></div>
+  </div>
+  <p class="small">The 611 real attacks come from a public research dataset (Hugging Face, CC BY 4.0). My own honeypot was tested only on my own computer.</p>
+ </div></section>
  <div class="wrap"><div class="kpis" id="kpis"></div></div>
 
  <section id="insights"><div class="wrap">
-  <h2>Four findings from the data</h2>
-  <p class="lede">What an analyst would tell a security team, and what they should do about it. Every number is computed from the dataset by the pipeline. <a href="report.html">Read the full one-page threat report</a>.</p>
+  <div class="inshead">
+   <div><h2>Four findings from the data</h2>
+   <p class="lede">What an analyst would tell a security team, and what they should do about it. Every number is computed from the dataset by the pipeline. <a href="report.html">Read the full one-page threat report</a>.</p>
+   </div>
+   <aside class="callout" role="note" aria-label="Note about countries"><b>About the countries</b><p>Where a finding mentions countries, they show where attacking addresses are registered, not who is behind them.</p><a href="#geoh">See the limits of geolocation</a></aside>
+  </div>
   <div class="finds" id="finds"></div>
  </div></section>
 
@@ -187,8 +244,9 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
     <svg id="map" class="globe" role="img" aria-label="Rotating 3D globe of attack sessions by country. Drag to spin."></svg>
     <div class="scale"><span>Fewer sessions</span><i></i><span>More</span><span id="dotKey">· red circles sized by sessions</span></div></div>
    <div><h3>Top countries</h3><div class="rows" id="countries"></div>
+    <p class="geonote"><b>Approximate, not attribution.</b> A country is only where an IP address is registered; attackers use VPNs and hacked machines. <a href="#geoh">Why</a></p>
     <div class="live"><div class="livehead"><h3>Attack replay</h3><button id="play" aria-pressed="false">Play</button></div>
-     <p class="small">Replays all <span id="feedN"></span> captured sessions in time order, sped up. Each one pings its country on the map.</p>
+     <p class="small">Replays all <span id="feedN"></span> captured sessions in time order, sped up. Each one pings its country on the map. Countries are approximate: they show where an address is registered, not who the attacker is.</p>
      <ol id="feed" aria-live="off"></ol></div></div>
   </div>
   <aside class="geo" aria-labelledby="geoh"><h3 id="geoh">Limits of geolocation</h3>
@@ -207,7 +265,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   <div class="axis"><span id="wFirst"></span><span id="wLast"></span></div>
  </div></section>
 
- <section id="what" class="panel"><div class="wrap">
+ <section id="what" data-deep class="panel"><div class="wrap">
   <h2>Once inside, bots set up shop</h2>
   <p class="lede">Each session was classified by what the attacker did after logging in.</p>
   <div class="two">
@@ -221,7 +279,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   </div>
  </div></section>
 
- <section id="commands"><div class="wrap">
+ <section id="commands" data-deep><div class="wrap">
   <h2>The commands they typed, explained</h2>
   <p class="lede">The most common commands, counted once per session. Secrets and keys were redacted by the dataset publisher.</p>
   <div class="scroll"><table class="stack cmd"><thead><tr><th>Command</th><th>What it does</th><th>Sessions</th></tr></thead><tbody id="cmds"></tbody></table></div>
@@ -250,14 +308,14 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   </div>
  </div></section>
 
- <section id="mitre"><div class="wrap">
+ <section id="mitre" data-deep><div class="wrap">
   <h2>Mapped to MITRE ATT&amp;CK</h2>
   <p class="lede">MITRE ATT&amp;CK is the industry's shared catalogue of attacker techniques. Mapping behaviour to it lets defenders compare attacks and pick detections. Number of sessions showing each technique:</p>
   <div class="rows" id="mitreRows"></div>
  </div></section>
 
 
- <section id="research"><div class="wrap">
+ <section id="research" data-deep><div class="wrap">
   <h2>What the research says</h2>
   <p class="lede">Four peer-reviewed IEEE papers that shaped this project, from the idea of a honeypot to using AI to run one.</p>
   <div class="papers">
@@ -279,14 +337,14 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
     <p class="link"><b>In my project:</b> my SSH honeypot is also built on Paramiko. An LLM-driven shell is a natural next version.</p></article>
   </div>
  </div></section>
- <section id="lab" class="panel"><div class="wrap">
+ <section id="lab" data-deep class="panel"><div class="wrap">
   <h2>My honeypot, tested in a lab</h2>
   <p class="lede" id="labLede">I wrote a fake SSH server and a fake web admin login in Python. They accept no one and log every attempt. I tested them by running a brute-force bot simulator against them on my own computer.</p>
   <div class="lab" id="labGrid"></div>
   <p class="note">Lab data: these attempts come from my own simulator, run against my own machine, not from real attackers.</p>
  </div></section>
 
- <section id="how"><div class="wrap">
+ <section id="how" data-deep><div class="wrap">
   <h2>How it works</h2>
   <p class="lede">From a decoy server to this page in four steps. All of the code is <a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj">on GitHub</a>.</p>
   <p class="archhint">Swipe sideways to see the whole diagram →</p><div class="archwrap" tabindex="0" role="group" aria-label="Architecture diagram (scrolls sideways on small screens)"><img class="arch" src="architecture.svg" alt="Isometric architecture: a hooded attacker, a honey pot decoy in a Docker container with fake SSH and web honeypots and optional Cowrie writes JSON logs; a Python pipeline merges them with the public Hugging Face dataset, anonymises and summarises into summary.json; the D3 dashboard hosted on Netlify reads it."></div>
@@ -298,7 +356,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   </div>
  </div></section>
 
- <section id="privacy" class="panel"><div class="wrap">
+ <section id="privacy" data-deep class="panel"><div class="wrap">
   <h2>The other side: privacy</h2>
   <p class="lede">A honeypot collects data from strangers: IP addresses, passwords, commands. My research on app privacy labels asks whether people can trust what a system says about their data. So I gave the honeypot a label of its own and designed it with that research.</p>
   <div class="papers">
@@ -307,7 +365,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   </div>
  </div></section>
 
- <section id="safety"><div class="wrap">
+ <section id="safety" data-deep><div class="wrap">
   <h2>Kept safe and legal</h2>
   <ul class="safe">
    <li>The honeypot runs in a locked-down Docker container: non-root user, read-only filesystem, every Linux capability dropped, memory and process limits.</li>
@@ -318,6 +376,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
    <li>The attack simulator refuses any target except my own machine.</li>
   </ul>
  </div></section>
+<div class="deepbar" id="deepbar"><div class="wrap"><p>That is the short version. The rest covers attacker behaviour, commands, MITRE ATT&amp;CK, the research papers, my lab tests, the build and the safety rules.</p><button type="button" id="showAll">Show the full deep-dive</button></div></div>
 </main>
 
 <footer><div class="wrap">
@@ -437,7 +496,7 @@ function pickReplay(i) {
   const r = S.replays[i];
   $('#aSub').textContent = r.country;
   $('#scap').innerHTML = `Press Play to watch the ${r.protocol.toUpperCase()} connection open.`;
-  $('#rmeta').textContent = `${r.protocol.toUpperCase()} session from ${r.country} · ${r.client} · ${r.duration}s · ${r.start.slice(0, 10)}`;
+  $('#rmeta').textContent = `${r.protocol.toUpperCase()} session from ${r.country} (approx., by IP registration) · ${r.client} · ${r.duration}s · ${r.start.slice(0, 10)}`;
   $('#rlog').innerHTML = `<div style="color:#9fb0b9"># attacker logged in. ${r.steps.length} commands follow. Press Play.</div>`;
   $('#rnow').innerHTML = `<h3>${esc(r.title)}</h3><p>The dataset classed this session as <b>${esc(r.label)}</b> and tagged ${r.session_techniques.length} ATT&amp;CK techniques for it as a whole.</p>`;
   $('#rcount').textContent = `0 / ${r.steps.length}`;
@@ -622,9 +681,22 @@ Promise.all([load('data/summary.json', 'summary'), load('data/countries-110m.jso
 /* Nav shows the first set of tabs at the top and the later set once the reader scrolls to those sections; the button swaps by hand. No storage. */
 (()=>{const nav=document.getElementById('sitenav'),sets={a:nav.querySelector('[data-set=a]'),b:nav.querySelector('[data-set=b]')};
 const show=k=>{sets.a.hidden=k!=='a';sets.b.hidden=k!=='b'};
-let last='a';const auto=()=>{const lab=document.getElementById('lab');const k=lab&&lab.getBoundingClientRect().top<innerHeight*.5?'b':'a';if(k!==last){last=k;show(k)}};
+let last='a';const auto=()=>{const lab=document.getElementById('lab');const k=lab&&lab.offsetParent&&lab.getBoundingClientRect().top<innerHeight*.5?'b':'a';if(k!==last){last=k;show(k)}};
 nav.addEventListener('click',e=>{const b=e.target.closest('.swap');if(b)show(b.dataset.to)});
 addEventListener('scroll',auto,{passive:true});auto()})();
+</script>
+<script>
+/* Short view first: deep-dive sections stay hidden until asked for, a link points at one, or the tour starts. No storage. */
+(()=>{const b=document.body;b.classList.add('simple');
+const hd=document.querySelector('header'),sc=()=>b.classList.toggle('scrolled',hd.getBoundingClientRect().bottom<0);addEventListener('scroll',sc,{passive:true});sc();
+const all=()=>{if(!b.classList.contains('simple'))return;b.classList.remove('simple');const h=location.hash&&document.querySelector(location.hash);if(h)h.scrollIntoView()};
+const deep=id=>id&&document.getElementById(id)?.hasAttribute('data-deep');
+document.getElementById('showAll').onclick=all;
+document.getElementById('ctaTour').onclick=document.getElementById('navTour').onclick=()=>document.querySelector('.fx-pill')?.click();
+addEventListener('hashchange',()=>{if(deep(location.hash.slice(1)))all()});
+if(deep(location.hash.slice(1)))all();
+new MutationObserver(()=>{if(b.classList.contains('tour-on'))all()}).observe(b,{attributes:true,attributeFilter:['class']});
+})();
 </script>
 </body>
 </html>
