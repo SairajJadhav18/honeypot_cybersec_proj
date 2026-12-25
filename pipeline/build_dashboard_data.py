@@ -22,6 +22,8 @@ from datetime import datetime
 
 import pycountry
 
+import extra_datasets
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data/raw/cowrie_sample_sessions.jsonl"
 LOCAL_LOG = ROOT / "logs/events.jsonl"
@@ -365,6 +367,14 @@ if __name__ == "__main__":
     summary["insights"] = build_insights(rows)
     summary["replays"] = build_replays(rows)
     summary["feed"] = build_feed(rows)
+    # Second public dataset (CC0). If its raw files aren't downloaded, keep the last published summary.
+    more = extra_datasets.build()
+    if more is None and OUT.exists():
+        more = json.loads(OUT.read_text(encoding="utf-8")).get("more")
+        print("Second dataset not downloaded: kept the previous summary of it" if more else "Second dataset not downloaded")
+    if more:
+        summary["more"] = more
+        summary["kpis"]["sessions_all"] = summary["kpis"]["sessions"] + more["sessions"]
     summary["local"] = summarise_local(LOCAL_LOG)
     summary["generated"] = datetime.now().isoformat(timespec="seconds")
     OUT.parent.mkdir(parents=True, exist_ok=True)

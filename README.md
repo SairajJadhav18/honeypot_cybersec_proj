@@ -7,7 +7,7 @@ A beginner-built cybersecurity project, made to learn from and to show:
 - **A honeypot I wrote in Python**: a fake SSH server and a fake web admin login that look real, reject every login, and log every attempt as JSON.
 - **Cowrie** (optional, one command): the industry-standard SSH/Telnet honeypot, run alongside mine, with its logs merged into the same pipeline.
 - **A hardened Docker setup**: non-root, read-only, all Linux capabilities dropped, bound to localhost only.
-- **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0).
+- **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0), plus 2,318 terminal sessions from a second one (Hugging Face, CC0): 2,929 in total.
 - **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: a draggable 3D globe with a live attack replay, four data-backed findings, a step-by-step attacker session replay, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
 - **Day and night forest themes, a parallax forest, a guided tour and a scripted help chat** (the theme choice is kept in this tab only, via session storage; no cookies, no third-party requests; see lesson 17).
 - **A privacy label for the honeypot**, designed with my usable-privacy research on app store privacy labels and **checked by code** against what the site actually publishes.
@@ -82,6 +82,6 @@ It is also linked to my own research, *Can you trust this app? Privacy labels an
 The honeypot never executes attacker input, is reachable only from this computer, and runs in a locked-down container. The simulator refuses any target but `127.0.0.1`. Published data contains no full IPs, and no passwords except well-known defaults; `pipeline/check_privacy_label.py` verifies this on every build.
 
 ## Credits
-- Attack data: [Cowrie SSH/Telnet Honeypot, AI-Ready Attack Sessions (free sample)](https://huggingface.co/datasets/elsiddik/cowrie-honeypot-ai-sample) by Elsiddik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Attack data: [Cowrie SSH/Telnet Honeypot, AI-Ready Attack Sessions (free sample)](https://huggingface.co/datasets/elsiddik/cowrie-honeypot-ai-sample) by Elsiddik, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Second dataset: [Cowrie Honeypot TTY Sessions](https://huggingface.co/datasets/ffatty/cowrie-honeypot-tty-sessions) by ffatty, [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) ([Zenodo](https://doi.org/10.5281/zenodo.24985742)).
 - Map: Natural Earth via [world-atlas](https://github.com/topojson/world-atlas). Charts: [D3](https://d3js.org) and [topojson-client](https://github.com/topojson/topojson-client) (ISC licence).
 - Fonts: [Inter](https://github.com/rsms/inter) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), SIL Open Font License 1.1, self-hosted in `docs/vendor/fonts/`.

@@ -18,7 +18,8 @@
   "hosting": 119,
   "ssh_key": 148,
   "downloads": 237,
-  "commands": 4429
+  "commands": 4429,
+  "sessions_all": 2929
  },
  "daily": [
   {
@@ -5639,5 +5640,233 @@
    }
   ]
  },
- "generated": "2026-12-15T19:30:09"
+ "generated": "2026-12-15T19:30:09",
+ "more": {
+  "source": {
+   "name": "Cowrie Honeypot TTY Sessions",
+   "author": "ffatty",
+   "url": "https://huggingface.co/datasets/ffatty/cowrie-honeypot-tty-sessions",
+   "license": "CC0 1.0",
+   "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "doi": "https://doi.org/10.5281/zenodo.24985742",
+   "note": "Terminal recordings only: no country, protocol or login data. The publisher left attacker IPs, URLs and typed passwords in the raw files, so none of those are used here: only counts are published."
+  },
+  "sessions": 2318,
+  "first": "2026-04-12",
+  "last": "2026-07-01",
+  "days": 81,
+  "daily": [
+   {
+    "d": "2026-04-12",
+    "n": 18
+   },
+   {
+    "d": "2026-04-13",
+    "n": 1
+   },
+   {
+    "d": "2026-04-16",
+    "n": 1
+   },
+   {
+    "d": "2026-04-19",
+    "n": 4
+   },
+   {
+    "d": "2026-04-20",
+    "n": 1
+   },
+   {
+    "d": "2026-05-13",
+    "n": 6
+   },
+   {
+    "d": "2026-05-14",
+    "n": 77
+   },
+   {
+    "d": "2026-05-15",
+    "n": 1
+   },
+   {
+    "d": "2026-05-16",
+    "n": 1
+   },
+   {
+    "d": "2026-05-18",
+    "n": 2
+   },
+   {
+    "d": "2026-05-21",
+    "n": 82
+   },
+   {
+    "d": "2026-05-22",
+    "n": 265
+   },
+   {
+    "d": "2026-05-23",
+    "n": 239
+   },
+   {
+    "d": "2026-05-24",
+    "n": 230
+   },
+   {
+    "d": "2026-05-25",
+    "n": 319
+   },
+   {
+    "d": "2026-05-26",
+    "n": 504
+   },
+   {
+    "d": "2026-05-27",
+    "n": 174
+   },
+   {
+    "d": "2026-05-28",
+    "n": 116
+   },
+   {
+    "d": "2026-05-29",
+    "n": 121
+   },
+   {
+    "d": "2026-05-31",
+    "n": 5
+   },
+   {
+    "d": "2026-06-01",
+    "n": 15
+   },
+   {
+    "d": "2026-06-02",
+    "n": 19
+   },
+   {
+    "d": "2026-06-03",
+    "n": 1
+   },
+   {
+    "d": "2026-06-28",
+    "n": 10
+   },
+   {
+    "d": "2026-06-29",
+    "n": 17
+   },
+   {
+    "d": "2026-06-30",
+    "n": 45
+   },
+   {
+    "d": "2026-07-01",
+    "n": 44
+   }
+  ],
+  "categories": [
+   {
+    "name": "Password change",
+    "n": 2241,
+    "help": "Logs in, then pipes a new password into passwd or chpasswd so the real owner is locked out.",
+    "id": "T1098",
+    "tech": "Account Manipulation"
+   },
+   {
+    "name": "Reconnaissance",
+    "n": 30,
+    "help": "Looks around: OS, CPU, users, processes, to decide if the machine is worth using.",
+    "id": "T1082",
+    "tech": "System Information Discovery"
+   },
+   {
+    "name": "Network probe, not a shell",
+    "n": 16,
+    "help": "Sends web, SIP or other protocol text, or a binary blob, to the SSH port: a scanner, not a person.",
+    "id": "T1595",
+    "tech": "Active Scanning"
+   },
+   {
+    "name": "Other commands",
+    "n": 12,
+    "help": "Typed something our rules could not place.",
+    "id": "",
+    "tech": ""
+   },
+   {
+    "name": "Connected, typed nothing",
+    "n": 11,
+    "help": "Logged in and left without typing anything.",
+    "id": "",
+    "tech": ""
+   },
+   {
+    "name": "Download and run",
+    "n": 8,
+    "help": "Fetches a file with curl or wget and runs it.",
+    "id": "T1105",
+    "tech": "Ingress Tool Transfer"
+   }
+  ],
+  "password_change": {
+   "n": 2241,
+   "share": 96.7,
+   "chpasswd": 574,
+   "passwd": 1667,
+   "runs_bash": 1408
+  },
+  "commands": [
+   {
+    "cmd": "echo SHELL_TEST",
+    "n": 3,
+    "help": "Checks that the shell runs commands and answers."
+   },
+   {
+    "cmd": "cd ~",
+    "n": 3,
+    "help": ""
+   },
+   {
+    "cmd": "uname -a",
+    "n": 2,
+    "help": "Asks which OS and CPU type this is."
+   },
+   {
+    "cmd": "/bin/busybox TEST",
+    "n": 2,
+    "help": "Checks for BusyBox, the toolbox on most routers and IoT devices."
+   },
+   {
+    "cmd": "ifconfig",
+    "n": 1,
+    "help": "Reads the network setup."
+   },
+   {
+    "cmd": "top",
+    "n": 1,
+    "help": "Looks at running processes and CPU load."
+   },
+   {
+    "cmd": "echo Hi | cat -n",
+    "n": 1,
+    "help": ""
+   },
+   {
+    "cmd": "w",
+    "n": 1,
+    "help": "Lists who else is logged in: is anyone watching?"
+   },
+   {
+    "cmd": "cat /proc/cpuinfo",
+    "n": 1,
+    "help": "Reads the CPU model and core count."
+   },
+   {
+    "cmd": "uname",
+    "n": 1,
+    "help": "Asks which OS and CPU type this is."
+   }
+  ]
+ }
 }
