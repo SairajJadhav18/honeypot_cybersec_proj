@@ -186,11 +186,12 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em}}
 /* Trap meter: small side card, visible on landing, fades out once you scroll. */
-.trap{position:fixed;right:20px;top:200px;width:176px;z-index:30;background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:8px;box-shadow:0 8px 22px rgba(5,16,10,.18);padding:12px 14px;text-align:center;text-decoration:none;color:var(--ink);transition:opacity .35s,transform .35s}
-.trap.gone{opacity:0;transform:translateX(16px);pointer-events:none}
-.trap svg{width:64px;height:64px;display:block;margin:0 auto 4px}
-.trap .jar{fill:none;stroke:var(--ink);stroke-width:2}
-.trap .honey{fill:var(--red);opacity:.85}
+.trap{position:fixed;left:20px;top:50%;margin-top:-130px;width:176px;z-index:30;background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:8px;box-shadow:0 8px 22px rgba(5,16,10,.18);padding:12px 14px;text-align:center;text-decoration:none;color:var(--ink);transition:opacity .35s,transform .35s}
+.trap.gone{opacity:0;transform:translateX(-16px);pointer-events:none}
+.trap svg{width:112px;height:auto;display:block;margin:0 auto 6px}
+.trap .cell{fill:var(--panel);stroke:var(--rule);stroke-width:1;transition:fill .12s}
+.trap .cell.on{fill:#f2a900;stroke:#b87400}
+.trap .cell.lid{fill:var(--ink);stroke:var(--ink);opacity:.85}
 .trap b{display:block;font:600 28px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
 .trap small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
 .trap em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--slate);margin-top:6px}
@@ -204,9 +205,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 </head>
 <body>
 <a class="trap" id="trap" href="#insights" aria-label="Trap meter: attack sessions in the dataset. Jump to the findings." hidden>
- <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="jarc"><path d="M16 22h32v28a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z"/></clipPath></defs>
-  <rect class="honey" id="trapFill" x="14" y="58" width="36" height="40" clip-path="url(#jarc)"/>
-  <path class="jar" d="M16 22h32v28a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="none"/><rect class="jar" x="13" y="14" width="38" height="8" rx="2"/></svg>
+ <svg id="trapPot" viewBox="0 0 120 134" aria-hidden="true"></svg>
  <b id="trapNum">0</b><small>attack sessions trapped in this public dataset</small><em>See the findings &darr;</em>
 </a>
 <header id="top">
@@ -438,9 +437,18 @@ function render() {
   ].map(([v, l, hot]) => `<div class="kpi"><b class="${hot ? 'hot' : ''}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
   (function(){
     const t=$('#trap');if(!t)return;t.hidden=false;
-    const n=k.sessions,num=$('#trapNum'),fill=$('#trapFill'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-    const set=f=>{num.textContent=fmt(Math.round(n*f));fill.setAttribute('y',58-36*f)};
-    if(still)set(1);else{const t0=performance.now(),d=2200,step=now=>{const f=Math.min(1,(now-t0)/d);set(1-Math.pow(1-f,3));if(f<1)requestAnimationFrame(step)};set(0);requestAnimationFrame(step)}
+    const n=k.sessions,num=$('#trapNum'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    // Honey pot drawn as a honeycomb: hexagon cells inside a pot outline fill from the bottom up.
+    const pot=$('#trapPot'),R=8.6,W=R*Math.sqrt(3),cells=[],ns='http://www.w3.org/2000/svg';
+    const half=y=>y<13?30:Math.max(22,54*Math.sqrt(Math.max(0,1-((y-88)/52)**2)));
+    for(let row=0,y=8;y<128;row++,y+=R*1.5)for(let x=(row%2?W/2:0)+W/2;x<120;x+=W){
+      const lid=y<13,h=half(y);if(y<125&&Math.abs(x-60)<=h-(lid?0:2)&&half(y+R*.5)>0){
+        const c=document.createElementNS(ns,'polygon');
+        c.setAttribute('points',[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i-30);return(x+R*.93*Math.cos(a)).toFixed(1)+','+(y+R*.93*Math.sin(a)).toFixed(1)}).join(' '));
+        c.setAttribute('class',lid?'cell lid':'cell');pot.appendChild(c);if(!lid)cells.push({c,y})}}
+    cells.sort((a,b)=>b.y-a.y);
+    const set=f=>{num.textContent=fmt(Math.round(n*f));const on=Math.round(cells.length*f);cells.forEach((o,i)=>o.c.classList.toggle('on',i<on))};
+    if(still)set(1);else{const t0=performance.now(),d=2600,step=now=>{const f=Math.min(1,(now-t0)/d);set(1-Math.pow(1-f,3));if(f<1)requestAnimationFrame(step)};set(0);requestAnimationFrame(step)}
     const chk=()=>t.classList.toggle('gone',scrollY>innerHeight*0.35);addEventListener('scroll',chk,{passive:true});chk();
   })();
 
