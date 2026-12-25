@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Honey pot design options</title>
+<style>
+body{margin:0;background:#f4f1e8;color:#15191d;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 20px}
+h1{font:600 30px Georgia,serif;margin:0 0 4px}p.s{color:#555;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#fff;border:1px solid #d8d2c0;border-top:4px solid #e3120b;border-radius:8px;padding:14px;text-align:center}
+.card h2{font:600 17px Georgia,serif;margin:0}.card small{display:block;color:#666;font-size:13px;margin-bottom:8px}
+svg{width:100%;max-width:170px;height:auto}
+.cell{fill:#ece7d8;stroke:#d3ccb6;stroke-width:1}.cell.on{fill:#f2a900;stroke:#c98200}
+.n{font:600 26px Georgia,serif;margin-top:4px}
+.ctl{margin:20px 0 0;display:flex;gap:12px;align-items:center}input{flex:1}
+</style></head><body><main>
+<h1>Honey pot design options</h1>
+<p class="s">Four flat takes on the trap meter. Each fills from the bottom with honey as it counts to 611. Drag the slider to see them fill.</p>
+<div class="grid" id="g"></div>
+<div class="ctl"><label for="r">Fill</label><input id="r" type="range" min="0" max="100" value="70"><output id="o">70%</output></div>
+</main>
+<script>
+const ns='http://www.w3.org/2000/svg',R=10,W=R*Math.sqrt(3),INK='#15191d',AM='#f2a900',BR='#b87400';
+const hex=(x,y,r,rot=-30)=>[0,1,2,3,4,5].map(i=>{const a=Math.PI/180*(60*i+rot);return(x+r*Math.cos(a)).toFixed(1)+','+(y+r*Math.sin(a)).toFixed(1)}).join(' ');
+const bee=(x,y,k=1.2)=>`<g transform="translate(${x} ${y}) scale(${k})"><ellipse cx="-6" cy="-9" rx="6" ry="3.5" transform="rotate(-25 -6 -9)" fill="#fff" fill-opacity=".9"/><ellipse cx="6" cy="-9" rx="6" ry="3.5" transform="rotate(25 6 -9)" fill="#fff" fill-opacity=".9"/><ellipse cy="2" rx="8.5" ry="10" fill="${AM}"/><rect x="-8.5" y="-1" width="17" height="3" fill="${INK}"/><rect x="-7.5" y="5" width="15" height="3" fill="${INK}"/></g>`;
+const bricks=(x0,n,w,y,h)=>`<g stroke="${BR}" stroke-width="1.5" fill="${AM}">${Array.from({length:n},(_,i)=>`<rect x="${x0+i*(w+1)}" y="${y}" width="${w}" height="${h}" rx="3"/>`).join('')}</g>`;
+const D=[
+ {name:'A. Belly pot',note:'Classic honey pot: narrow neck, round belly, honeycomb lid, bee badge.',
+  body:'M52 54C52 80 6 100 6 160C6 205 40 223 80 223C120 223 154 205 154 160C154 100 108 80 108 54Z',
+  top:`<rect x="42" y="44" width="76" height="11" rx="5.5" fill="${AM}" stroke="${BR}" stroke-width="2"/>${bricks(46,4,17,27,17)}<polygon points="${hex(80,15,13)}" fill="${AM}" stroke="${BR}" stroke-width="2"/>`,
+  badge:`<polygon points="${hex(80,150,34,0)}" fill="${INK}" stroke="${AM}" stroke-width="2.5"/>${bee(80,150,1.3)}`},
+ {name:'B. Mason jar',note:'Straight-sided jar with a dark screw lid and a hexagon label.',
+  body:'M30 56H130C136 56 140 62 140 70V205C140 215 132 223 122 223H38C28 223 20 215 20 205V70C20 62 24 56 30 56Z',
+  top:`<rect x="24" y="30" width="112" height="26" rx="5" fill="${INK}"/><g stroke="#3a4048" stroke-width="2">${[40,54,68,82,96,110,124].map(x=>`<line x1="${x}" y1="34" x2="${x}" y2="52"/>`).join('')}</g>`,
+  badge:`<polygon points="${hex(80,145,36,0)}" fill="#fff" stroke="${INK}" stroke-width="3"/><polygon points="${hex(80,145,29,0)}" fill="none" stroke="${AM}" stroke-width="2"/>${bee(80,145,1.3)}`},
+ {name:'C. Hexagon jar',note:'The whole jar is one big hexagon, so the shape itself is the honeycomb cell.',
+  body:'M44 54H116L152 138L116 223H44L8 138Z',
+  top:`<rect x="36" y="38" width="88" height="16" rx="4" fill="${AM}" stroke="${BR}" stroke-width="2"/><polygon points="${hex(80,22,16)}" fill="${AM}" stroke="${BR}" stroke-width="2"/>`,
+  badge:`<polygon points="${hex(80,140,30,0)}" fill="${INK}" stroke="${AM}" stroke-width="2.5"/>${bee(80,140,1.1)}`},
+ {name:'D. Beehive skep',note:'Rounded hive dome with a hexagon knob and a dark entrance. Reads as bees first, honey second.',
+  body:'M28 223C10 190 18 120 48 82C60 66 70 58 80 54C90 58 100 66 112 82C142 120 150 190 132 223Z',
+  top:`<polygon points="${hex(80,34,14)}" fill="${AM}" stroke="${BR}" stroke-width="2"/>`,
+  badge:`<polygon points="${hex(80,190,22,0)}" fill="${INK}" stroke="${AM}" stroke-width="2.5"/><polygon points="${hex(80,118,26,0)}" fill="${INK}" stroke="${AM}" stroke-width="2.5"/>${bee(80,118,1.1)}`}
+];
+const cardsEl=document.getElementById('g'),sets=[];
+D.forEach((d,k)=>{
+ const card=document.createElement('div');card.className='card';
+ card.innerHTML=`<h2>${d.name}</h2><small>${d.note}</small><svg viewBox="0 0 160 232"><defs><clipPath id="c${k}"><path d="${d.body}"/></clipPath></defs><path d="${d.body}" fill="#ece7d8"/><g id="g${k}" clip-path="url(#c${k})"></g><path d="${d.body}" fill="none" stroke="${BR}" stroke-width="2.5"/>${d.top}${d.badge}</svg><div class="n" id="n${k}">0</div>`;
+ cardsEl.appendChild(card);
+ const g=card.querySelector('#g'+k),cells=[];
+ for(let row=0,y=44;y<235;row++,y+=R*1.5)for(let x=(row%2?W/2:0);x<170;x+=W){const c=document.createElementNS(ns,'polygon');c.setAttribute('points',hex(x,y,R*.93));c.setAttribute('class','cell');g.appendChild(c);cells.push({c,y})}
+ cells.sort((a,b)=>b.y-a.y);sets.push({cells,n:card.querySelector('#n'+k)});
+});
+const set=f=>{sets.forEach(s=>{const on=Math.round(s.cells.length*f);s.cells.forEach((o,i)=>o.c.classList.toggle('on',i<on));s.n.textContent=Math.round(611*f)});document.getElementById('o').textContent=Math.round(f*100)+'%'};
+const r=document.getElementById('r');r.oninput=()=>set(r.value/100);set(.7);
+</script></body></html>
