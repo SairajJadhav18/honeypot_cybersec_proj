@@ -167,6 +167,13 @@ ul.safe{padding-left:20px;margin:0}ul.safe li{margin-bottom:8px;max-width:70ch}
 .mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
 .mine b{font:600 19px/1.25 "Source Serif 4",Georgia,serif;display:block;margin-bottom:6px}.mine p{font-size:14px}
 .geonote{font-size:13px;border-left:3px solid var(--red);padding-left:10px;margin:14px 0 0;color:var(--ink)}
+.inshead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:28px;align-items:start;margin-bottom:8px}
+.callout{background:var(--bg);border:1px solid var(--rule);border-left:6px solid var(--red);padding:14px 16px;box-shadow:0 8px 22px rgba(5,16,10,.18);border-radius:0 8px 8px 0;font-size:14px}
+.callout b{display:flex;align-items:center;gap:8px;font:600 16px "Source Serif 4",Georgia,serif;margin-bottom:6px}
+.callout b::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--red);color:#fff;font:700 13px Inter,system-ui,sans-serif}
+.callout p{margin:0 0 8px;font-size:14px}
+.callout a{font-weight:600}
+@media(max-width:800px){.inshead{grid-template-columns:minmax(0,1fr);gap:12px}.callout{order:-1}}
 .deepbar{display:none;padding:28px 0;text-align:center;border-bottom:1px solid var(--rule)}
 body.simple .deepbar{display:block}
 body.simple [data-deep]{display:none}
@@ -220,9 +227,12 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
  <div class="wrap"><div class="kpis" id="kpis"></div></div>
 
  <section id="insights"><div class="wrap">
-  <h2>Four findings from the data</h2>
-  <p class="small geonote2">Where a finding mentions countries, they show where attacking addresses are registered, not who is behind them (see <a href="#geoh">limits of geolocation</a>).</p>
-  <p class="lede">What an analyst would tell a security team, and what they should do about it. Every number is computed from the dataset by the pipeline. <a href="report.html">Read the full one-page threat report</a>.</p>
+  <div class="inshead">
+   <div><h2>Four findings from the data</h2>
+   <p class="lede">What an analyst would tell a security team, and what they should do about it. Every number is computed from the dataset by the pipeline. <a href="report.html">Read the full one-page threat report</a>.</p>
+   </div>
+   <aside class="callout" role="note" aria-label="Note about countries"><b>About the countries</b><p>Where a finding mentions countries, they show where attacking addresses are registered, not who is behind them.</p><a href="#geoh">See the limits of geolocation</a></aside>
+  </div>
   <div class="finds" id="finds"></div>
  </div></section>
 
