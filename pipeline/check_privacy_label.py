@@ -32,7 +32,7 @@ IPV6 = re.compile(r"(?<![0-9A-Fa-f:])((?:[0-9A-Fa-f]{1,4}:){2,7}[0-9A-Fa-f]{1,4}
 # Things a page can make the browser fetch: scripts, stylesheets, images, frames, fonts.
 LOADS = re.compile(r"<(?:script|link|img|iframe|source|video|audio)\b[^>]*?(?:src|href)\s*=\s*[\"'](https?:)?//", re.I)
 CSS_URL = re.compile(r"url\(\s*[\"']?(https?:)?//", re.I)
-TRACKING = re.compile(r"document\.cookie|localStorage|sessionStorage|indexedDB|navigator\.sendBeacon|gtag\(|"
+TRACKING = re.compile(r"document\.cookie|localStorage|indexedDB|navigator\.sendBeacon|gtag\(|"
                       r"google-analytics|googletagmanager|plausible|matomo|hotjar|clarity\.ms", re.I)
 SCRIPTS = re.compile(r"<script\b[^>]*>.*?</script>", re.I | re.S)  # only code can track, not page text
 
@@ -81,7 +81,11 @@ def main() -> int:
           [f"{name}: external url() in CSS" for name, text in {**pages, **css}.items() if CSS_URL.search(text)])
 
     own_js = {p.name: p.read_text(encoding="utf-8") for p in DOCS.glob("*.js")}  # our scripts (not vendor/ libraries)
-    claim("No cookies, local storage, analytics or tracking scripts",
+    # The one allowed exception: the day/night choice in sessionStorage (this tab only, cleared on close).
+    SESSION = re.compile(r"sessionStorage(?!\.(?:getItem|setItem)\(\s*(?:KEY|[\"']forest-theme[\"'])\s*[,)])")
+    claim("No cookies, local storage, analytics or tracking scripts; the only session storage is the day/night choice",
+          [f"{name}: sessionStorage used for something other than the theme" for name, js in own_js.items() if SESSION.search(js)] +
+          [f"{name}: sessionStorage in page script" for name, html in pages.items() if "sessionStorage" in " ".join(SCRIPTS.findall(html))] +
           [f"{name}: uses {m.group(0)}" for name, html in pages.items()
            for m in [TRACKING.search(" ".join(SCRIPTS.findall(html)))] if m] +
           [f"{name}: uses {m.group(0)}" for name, js in own_js.items() for m in [TRACKING.search(js)] if m])

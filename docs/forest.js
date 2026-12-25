@@ -1,6 +1,7 @@
 /* Forest theme, parallax, guided tour and scripted chat for every page.
    Privacy rules this file keeps (pipeline/check_privacy_label.py tests them):
-   - nothing is stored on your device: the day/night choice travels in the page address (?theme=...)
+   - the only thing stored is your day/night choice, in session storage under the key 'forest-theme': it lives in this tab
+     only and the browser deletes it when the tab closes. No cookies, no local storage, nothing sent anywhere.
    - nothing is sent anywhere: the chat is a list of written answers matched by keywords in your browser
    - it never fetches from another website (links in chat answers are plain links you may click)
    Lesson: lessons/17-forest-theme-tour-and-chat.md */
@@ -13,7 +14,11 @@ const q = new URLSearchParams(location.search);
 
 /* ================= theme: day forest = light, night forest = dark ================= */
 const THEME_IDS = {day: 'light', night: 'dark'};
+const KEY = 'forest-theme';   // the one session-storage key this site uses (the checker enforces that)
+const saved = () => { try { return sessionStorage.getItem(KEY); } catch (e) { return null; } };
+const save = t => { try { sessionStorage.setItem(KEY, t === 'dark' ? 'night' : 'day'); } catch (e) { /* storage blocked: the page address still carries the choice */ } };
 let theme = q.get('theme') === 'night' ? 'dark' : q.get('theme') === 'day' ? 'light'
+  : saved() === 'night' ? 'dark' : saved() === 'day' ? 'light'
   : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 root.setAttribute('data-theme', theme);   // set before the page paints, so there is no flash
 
@@ -31,7 +36,7 @@ function carryTheme() {   // keep the choice when you follow a link to another p
   const u = new URL(location.href); u.searchParams.set('theme', t); history.replaceState(null, '', u);
 }
 function setTheme(t) {
-  theme = t; root.setAttribute('data-theme', t);
+  theme = t; root.setAttribute('data-theme', t); save(t);
   for (const b of document.querySelectorAll('.fx-theme button')) b.setAttribute('aria-pressed', b.dataset.t === t);
   carryTheme();
 }
@@ -221,7 +226,6 @@ function buildTourEntry() {
   inv.addEventListener('click', e => { const a = e.target.closest('button')?.dataset.a; if (a === 'go') startTour(); if (a) inv.hidden = true; });
   document.body.append(inv);
   if (q.get('tour') === '1') setTimeout(startTour, 300);
-  else if (page === 'index' && !location.hash) setTimeout(() => { if (!tour) inv.hidden = false; }, 1500);
   addEventListener('keydown', e => {
     if (!tour || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
     if (e.key === 'ArrowRight') { tIdx >= tour.length - 1 ? finish() : showStep(tIdx + 1); }
@@ -263,7 +267,7 @@ const KB = [
   {q: 'What does the privacy label say?', k: ['privacy', 'label', 'collect', 'record', 'ip address', 'password', 'personal', 'gdpr'],
    a: () => '<p>The honeypot records IP addresses, usernames, passwords and commands, but this site publishes only counts, countries, masked IPs and well-known default passwords. A script checks every claim against the published files.</p>', go: ['privacy-label.html', 'Open the privacy label']},
   {q: 'Does this site track or store anything about me?', k: ['track', 'cookie', 'cookies', 'analytics', 'store', 'stored', 'tracking', 'spy', 'my data', 'you collect'],
-   a: () => '<p>No cookies, no analytics, nothing loaded from other sites. Your day or night choice is kept only in the page address. This chat runs entirely in your browser and what you type is never sent anywhere.</p>', go: ['privacy-label.html#glance', 'See the label']},
+   a: () => '<p>No cookies, no analytics, nothing loaded from other sites. Your day or night choice is remembered for this browser tab only (in session storage, which the browser clears when you close the tab), and also travels in the page address. This chat runs entirely in your browser and what you type is never sent anywhere.</p>', go: ['privacy-label.html#glance', 'See the label']},
   {q: 'What research is behind this?', k: ['research', 'paper', 'ieee', 'study', 'literature', 'poster', 'cowrie', 'spitzner'],
    a: () => '<p>Two things: four IEEE honeypot papers (shown on the dashboard) and my usable-privacy research on why people misread app privacy labels. The second drove the design of the honeypot label.</p>', go: ['research.html', 'Open the research page']},
   {q: 'How was it built?', k: ['built', 'build', 'tech', 'python', 'd3', 'stack', 'made', 'tools', 'how does', 'architecture', 'pipeline'],

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T23:16:11+00:00",
+ "checked": "2026-12-25T19:43:04+00:00",
  "script": "pipeline/check_privacy_label.py",
  "results": [
   {
@@ -18,7 +18,7 @@
    "problems": 0
   },
   {
-   "claim": "No cookies, local storage, analytics or tracking scripts",
+   "claim": "No cookies, local storage, analytics or tracking scripts; the only session storage is the day/night choice",
    "pass": true,
    "problems": 0
   },
