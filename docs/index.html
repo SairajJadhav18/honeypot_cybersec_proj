@@ -253,7 +253,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
    <div><div class="views" role="group" aria-label="Map view"><button id="vGlobe" aria-pressed="true">3D globe</button><button id="vFlat" aria-pressed="false">Flat map</button><span class="hint" id="hint">Drag to spin · hover a country</span></div>
     <svg id="map" class="globe" role="img" aria-label="Rotating 3D globe of attack sessions by country. Drag to spin."></svg>
     <div class="scale"><span>Fewer sessions</span><i></i><span>More</span><span id="dotKey">· red circles sized by sessions</span></div></div>
-   <div><h3>Top countries</h3><div class="rows" id="countries"></div>
+   <div><h3>Top countries</h3><p class="small" id="sampleNoteC"></p><div class="rows" id="countries"></div>
     <p class="geonote"><b>Approximate, not attribution.</b> A country is only where an IP address is registered; attackers use VPNs and hacked machines. <a href="#geoh">Why</a></p>
     <div class="live"><div class="livehead"><h3>Attack replay</h3><button id="play" aria-pressed="false">Play</button></div>
      <p class="small">Replays all <span id="feedN"></span> captured sessions in time order, sped up. Each one pings its country on the map. Countries are approximate: they show where an address is registered, not who the attacker is.</p>
@@ -454,7 +454,13 @@ function render() {
 
   $('#nCountries').textContent = k.countries; document.querySelectorAll('.geoN').forEach(e => e.textContent = fmt(k.sessions));
   const C = S.countries, cmax = C[0].n;
-  $('#countries').innerHTML = barRows(C.slice(0, 10), c => c.name, c => c.n, cmax);
+  // Top countries: a fresh random sample of the real sessions on every page load (no numbers are invented).
+  const SAMPLE = 400, pool = S.feed.map(f => f[2]);
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const tally = new Map(); pool.slice(0, SAMPLE).forEach(n => tally.set(n, (tally.get(n) || 0) + 1));
+  const topS = [...tally].map(([name, n]) => ({ name, n })).sort((a, b) => b.n - a.n || a.name.localeCompare(b.name)).slice(0, 10);
+  $('#countries').innerHTML = barRows(topS, c => c.name, c => c.n, topS[0].n);
+  $('#sampleNoteC').textContent = `Random sample of ${SAMPLE} of ${fmt(pool.length)} sessions. Refresh the page for another sample. The map and table show all ${fmt(pool.length)}.`;
   $('#ctable').innerHTML = C.map(c => `<tr><td>${esc(c.name)}</td><td>${esc(c.code)}</td><td class="num">${fmt(c.n)}</td></tr>`).join('');
 
   // weekly bars
