@@ -185,12 +185,30 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.8em}}
+/* Trap meter: small side card, visible on landing, fades out once you scroll. */
+.trap{position:fixed;right:20px;top:200px;width:176px;z-index:30;background:var(--bg);border:1px solid var(--rule);border-top:4px solid var(--red);border-radius:8px;box-shadow:0 8px 22px rgba(5,16,10,.18);padding:12px 14px;text-align:center;text-decoration:none;color:var(--ink);transition:opacity .35s,transform .35s}
+.trap.gone{opacity:0;transform:translateX(16px);pointer-events:none}
+.trap svg{width:64px;height:64px;display:block;margin:0 auto 4px}
+.trap .jar{fill:none;stroke:var(--ink);stroke-width:2}
+.trap .honey{fill:var(--red);opacity:.85}
+.trap b{display:block;font:600 28px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.trap small{display:block;font-size:12px;color:var(--muted);line-height:1.35;margin-top:2px}
+.trap em{display:block;font-style:normal;font-size:12px;font-weight:600;color:var(--slate);margin-top:6px}
+.trap:hover em{text-decoration:underline}
+@media(max-width:1199px){.trap{display:none}}
+@media(prefers-reduced-motion:reduce){.trap{transition:none}}
 </style>
 <link rel="stylesheet" href="forest.css">
 <script src="forest.js"></script>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<a class="trap" id="trap" href="#insights" aria-label="Trap meter: attack sessions in the dataset. Jump to the findings." hidden>
+ <svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="jarc"><path d="M16 22h32v28a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z"/></clipPath></defs>
+  <rect class="honey" id="trapFill" x="14" y="58" width="36" height="40" clip-path="url(#jarc)"/>
+  <path class="jar" d="M16 22h32v28a8 8 0 0 1-8 8H24a8 8 0 0 1-8-8z" fill="none"/><rect class="jar" x="13" y="14" width="38" height="8" rx="2"/></svg>
+ <b id="trapNum">0</b><small>attack sessions trapped in this public dataset</small><em>See the findings &darr;</em>
+</a>
 <header id="top">
  <div class="wrap top">
   <span class="tab">Honeypot project</span>
@@ -418,6 +436,13 @@ function render() {
     [fmt(k.downloads), 'sessions downloading tools or malware', 1],
     [pct(k.telnet, k.telnet + k.ssh), 'came in over Telnet'],
   ].map(([v, l, hot]) => `<div class="kpi"><b class="${hot ? 'hot' : ''}">${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  (function(){
+    const t=$('#trap');if(!t)return;t.hidden=false;
+    const n=k.sessions,num=$('#trapNum'),fill=$('#trapFill'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    const set=f=>{num.textContent=fmt(Math.round(n*f));fill.setAttribute('y',58-36*f)};
+    if(still)set(1);else{const t0=performance.now(),d=2200,step=now=>{const f=Math.min(1,(now-t0)/d);set(1-Math.pow(1-f,3));if(f<1)requestAnimationFrame(step)};set(0);requestAnimationFrame(step)}
+    const chk=()=>t.classList.toggle('gone',scrollY>innerHeight*0.35);addEventListener('scroll',chk,{passive:true});chk();
+  })();
 
   $('#nCountries').textContent = k.countries; document.querySelectorAll('.geoN').forEach(e => e.textContent = fmt(k.sessions));
   const C = S.countries, cmax = C[0].n;
