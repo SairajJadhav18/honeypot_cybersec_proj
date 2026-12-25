@@ -34,10 +34,21 @@ nav .wrap{display:flex;gap:20px;white-space:nowrap}
 nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:12px 0}
 nav a:hover{color:var(--red)}
 @media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
-nav .brand{font:600 17px "Source Serif 4",Georgia,serif;color:var(--ink);padding:0;max-width:0;overflow:hidden;opacity:0;margin-right:-20px;transition:max-width .3s,opacity .3s,margin .3s;display:flex;align-items:center;gap:8px}
+nav .brand{font:600 17px "Source Serif 4",Georgia,serif;color:var(--ink);padding:0 16px 0 0;flex:none;display:flex;align-items:center;gap:8px;border-right:1px solid var(--rule);margin-right:4px;transition:font-size .25s}
 nav .brand small{font:500 12px Inter,system-ui,sans-serif;color:var(--muted)}
-body.scrolled nav .brand{max-width:260px;opacity:1;margin-right:0;border-right:1px solid var(--rule);padding-right:16px}
 @media(max-width:600px){nav .brand small{display:none}}
+/* Big banner at the top, slim sticky bar once you scroll (NN/g: keep sticky headers short, shrink smoothly, keep only what helps navigation). */
+header .top{padding-block:40px 22px!important}
+header h1{font-size:clamp(28px,3.6vw,44px)!important;max-width:24ch!important}
+.dek{font-size:17px;margin-top:10px}
+.start{margin-top:16px}
+#sitenav .wrap{transition:padding .25s}
+#sitenav a,#sitenav .swap{transition:padding .25s,font-size .25s,color .2s}
+body.scrolled #sitenav .wrap{padding-block:4px!important}
+body.scrolled #sitenav a,body.scrolled #sitenav .swap{padding-block:5px!important;font-size:13px}
+body.scrolled nav .brand{font-size:15px}
+nav .navtour{display:none;flex:none;margin-left:auto;min-height:34px;padding:0 14px;font-size:13px;background:var(--red);border-color:var(--red);color:#fff;border-radius:8px}
+body.scrolled nav .navtour{display:block}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border-bottom:1px solid var(--rule)}
 .kpi{padding:18px 16px 18px 0;border-right:1px solid var(--rule)}
 .kpi:last-child{border-right:0}
@@ -188,6 +199,15 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   </div>
   <p class="by">By <a href="https://github.com/SairajJadhav18">SairajJadhav18</a> · <span id="status">Loading data…</span></p>
  </div>
+ </header>
+<nav aria-label="Site" id="sitenav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Back to top: Honeypot project">Honeypot <small>attack analysis</small></a>
+  <div class="tabs" data-set="a"><a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><button type="button" class="swap" data-to="b">Later sections &rsaquo;</button></div>
+  <div class="tabs" data-set="b" hidden><button type="button" class="swap" data-to="a">&lsaquo; Earlier sections</button><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a></div>
+  <button type="button" class="navtour" id="navTour">Take the tour</button>
+ </div></nav>
+
+<main>
  <section id="built" class="panel"><div class="wrap">
   <h2>What I built</h2>
   <div class="mine">
@@ -197,14 +217,6 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
   </div>
   <p class="small">The 611 real attacks come from a public research dataset (Hugging Face, CC BY 4.0). My own honeypot was tested only on my own computer.</p>
  </div></section>
- </header>
-<nav aria-label="Site" id="sitenav"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Back to top: Honeypot project">Honeypot <small>attack analysis</small></a>
-  <div class="tabs" data-set="a"><a href="#where">Where</a><a href="#when">When</a><a href="#what">What they did</a><a href="#insights">Findings</a><a href="#commands">Commands</a><a href="#replay">Replay</a><a href="#mitre">MITRE ATT&amp;CK</a><a href="#research">Research</a><button type="button" class="swap" data-to="b">Later sections &rsaquo;</button></div>
-  <div class="tabs" data-set="b" hidden><button type="button" class="swap" data-to="a">&lsaquo; Earlier sections</button><a href="#lab">My honeypot</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a></div>
- </div></nav>
-
-<main>
  <div class="wrap"><div class="kpis" id="kpis"></div></div>
 
  <section id="insights"><div class="wrap">
@@ -670,7 +682,7 @@ const hd=document.querySelector('header'),sc=()=>b.classList.toggle('scrolled',h
 const all=()=>{if(!b.classList.contains('simple'))return;b.classList.remove('simple');const h=location.hash&&document.querySelector(location.hash);if(h)h.scrollIntoView()};
 const deep=id=>id&&document.getElementById(id)?.hasAttribute('data-deep');
 document.getElementById('showAll').onclick=all;
-document.getElementById('ctaTour').onclick=()=>document.querySelector('.fx-pill')?.click();
+document.getElementById('ctaTour').onclick=document.getElementById('navTour').onclick=()=>document.querySelector('.fx-pill')?.click();
 addEventListener('hashchange',()=>{if(deep(location.hash.slice(1)))all()});
 if(deep(location.hash.slice(1)))all();
 new MutationObserver(()=>{if(b.classList.contains('tour-on'))all()}).observe(b,{attributes:true,attributeFilter:['class']});
