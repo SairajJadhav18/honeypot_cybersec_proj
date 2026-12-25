@@ -156,6 +156,7 @@ ul.safe{padding-left:20px;margin:0}ul.safe li{margin-bottom:8px;max-width:70ch}
 .startnote{font-size:13px;color:var(--muted);margin:10px 0 0}
 .mine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px}
 .mine b{font:600 19px/1.25 "Source Serif 4",Georgia,serif;display:block;margin-bottom:6px}.mine p{font-size:14px}
+.geonote{font-size:13px;border-left:3px solid var(--red);padding-left:10px;margin:14px 0 0;color:var(--ink)}
 .deepbar{display:none;padding:28px 0;text-align:center;border-bottom:1px solid var(--rule)}
 body.simple .deepbar{display:block}
 body.simple [data-deep]{display:none}
@@ -210,6 +211,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 
  <section id="insights"><div class="wrap">
   <h2>Four findings from the data</h2>
+  <p class="small geonote2">Where a finding mentions countries, they show where attacking addresses are registered, not who is behind them (see <a href="#geoh">limits of geolocation</a>).</p>
   <p class="lede">What an analyst would tell a security team, and what they should do about it. Every number is computed from the dataset by the pipeline. <a href="report.html">Read the full one-page threat report</a>.</p>
   <div class="finds" id="finds"></div>
  </div></section>
@@ -222,8 +224,9 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
     <svg id="map" class="globe" role="img" aria-label="Rotating 3D globe of attack sessions by country. Drag to spin."></svg>
     <div class="scale"><span>Fewer sessions</span><i></i><span>More</span><span id="dotKey">· red circles sized by sessions</span></div></div>
    <div><h3>Top countries</h3><div class="rows" id="countries"></div>
+    <p class="geonote"><b>Approximate, not attribution.</b> A country is only where an IP address is registered; attackers use VPNs and hacked machines. <a href="#geoh">Why</a></p>
     <div class="live"><div class="livehead"><h3>Attack replay</h3><button id="play" aria-pressed="false">Play</button></div>
-     <p class="small">Replays all <span id="feedN"></span> captured sessions in time order, sped up. Each one pings its country on the map.</p>
+     <p class="small">Replays all <span id="feedN"></span> captured sessions in time order, sped up. Each one pings its country on the map. Countries are approximate: they show where an address is registered, not who the attacker is.</p>
      <ol id="feed" aria-live="off"></ol></div></div>
   </div>
   <aside class="geo" aria-labelledby="geoh"><h3 id="geoh">Limits of geolocation</h3>
@@ -473,7 +476,7 @@ function pickReplay(i) {
   const r = S.replays[i];
   $('#aSub').textContent = r.country;
   $('#scap').innerHTML = `Press Play to watch the ${r.protocol.toUpperCase()} connection open.`;
-  $('#rmeta').textContent = `${r.protocol.toUpperCase()} session from ${r.country} · ${r.client} · ${r.duration}s · ${r.start.slice(0, 10)}`;
+  $('#rmeta').textContent = `${r.protocol.toUpperCase()} session from ${r.country} (approx., by IP registration) · ${r.client} · ${r.duration}s · ${r.start.slice(0, 10)}`;
   $('#rlog').innerHTML = `<div style="color:#9fb0b9"># attacker logged in. ${r.steps.length} commands follow. Press Play.</div>`;
   $('#rnow').innerHTML = `<h3>${esc(r.title)}</h3><p>The dataset classed this session as <b>${esc(r.label)}</b> and tagged ${r.session_techniques.length} ATT&amp;CK techniques for it as a whole.</p>`;
   $('#rcount').textContent = `0 / ${r.steps.length}`;
