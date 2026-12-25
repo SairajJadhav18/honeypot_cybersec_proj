@@ -95,6 +95,10 @@ def main() -> int:
           [f"{name}: {m.group(0)}" for name, js in own_js.items()
            for m in re.finditer(r"fetch\(\s*[\"'`]?(?:https?:)?//|XMLHttpRequest|WebSocket|EventSource|method\s*:\s*[\"']POST", js, re.I)])
 
+    more_text = json.dumps(summary.get("more") or {})
+    claim("The second dataset's attacker URLs, SSH keys and typed passwords are not published (counts only)",
+          [f"summary.json more: {m.group(0)[:40]}" for m in re.finditer(r"https?://(?!huggingface\.co/|doi\.org/|creativecommons\.org/)\S+|ssh-(?:rsa|ed25519)|\|\s*(?:chpasswd|passwd)\b|\broot:\S+", more_text)])
+
     raw_fields = {"src_ip", "dst_ip", "ip", "password"}
     def walk(o, path="$"):
         if isinstance(o, dict):

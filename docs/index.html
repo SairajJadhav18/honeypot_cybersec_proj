@@ -86,6 +86,9 @@ section.panel{background:var(--panel);border:0}
 #weeks{display:flex;align-items:flex-end;gap:3px;height:180px;border-bottom:1px solid var(--ink);margin-top:10px}
 #weeks div{flex:1;background:var(--slate);border-radius:3px 3px 0 0;position:relative;min-height:2px}
 #weeks div:hover{background:var(--red)}
+#weeks2{display:flex;align-items:flex-end;gap:3px;height:120px;border-bottom:1px solid var(--ink);margin-top:10px}
+#weeks2 div{flex:1;background:var(--slate);border-radius:3px 3px 0 0;min-height:2px}
+#weeks2 div:hover{background:var(--red)}
 .axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);vertical-align:top}
@@ -234,6 +237,22 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
    <aside class="callout" role="note" aria-label="Note about countries"><b>About the countries</b><p>Where a finding mentions countries, they show where attacking addresses are registered, not who is behind them.</p><a href="#geoh">See the limits of geolocation</a></aside>
   </div>
   <div class="finds" id="finds"></div>
+ </div></section>
+
+ <section id="more" class="panel" hidden><div class="wrap">
+  <h2>A second dataset: <span id="moreN"></span> more sessions, one dominant campaign</h2>
+  <p class="lede" id="moreLede"></p>
+  <div class="two">
+   <div class="types" id="moreTypes"></div>
+   <div>
+    <h3>Sessions per week</h3>
+    <div id="weeks2" role="img" aria-label="Sessions per week in the second dataset"></div>
+    <div class="axis"><span id="more1"></span><span id="more2"></span></div>
+    <h3 style="margin-top:22px">Generic commands the other attackers typed</h3>
+    <table><tbody id="moreCmds"></tbody></table>
+    <div class="note" id="moreNote"></div>
+   </div>
+  </div>
  </div></section>
 
  <section id="where"><div class="wrap">
@@ -457,6 +476,22 @@ function render() {
   $('#credit').innerHTML = `Attack data: <a href="${esc(src.url)}">${esc(src.name)}</a> by ${esc(src.author)}, licensed <a href="${esc(src.license_url)}">${esc(src.license)}</a>. Summarised and visualised by me; the publisher removed IP addresses, credentials and malware before release.`;
   $('#finds').innerHTML = S.insights.map(f => `<div class="find"><b>${esc(f.big)}</b><h3>${esc(f.title)}</h3><p>${esc(f.text)}</p><p class="do">${esc(f.so_what)}</p></div>`).join('');
   $('#feedN').textContent = S.feed.length;
+  const M = S.more;
+  if (M) {
+    $('#more').hidden = false;
+    $('#moreN').textContent = fmt(M.sessions);
+    $('#moreLede').textContent = `Adding a second public dataset gives ${fmt(S.kpis.sessions_all)} real sessions in total. This one is ${fmt(M.sessions)} terminal recordings from another Cowrie honeypot, ${dateText(M.first)} to ${dateText(M.last)}. ${M.password_change.share}% of them did one thing: log in and replace the account password (${fmt(M.password_change.n)} sessions), a way of taking the server over. Unlike the first dataset it has no countries, so the map is unchanged.`;
+    const cmax = M.categories[0].n;
+    $('#moreTypes').innerHTML = M.categories.map(c => `<div class="type" data-tip="${esc(c.name)}: ${c.n} sessions"><div class="head">${esc(c.name)}<span>${fmt(c.n)}</span></div><div class="bar ${c.id === 'T1098' ? 'red' : ''}" style="width:${Math.max(1, 100 * c.n / cmax)}%"></div><p>${esc(c.help)}${c.id ? ` ATT&CK ${esc(c.id)} ${esc(c.tech)}.` : ''}</p></div>`).join('');
+    const wk = new Map();
+    M.daily.forEach(x => { const d = new Date(x.d + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - ((d.getUTCDay() + 6) % 7)); const k = d.toISOString().slice(0, 10); wk.set(k, (wk.get(k) || 0) + x.n); });
+    const WK = [...wk.entries()].sort(), wm = Math.max(...WK.map(w => w[1]));
+    $('#weeks2').innerHTML = WK.map(([d, n]) => `<div style="height:${100 * n / wm}%" data-tip="Week of ${esc(dateText(d))}: ${fmt(n)} sessions"></div>`).join('');
+    $('#more1').textContent = dateText(M.first); $('#more2').textContent = dateText(M.last);
+    $('#moreCmds').innerHTML = M.commands.map(c => `<tr><td><code>${esc(c.cmd)}</code></td><td>${esc(c.help || '')}</td><td class="num">${fmt(c.n)}</td></tr>`).join('');
+    $('#moreNote').innerHTML = `${esc(M.source.note)} Source: <a href="${esc(M.source.url)}">${esc(M.source.name)}</a> by ${esc(M.source.author)}, <a href="${esc(M.source.license_url)}">${esc(M.source.license)}</a>.`;
+    $('#credit').innerHTML += ` Second dataset: <a href="${esc(M.source.url)}">${esc(M.source.name)}</a> by ${esc(M.source.author)}, <a href="${esc(M.source.license_url)}">${esc(M.source.license)}</a> (<a href="${esc(M.source.doi)}">Zenodo record</a>; made with <a href="https://github.com/cowrie/cowrie">Cowrie</a>).`;
+  }
   setupReplay();
   drawMap();
 }
