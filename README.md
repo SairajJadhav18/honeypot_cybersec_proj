@@ -1,16 +1,19 @@
-# Honeypot: what attackers do after breaking into a server
+# Honeypot threat analysis: what attackers do after they break in
 
-**Live dashboard:** https://sairajjadhav18.github.io/honeypot_cybersec_proj/ · **Threat report:** [report.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/report.html) · **Privacy label:** [privacy-label.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/privacy-label.html) · **Related research:** [research.html](https://sairajjadhav18.github.io/honeypot_cybersec_proj/research.html)
+**Live site:** https://honeypotthreatandanalysisids.netlify.app · [Lessons learned](https://honeypotthreatandanalysisids.netlify.app/lessons.html) · [Threat report](https://honeypotthreatandanalysisids.netlify.app/report.html) · [Privacy label](https://honeypotthreatandanalysisids.netlify.app/privacy-label.html) · [Research](https://honeypotthreatandanalysisids.netlify.app/research.html)
 
-A beginner-built cybersecurity project, made to learn from and to show:
+I wanted to know what happens in the minutes after an attacker gets into a vulnerable server. This project combines cybersecurity research, threat intelligence, data analysis and visualisation, MITRE ATT&CK mapping, privacy engineering and automated testing.
 
-- **A honeypot I wrote in Python**: a fake SSH server and a fake web admin login that look real, reject every login, and log every attempt as JSON.
-- **Cowrie** (optional, one command): the industry-standard SSH/Telnet honeypot, run alongside mine, with its logs merged into the same pipeline.
+**What is real, and what is not.** My own honeypot (below) ran only on my computer, for testing. The attack data on the dashboard comes from public research datasets published by other people (credited below). My work is the analysis, the visualisations, the ATT&CK mapping, the threat report and the privacy design.
+
+## What I built
+- **A honeypot in Python**: a fake SSH server and a fake web admin login that reject every login and log every attempt as JSON. Optional **Cowrie** runs beside it.
 - **A hardened Docker setup**: non-root, read-only, all Linux capabilities dropped, bound to localhost only.
-- **Real attack data**: 611 attacker sessions from a public Cowrie honeypot dataset (Hugging Face, CC BY 4.0), plus 2,318 terminal sessions from a second one (Hugging Face, CC0): 2,929 in total.
-- **A data pipeline** that anonymises and summarises logs, and **an interactive D3 dashboard**: a draggable 3D globe with a live attack replay, four data-backed findings, a step-by-step attacker session replay, attack timeline, attack types, MITRE ATT&CK techniques, and the attackers' commands explained.
-- **Day and night forest themes, a parallax forest, a guided tour and a scripted help chat** (the theme choice is kept in this tab only, via session storage; no cookies, no third-party requests; see lesson 17).
-- **A privacy label for the honeypot**, designed with my usable-privacy research on app store privacy labels and **checked by code** against what the site actually publishes.
+- **A data pipeline** that anonymises and summarises the datasets (611 sessions from one, 2,318 from a second: 2,929 in total).
+- **An interactive dashboard**: a draggable 3D globe, an attack replay, four data-backed findings, a step-by-step session replay mapped to MITRE ATT&CK, timelines, attack types and the commands explained.
+- **A one-page SOC-style threat report** and a **lessons page** for people new to security.
+- **A privacy label for the honeypot**, informed by my CSCI 4169 (Usable Security and Privacy, Dalhousie, Winter 2026) research on app privacy labels, and **checked by code** on every build against what the site publishes.
+- Day and night forest themes, a guided tour and a scripted help chat (no cookies, no third-party requests; see lesson 17).
 
 ![Pipeline](https://img.shields.io/badge/Python-3.12-blue) ![Docker](https://img.shields.io/badge/Docker-hardened-2496ED) ![D3](https://img.shields.io/badge/D3.js-v7-F9A03C)
 
@@ -18,8 +21,8 @@ A beginner-built cybersecurity project, made to learn from and to show:
 ![Isometric architecture: hooded attacker, honey pot in Docker, database of JSON logs, Python pipeline with public dataset, 3D globe dashboard](docs/architecture.svg)
 
 ## Key findings
-From 611 real attacker sessions (details in the [threat report](https://sairajjadhav18.github.io/honeypot_cybersec_proj/report.html)):
-- **91%** of SSH-key backdoors came from **one toolkit** (same HASSH fingerprint) rotating through 126 IPs in 36 countries.
+From the 611-session public dataset (details in the [threat report](https://honeypotthreatandanalysisids.netlify.app/report.html)):
+- **91%** of SSH-key backdoors in this dataset (135 of 148 sessions that planted a key) came from **one toolkit** (same HASSH fingerprint) rotating through 126 IPs in 36 countries. The sample is balanced across attack types, so this says nothing about how common backdoors are overall.
 - **147 of 150** IoT-botnet infections came over **Telnet**; all 150 server backdoors used **SSH**.
 - **50%** of passwords that worked were lowercase-only or digits-only.
 - In **94%** of sessions that contacted a download server, that server was a different machine from the attacker.
@@ -72,6 +75,7 @@ The `lessons/` folder explains every part for beginners:
 14. [Writing a SOC threat report](lessons/14-writing-a-threat-report.md)
 15. [Recording a demo video for LinkedIn](lessons/15-recording-a-demo-video.md)
 16. [A privacy label for your honeypot, checked by code](lessons/16-privacy-label.md)
+17. [Forest themes, the tour and the chat](lessons/17-forest-theme-tour-and-chat.md)
 
 ## Research
 The design draws on four IEEE papers, summarised on the dashboard and in [lesson 10](lessons/10-research-papers.md): Spitzner (ACSAC 2003), Thom et al. (CCWC 2021), Shamsi et al. (EuroS&PW 2022) and Otal & Canbaz (CNS 2024).

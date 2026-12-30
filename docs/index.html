@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Honeypot attack dashboard</title>
 <meta name="claude:search" content="A cybersecurity portfolio dashboard for a honeypot project. It shows real SSH and Telnet attacks captured by a public Cowrie honeypot dataset on a draggable rotating 3D globe or flat world map, summaries of four IEEE honeypot research papers, with charts of attack types, MITRE ATT&amp;CK techniques, attacker commands and tools, plus results from a self-built Python honeypot tested in a local lab, a privacy label for the honeypot, and linked research on app privacy labels. Styled like a newspaper data page.">
-<meta name="description" content="Honeypot project: what real attackers do after breaking into an exposed server, visualised.">
+<meta name="description" content="Honeypot project: what attackers do after breaking into an exposed server, visualised.">
 <link rel="stylesheet" href="vendor/fonts/fonts.css">
 <style>
 :root{color-scheme:light dark;
@@ -236,7 +236,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
    <div><b>2. A safe, private pipeline</b><p>I locked the honeypot in Docker and wrote the script that masks IP addresses and hides passwords before any data is published.</p></div>
    <div><b>3. This site and its research</b><p>I designed the dashboard, replays and report, and tied them to my privacy-label research with a label that is checked against the published files.</p></div>
   </div>
-  <p class="small">The 611 real attacks come from a public research dataset (Hugging Face, CC BY 4.0). My own honeypot was tested only on my own computer.</p></div>
+  <p class="small">The 611 attacks come from a public research dataset (Hugging Face, CC BY 4.0). My own honeypot was tested only on my own computer.</p></div>
  </div></section>
  <div class="wrap"><div class="kpis" id="kpis"></div></div>
 
@@ -317,7 +317,7 @@ details{margin-top:18px;font-size:14px}summary{cursor:pointer;font-weight:600;mi
 
  <section id="replay" class="panel"><div class="wrap">
   <h2>Watch one attack, step by step</h2>
-  <p class="lede">Three real sessions from the dataset. Press Play to watch each command arrive with the MITRE ATT&amp;CK technique I mapped it to. Secrets were redacted by the dataset publisher.</p>
+  <p class="lede">Three sessions from the dataset. Press Play to watch each command arrive with the MITRE ATT&amp;CK technique I mapped it to. Secrets were redacted by the dataset publisher.</p>
   <div class="views" role="tablist" id="rtabs"></div>
   <div class="stage" aria-hidden="false">
    <svg viewBox="0 0 1000 212" role="img" aria-label="Animated diagram: packets travel from the attacker to the honeypot server and back as each command runs">
