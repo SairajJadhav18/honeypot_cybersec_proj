@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What I learned studying real attacks: lessons for people new to security</title>
+<meta name="description" content="Lessons from building a honeypot and researching privacy labels, written for anyone starting out in cybersecurity.">
+<link rel="stylesheet" href="vendor/fonts/fonts.css">
+<link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="forest.css">
+<script src="forest.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap top">
+  <span class="tab">Lessons learned</span>
+  <h1>What studying real attacks taught me about real security problems</h1>
+  <p class="dek">I started with no security background. Over several courses and a honeypot project I learned to turn raw attack data into advice a defender can act on, and to be honest about what the data does not show. These are the lessons I would hand to the next person starting out.</p>
+  <p class="by">Sairaj Jadhav · <a href="https://github.com/SairajJadhav18">GitHub</a></p>
+ </div>
+ <nav aria-label="Site"><div class="wrap">
+  <a href="lessons.html" aria-current="page">Lessons</a><a href="index.html">Attack dashboard</a><a href="report.html">Threat report</a><a href="privacy-label.html">Privacy label</a><a href="research.html">My privacy labels research</a>
+ </div></nav>
+</header>
+
+<main>
+ <section id="lessons"><div class="wrap">
+  <h2>Six lessons</h2>
+  <p class="lede">Each one comes from something that happened while I built this. The evidence is on the other pages of this site.</p>
+  <div class="cards">
+   <div class="card red"><h3>1. Only claim what the data supports</h3><p>I planned to say "the most common password was admin" and "most attacks installed crypto miners". The dataset had no plaintext passwords and no cryptomining sessions, so I dropped both. A finding I can defend is worth more than an exciting one.</p><p><a href="index.html#insights">See the findings I kept</a></p></div>
+   <div class="card red"><h3>2. A finding needs a "so what"</h3><p>"Many attacks" is not advice. "One SSH client fingerprint appeared in 135 of 148 backdoor sessions, so block the fingerprint, not the IP addresses" is. I practised going from number to observation to meaning to action.</p><p><a href="report.html">Read the one-page threat report</a></p></div>
+   <div class="card"><h3>3. Know the limits of your tools</h3><p>IP-to-country lookups are guesses, and a sample balanced by attack type cannot tell you what is common overall. I compared within groups and put a "limits of geolocation" note next to the map.</p></div>
+   <div class="card"><h3>4. Keep the dangerous thing contained</h3><p>The honeypot runs only on my own computer, in Docker, and refuses every login. I chose a public dataset for the dashboard instead of exposing a live decoy, and masked IP addresses and passwords before publishing anything.</p><p><a href="index.html#safety">How it was kept safe and legal</a></p></div>
+   <div class="card green"><h3>5. Security people must be understood</h3><p>My usable-security research found that people misread app privacy labels and often skip them. A protection nobody understands does not protect anyone, so clear design is part of security work.</p><p><a href="research.html">Read the research</a></p></div>
+   <div class="card green"><h3>6. Practise what you publish</h3><p>My site publishes its own privacy label, and a script checks that label against the files, so the site cannot quietly break its promises. It even stores nothing in your browser.</p><p><a href="privacy-label.html">See the label</a></p></div>
+  </div>
+ </div></section>
+
+ <section id="teach" class="panel"><div class="wrap">
+  <h2>If you are starting out too</h2>
+  <p>I wrote 17 short lessons while building this, each explaining the "why" in plain words. A suggested path:</p>
+  <ol>
+   <li><b>What a honeypot is and why defenders use one</b> (lessons 1 to 3).</li>
+   <li><b>How logs become data you can chart</b> (lessons 4 and 7).</li>
+   <li><b>Working safely: isolation and privacy</b> (lessons 6 and 16).</li>
+   <li><b>Reading attacker behaviour with MITRE ATT&amp;CK and turning it into findings</b> (lessons 12 to 14).</li>
+  </ol>
+  <p><a href="https://github.com/SairajJadhav18/honeypot_cybersec_proj/tree/main/lessons">Browse all lessons on GitHub</a></p>
+ </div></section>
+
+ <section id="next"><div class="wrap">
+  <h2>What I want to explore next</h2>
+  <p class="note">Draft: Sairaj, rewrite this section so it says what you actually want. These are options the project points to, not commitments.</p>
+  <ul>
+   <li>Detection: using what attackers do in the first minute to write rules a defender can deploy.</li>
+   <li>Testing the usable-security ideas with real people instead of only reading the literature.</li>
+   <li>Running a carefully isolated honeypot of my own and comparing it with the public data.</li>
+  </ul>
+ </div></section>
+
+ <section id="evidence" class="panel"><div class="wrap">
+  <h2>The evidence</h2>
+  <p>The work behind these lessons: a honeypot I built and tested locally, a dashboard of 611 real attack sessions from a public research dataset, a threat report, and a literature review on privacy labels.</p>
+  <p><a href="index.html">Attack dashboard</a> · <a href="report.html">Threat report</a> · <a href="research.html">Privacy labels research</a> · <a href="privacy-label.html">This site's privacy label</a></p>
+ </div></section>
+</main>
+</body>
+</html>

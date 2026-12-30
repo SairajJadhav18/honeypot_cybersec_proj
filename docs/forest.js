@@ -324,4 +324,20 @@ function init() {
   buildForest(); buildSwitch(); buildTourEntry(); buildChat(); carryTheme();
 }
 document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', init) : init();
+
+/* ================= back / forward buttons: use the browser's own history, store and send nothing ================= */
+const buildHistory = () => {
+  const bar = document.createElement('div');
+  bar.className = 'fx-hist';
+  bar.setAttribute('role', 'group');
+  bar.setAttribute('aria-label', 'Page history');
+  for (const [label, text, go] of [['Go back', '\u2039 Back', () => history.back()], ['Go forward', 'Forward \u203a', () => history.forward()]]) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = text; b.setAttribute('aria-label', label);
+    b.addEventListener('click', go);
+    bar.appendChild(b);
+  }
+  document.body.appendChild(bar);
+};
+document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', buildHistory) : buildHistory();
 })();
